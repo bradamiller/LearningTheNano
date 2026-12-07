@@ -34,7 +34,7 @@ docs/
   _templates/                   # not published (underscore folders are skipped)
 src/components/                 # LessonHeader, TeacherNote, KnowledgeCheck, Figure, Video,
                                 # Block/BlockProgram/BlockShot, Callout, Reveal, ...
-src/theme/Root.js               # floating Teacher mode switch (same password as LearningPython)
+src/theme/Root.js               # floating Teacher mode switch (plain on/off, no password)
 src/theme/MDXComponents.js      # registers components globally, no imports in .mdx
 src/css/custom.css              # XRP brand tokens and all styling
 static/img/blocks/              # real XRP Blockly block images (+ c/ slices)
