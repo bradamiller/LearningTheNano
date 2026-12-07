@@ -9,11 +9,14 @@ import slides from '@site/src/data/slides.json';
  * like the VEX lesson pages. `meta` is a list of small facts (duration,
  * module, etc.) shown as a dotted row.
  */
-export function LessonHeader({eyebrow, title, meta = []}) {
+export function LessonHeader({eyebrow, title, meta = [], image, imageAlt = ''}) {
   const deck = slides[useDoc().metadata.id];
   const deckUrl = useBaseUrl(deck || '/');
+  const imageUrl = useBaseUrl(image || '/');
   return (
-    <header className="lessonHeader">
+    <header className={image ? 'lessonHeader lessonHeader--hero' : 'lessonHeader'}>
+      {image && <img className="heroImage" src={imageUrl} alt={imageAlt} />}
+      <div className="heroText">
       {eyebrow && <div className="eyebrow">{eyebrow}</div>}
       <h1>{title}</h1>
       {(meta.length > 0 || deck) && (
@@ -28,6 +31,7 @@ export function LessonHeader({eyebrow, title, meta = []}) {
           )}
         </div>
       )}
+      </div>
     </header>
   );
 }
