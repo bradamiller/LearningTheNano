@@ -82,7 +82,7 @@ const sidebars = {
       ],
     },
   ],
-  teacherGuideSidebar: ['teacher-guide/index'],
+  teacherGuideSidebar: ['teacher-guide/index', 'teacher-guide/course-design'],
 };
 
 export default sidebars;
