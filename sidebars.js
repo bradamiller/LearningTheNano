@@ -16,10 +16,10 @@ const sidebars = {
       collapsed: false,
       items: [
         'module-01-getting-started/lesson-00-overview',
-        'module-01-getting-started/lesson-01-build-your-nano',
-        'module-01-getting-started/lesson-02-meet-the-parts',
-        'module-01-getting-started/lesson-03-getting-started-with-xrpcode',
-        'module-01-getting-started/lesson-04-your-first-program',
+        'module-01-getting-started/lesson-01-assembling-the-nano',
+        'module-01-getting-started/lesson-02-robot-components',
+        'module-01-getting-started/lesson-03-using-xrpcode',
+        'module-01-getting-started/lesson-04-first-program-driving-a-square',
       ],
     },
     {
@@ -28,10 +28,10 @@ const sidebars = {
       collapsed: true,
       items: [
         'module-02-driving/lesson-00-overview',
-        'module-02-driving/lesson-01-first-moves',
-        'module-02-driving/lesson-02-exactly-how-far',
-        'module-02-driving/lesson-03-turning-true',
-        'module-02-driving/lesson-04-plan-the-mission',
+        'module-02-driving/lesson-01-motors-and-effort',
+        'module-02-driving/lesson-02-encoders-and-distance',
+        'module-02-driving/lesson-03-turning-with-the-imu',
+        'module-02-driving/lesson-04-loops-and-reusable-blocks',
       ],
     },
     {
@@ -40,7 +40,7 @@ const sidebars = {
       collapsed: true,
       items: [
         'module-03-measuring-distance/lesson-00-overview',
-        'module-03-measuring-distance/lesson-01-seeing-ahead',
+        'module-03-measuring-distance/lesson-01-the-rangefinder',
       ],
     },
     {
@@ -49,8 +49,8 @@ const sidebars = {
       collapsed: true,
       items: [
         'module-04-line-following/lesson-00-overview',
-        'module-04-line-following/lesson-01-reading-the-floor',
-        'module-04-line-following/lesson-02-following-the-line',
+        'module-04-line-following/lesson-01-the-line-sensor',
+        'module-04-line-following/lesson-02-line-following',
       ],
     },
     {
@@ -59,7 +59,7 @@ const sidebars = {
       collapsed: true,
       items: [
         'module-05-manipulation/lesson-00-overview',
-        'module-05-manipulation/lesson-01-moving-things',
+        'module-05-manipulation/lesson-01-servos-and-mechanisms',
       ],
     },
     {
@@ -68,8 +68,8 @@ const sidebars = {
       collapsed: true,
       items: [
         'module-06-teleop/lesson-00-overview',
-        'module-06-teleop/lesson-01-driving-with-a-controller',
-        'module-06-teleop/lesson-02-buttons-and-the-practice-match',
+        'module-06-teleop/lesson-01-driving-with-a-game-controller',
+        'module-06-teleop/lesson-02-controller-buttons-and-a-practice-match',
       ],
     },
     {
@@ -78,7 +78,7 @@ const sidebars = {
       collapsed: true,
       items: [
         'module-07-game-strategy/lesson-00-overview',
-        'module-07-game-strategy/lesson-01-game-day',
+        'module-07-game-strategy/lesson-01-competition-strategy',
       ],
     },
   ],
