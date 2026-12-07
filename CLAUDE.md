@@ -1,0 +1,85 @@
+# XRP Nano Intro to Robotics: website
+
+Context for anyone (human or AI) working on this site. Read this before making
+changes.
+
+## What this is
+
+The course site for the XRP Nano intro to robotics curriculum, released with the
+Nano launch (curriculum handover to SparkFun planned for Jan 15, 2027). It is a
+lighter copy of the LearningPython site (repo `bradamiller/LearningPython`), so it
+can grow into the same shape. That repo's `CLAUDE.md` documents the components,
+design system, Blockly block images and teacher mode in full; the same rules
+apply here.
+
+Course design (from Brad's course concept doc): about 10 lessons of about 45
+minutes, grade-agnostic, Blockly first with Python available, one student or a
+pair per robot, each lesson a ladder of deeper rungs, building to a game with an
+autonomous period and an optional teleop period.
+
+## Layout
+
+```
+docs/
+  index.mdx                     # landing page (slug: /)
+  how-this-course-works.mdx     # lesson rhythm, ladders, teams
+  module-01-getting-started/    # each module starts with lesson-00-overview.mdx
+  module-02-driving/
+  module-03-measuring-distance/
+  module-04-line-following/
+  module-05-manipulation/
+  module-06-teleop/
+  module-07-game-strategy/
+  teacher-guide/index.mdx
+  _templates/                   # not published (underscore folders are skipped)
+src/components/                 # LessonHeader, TeacherNote, KnowledgeCheck, Figure, Video,
+                                # Block/BlockProgram/BlockShot, Callout, Reveal, ...
+src/theme/Root.js               # floating Teacher mode switch (same password as LearningPython)
+src/theme/MDXComponents.js      # registers components globally, no imports in .mdx
+src/css/custom.css              # XRP brand tokens and all styling
+static/img/blocks/              # real XRP Blockly block images (+ c/ slices)
+scripts/                        # Blockly block image helpers (slice_c_blocks, make_call_block)
+.github/workflows/deploy.yml    # build + publish to GitHub Pages on push to main
+```
+
+Modules follow the Curriculum tab of the NanoXRP Project Plan. The overview pages
+hold the plan from the concept doc and are marked as drafts.
+
+## Adding a lesson
+
+1. Copy the structure of LearningPython's template lesson
+   (`docs/module-01-driving/lesson-01-meet-the-xrp.mdx` there).
+2. Save it as `docs/<module>/lesson-NN-short-name.mdx`.
+3. Add its id to that module in `sidebars.js` (the `module()` helper takes the
+   overview only; add lesson ids to its `items`).
+
+Use `<Callout>` for boxes: Docusaurus `:::` admonitions do not render on these sites.
+
+## Hosting
+
+GitHub Pages project site at https://bradamiller.github.io/LearningTheNano/, so
+`docusaurus.config.js` has `baseUrl: '/LearningTheNano/'`. To move to a custom
+subdomain later: add a CNAME record for it at the DNS host (bradhouse.com DNS is
+on Hostinger), set `url` to the subdomain and `baseUrl` to `'/'`, and add
+`static/CNAME` holding the domain, the way LearningPython does.
+
+## Growing into the full LearningPython shape
+
+Left out for now and easy to bring over from LearningPython when needed:
+
+- Printable knowledge checks (`Quiz.js`, `scripts/extract_checks.js`,
+  `scripts/generate_quiz_pages.js`, `/checks` page)
+- Pacing guide (`Pacing.js`, `scripts/extract_pacing.js`, `/pacing` page)
+- Authoring TODO notes (`Todo.js`, `TodoIndex.js`, `scripts/extract_todos.js`,
+  `/todos` page, remark plugins). The Show TODOs switch is still in `Root.js`.
+- Slide decks (`scripts/slides/`, writes `src/data/slides.json`, which the lesson
+  header already reads; it is `{}` here)
+- Teacher guide pages beyond the index, sample programs, templates, printables
+- Lint scripts (`check_code_ascii.js` and friends) and the `prebuild` hook
+
+Each of those scripts lists LearningPython's module folders by name, so update
+those lists to this site's modules when copying.
+
+## License
+
+GNU GPL v3.0, matching LearningPython and the Open-STEM XRP repos.

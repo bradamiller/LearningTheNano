@@ -1,0 +1,52 @@
+---
+title: "Module 4 · Line Following"
+sidebar_label: "4-0 · Overview"
+sidebar_position: 0
+---
+
+<LessonHeader
+  eyebrow="Module 4 · Line Following"
+  title="Line Following"
+  meta={['Module overview', 'Blockly first, Python optional', 'Draft']}
+/>
+
+<TeacherBanner>
+Teacher mode is on. Gray boxes and this banner are visible only to you. Flip the
+switch (bottom-right) to preview the student view.
+</TeacherBanner>
+
+The line sensor sees light and dark, so the robot can use lines as landmarks and follow them.
+
+<Callout kind="note" title="Draft outline">
+
+This module is being written. The lessons below are the plan from the course
+concept, and they may change once the game and the classroom kit are set.
+
+</Callout>
+
+## Lesson 7: Reading the floor
+
+**Big idea:** The line sensor sees light and dark.
+
+**Hands-on ladder.** Every class does the first rung, and each group climbs as far as it can.
+
+1. Print sensor values on and off a line.
+2. In a 12 to 18 inch circle: drive until the edge and stop.
+3. Turn 180 degrees and keep going.
+4. Turn a random 135 to 225 degrees.
+5. Robot sumo: two robots, first one pushed out loses.
+
+**Unlocks:** Use lines as landmarks
+
+## Lesson 8: Following the line
+
+**Big idea:** Small corrections keep the robot on track. The rangefinder's proportional control, now for steering.
+
+**Hands-on ladder.** Every class does the first rung, and each group climbs as far as it can.
+
+1. Follow the circle with one sensor: steer away from the line when on it, toward it when off.
+2. Two sensors: straight when both are on the line, left when the right one is off, right when the left one is off.
+3. Proportional control with one sensor: the setpoint is the reading at the line's edge, error = value minus setpoint, and the error steers through arcade drive.
+4. Two sensors, with error = left minus right.
+
+**Unlocks:** Reliable travel between stations

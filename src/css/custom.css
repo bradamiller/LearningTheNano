@@ -1,0 +1,1448 @@
+/**
+ * XRP Python Curriculum — global styles
+ * Palette + type matched to the Experiential Robotics brand (experiential.bot):
+ *   brand red   #D1182C   (primary CTA / accents / links)
+ *   steel blue  #22527B   (navigation, lesson headers)
+ *   deep navy   #142D50 / #0F2543
+ *   dark slate  #343A40   (body text, headings)
+ *   light gray  #E9ECEF / #F8F9FA (section + teacher-note backgrounds)
+ *   font        Montserrat
+ */
+
+:root {
+  /* Docusaurus "primary" = XRP steel blue (drives links, active nav, TOC) */
+  --ifm-color-primary: #22527b;
+  --ifm-color-primary-dark: #1e476b;
+  --ifm-color-primary-darker: #1c4364;
+  --ifm-color-primary-darkest: #173751;
+  --ifm-color-primary-light: #276092;
+  --ifm-color-primary-lighter: #2a6699;
+  --ifm-color-primary-lightest: #2f74ae;
+
+  --ifm-code-font-size: 95%;
+  --ifm-font-family-base: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ifm-heading-font-family: 'Montserrat', system-ui, sans-serif;
+  --ifm-heading-font-weight: 700;
+  --ifm-font-weight-bold: 700;
+  --ifm-heading-color: #343a40;
+  --ifm-font-color-base: #343a40;
+  --ifm-navbar-height: 4rem;
+  --ifm-link-color: var(--xrp-red);
+  --ifm-link-hover-color: #8c101e;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.08);
+
+  /* XRP brand tokens */
+  --xrp-red: #d1182c;
+  --xrp-red-dark: #9a1220;
+  --xrp-blue: #22527b;
+  --xrp-navy: #142d50;
+  --xrp-navy-deep: #0f2543;
+  --xrp-slate: #343a40;
+  --xrp-gray-100: #f8f9fa;
+  --xrp-gray-200: #e9ecef;
+  --xrp-accent: var(--xrp-red);
+
+  --xrp-teacher-bg: #f1f3f5;
+  --xrp-teacher-border: #adb5bd;
+  --xrp-teacher-label: #495057;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #6ba8d6;
+  --ifm-color-primary-dark: #4f97cc;
+  --ifm-color-primary-darker: #438fc8;
+  --ifm-color-primary-darkest: #2f74ae;
+  --ifm-color-primary-light: #87b9de;
+  --ifm-color-primary-lighter: #95c1e2;
+  --ifm-color-primary-lightest: #b9d8ec;
+  --ifm-heading-color: #f1f3f5;
+  --ifm-font-color-base: #dee2e6;
+  --ifm-link-color: #ff6b7a;
+  --ifm-link-hover-color: #ff8a96;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --xrp-red: #ef4a5b;
+  --xrp-teacher-bg: #2b2f33;
+  --xrp-teacher-border: #565b60;
+  --xrp-teacher-label: #ced4da;
+}
+
+/* Roomier reading column, like VEX / experiential.bot lesson pages */
+.markdown {
+  --ifm-h1-font-size: 2.2rem;
+  --ifm-h2-font-size: 1.6rem;
+  --ifm-h3-font-size: 1.25rem;
+  line-height: 1.7;
+}
+.markdown > h2 {
+  margin-top: 2.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--ifm-color-emphasis-200);
+}
+
+.navbar__title { font-weight: 700; }
+
+/* ---------- Lesson header band ---------- */
+.lessonHeader {
+  background: linear-gradient(135deg, var(--xrp-blue) 0%, var(--xrp-navy-deep) 100%);
+  color: #fff;
+  border-radius: 14px;
+  padding: 1.6rem 1.8rem;
+  margin-bottom: 1.8rem;
+}
+.lessonHeader .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  opacity: 0.9;
+}
+.lessonHeader h1 {
+  color: #fff;
+  margin: 0.25rem 0 0.6rem;
+  font-size: 2.1rem;
+  font-weight: 700;
+}
+.lessonHeader .lessonMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  font-size: 0.9rem;
+  opacity: 0.95;
+}
+.lessonHeader .lessonMeta .slidesLink {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lessonHeader .lessonMeta .slidesLink::before {
+  content: '▣';
+  margin-right: 0.4rem;
+}
+@media print {
+  .lessonHeader .lessonMeta .slidesLink { display: none; }
+}
+.lessonHeader .lessonMeta span::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--xrp-red);
+  margin-right: 0.45rem;
+  vertical-align: middle;
+}
+
+/* ---------- Objectives box ---------- */
+.objectives {
+  background: var(--xrp-gray-200);
+  border-left: 5px solid var(--xrp-red);
+  border-radius: 0 10px 10px 0;
+  padding: 1.1rem 1.3rem;
+  margin: 1.5rem 0;
+}
+[data-theme='dark'] .objectives { background: #2b2f33; }
+.objectives h4 {
+  margin: 0 0 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+  color: var(--xrp-blue);
+}
+[data-theme='dark'] .objectives h4 { color: var(--ifm-color-primary-lightest); }
+.objectives ul { margin-bottom: 0; }
+
+/* ---------- Teacher notes ---------- */
+.teacherNote { display: none; }
+html[data-teacher='on'] .teacherNote {
+  display: block;
+  background: var(--xrp-teacher-bg);
+  border: 1px solid var(--xrp-teacher-border);
+  border-left: 5px solid var(--xrp-teacher-label);
+  border-radius: 8px;
+  padding: 1rem 1.2rem 0.6rem;
+  margin: 1.4rem 0;
+}
+.teacherNote .teacherNote__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--xrp-teacher-label);
+  margin-bottom: 0.5rem;
+}
+.teacherNote .teacherNote__label::before {
+  content: '👩‍🏫';
+  font-size: 1rem;
+}
+
+/* Banner shown at top of a lesson only while teacher mode is on */
+.teacherBanner { display: none; }
+html[data-teacher='on'] .teacherBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #fdeaec;
+  border: 1px dashed var(--xrp-red);
+  color: var(--xrp-red-dark);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  margin-bottom: 1.2rem;
+  font-size: 0.9rem;
+}
+[data-theme='dark'] html[data-teacher='on'] .teacherBanner {
+  background: #3a1f22;
+  color: #f3b6bd;
+}
+
+/* ---------- Teacher-mode toggle switch (floating) ---------- */
+.teacherToggle {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+  border-radius: 999px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--ifm-font-family-base);
+}
+.teacherToggle__label { color: var(--ifm-font-color-base); }
+.teacherToggle__track {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--ifm-color-emphasis-300);
+  transition: background 0.18s ease;
+  flex: 0 0 auto;
+}
+.teacherToggle__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.18s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+/* Scoped to the teacher switch. `.teacherToggle` is the shared pill SHAPE and
+   the TODO switch carries it too, so an unscoped rule here paints the TODO
+   switch on whenever teacher mode is on — and it then never appears to change
+   when clicked, because both its states look identical. */
+html[data-teacher='on'] .teacherToggle--teacher .teacherToggle__track { background: var(--xrp-red); }
+html[data-teacher='on'] .teacherToggle--teacher .teacherToggle__thumb { transform: translateX(18px); }
+
+/* Teacher password prompt (Root.js) */
+.teacherLock {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.45);
+}
+.teacherLock__box {
+  width: 100%;
+  max-width: 380px;
+  padding: 1.4rem 1.5rem 1.2rem;
+  border-radius: 12px;
+  border-top: 4px solid var(--xrp-red);
+  background: var(--ifm-background-surface-color);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+.teacherLock__title { font-size: 1.2rem; margin: 0 0 0.4rem; }
+.teacherLock__text { font-size: 0.92rem; margin: 0 0 0.9rem; }
+.teacherLock__input {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  font-size: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 8px;
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+}
+.teacherLock__input[aria-invalid='true'] { border-color: var(--xrp-red); }
+.teacherLock__wrong { color: var(--xrp-red); font-size: 0.88rem; margin: 0.45rem 0 0; }
+.teacherLock__buttons { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }
+@media print { .teacherLock { display: none; } }
+
+/* ---------- Knowledge check ---------- */
+.knowledgeCheck {
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-top: 4px solid var(--xrp-blue);
+  border-radius: 12px;
+  padding: 1.3rem 1.5rem;
+  margin: 1.8rem 0;
+  background: var(--ifm-background-surface-color);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+.knowledgeCheck__head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.3rem;
+}
+.knowledgeCheck__badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: var(--xrp-red);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+.knowledgeCheck__q { font-weight: 600; margin: 0.6rem 0 0.9rem; }
+
+/* A question that quotes code passes it as the `code` prop, not inside the
+   question string. Matches the page's ```fences so a trace in a check looks
+   like a trace in a lesson. */
+.knowledgeCheck__code {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.87rem;
+  line-height: 1.5;
+  background: var(--ifm-color-emphasis-100);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  margin: 0 0 0.9rem;
+  overflow-x: auto;
+}
+.kcOption {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1.5px solid var(--ifm-color-emphasis-300);
+  background: var(--ifm-background-color);
+  border-radius: 9px;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.6rem;
+  cursor: pointer;
+  font-size: 0.97rem;
+  font-family: var(--ifm-font-family-base);
+  color: var(--ifm-font-color-base);
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.kcOption:hover:not(:disabled) { border-color: var(--xrp-blue); }
+.kcOption--correct { border-color: #2e7d32; background: rgba(46, 125, 50, 0.1); }
+.kcOption--wrong { border-color: var(--xrp-red); background: rgba(209, 24, 44, 0.08); }
+.kcOption__mark { float: right; font-weight: 700; }
+.kcFeedback {
+  margin-top: 0.4rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+.kcFeedback--correct { background: rgba(46, 125, 50, 0.12); color: #1b5e20; }
+.kcFeedback--wrong { background: rgba(209, 24, 44, 0.1); color: var(--xrp-red-dark); }
+[data-theme='dark'] .kcFeedback--correct { color: #a5d6a7; }
+[data-theme='dark'] .kcFeedback--wrong { color: #f3b6bd; }
+.kcReset {
+  margin-top: 0.7rem;
+  background: none;
+  border: none;
+  color: var(--xrp-blue);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.88rem;
+  font-family: var(--ifm-font-family-base);
+}
+[data-theme='dark'] .kcReset { color: var(--ifm-color-primary-lightest); }
+
+/* ---------- Video / figure placeholders ---------- */
+.videoBlock { margin: 1.6rem 0; }
+.videoBlock__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #111;
+}
+.videoBlock__frame iframe,
+.videoBlock__frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.videoPlaceholder {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  border: 2px dashed var(--ifm-color-emphasis-400);
+  background:
+    repeating-linear-gradient(45deg, var(--xrp-gray-100), var(--xrp-gray-100) 12px, var(--xrp-gray-200) 12px, var(--xrp-gray-200) 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  color: var(--ifm-color-emphasis-700);
+  text-align: center;
+  padding: 1rem;
+}
+[data-theme='dark'] .videoPlaceholder {
+  background: repeating-linear-gradient(45deg, #26292d, #26292d 12px, #2d3135 12px, #2d3135 24px);
+}
+.videoPlaceholder__play {
+  width: 54px; height: 54px; border-radius: 50%;
+  background: var(--xrp-red); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  padding-left: 4px;
+}
+.videoPlaceholder__hint { font-size: 0.82rem; opacity: 0.8; }
+.mediaCaption {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-600);
+  margin-top: 0.5rem;
+}
+
+.figurePlaceholder {
+  border-radius: 12px;
+  border: 2px dashed var(--ifm-color-emphasis-400);
+  background: var(--xrp-gray-100);
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  color: var(--ifm-color-emphasis-700);
+  text-align: center;
+  padding: 1.5rem;
+}
+[data-theme='dark'] .figurePlaceholder { background: #26292d; }
+.figurePlaceholder__icon { font-size: 2rem; }
+
+/* ---------- Blockly blocks ---------- */
+.blockInline {
+  vertical-align: middle;
+  margin: 0 2px;
+  border-radius: 4px;
+}
+.blockProgram {
+  margin: 1.4rem 0;
+}
+.blockProgram__canvas {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: #f6f7f9;
+  background-image:
+    radial-gradient(var(--ifm-color-emphasis-200) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 10px;
+  padding: 1.1rem 1.3rem;
+  min-width: min(420px, 100%);
+}
+[data-theme='dark'] .blockProgram__canvas {
+  background-color: #23262a;
+  background-image: radial-gradient(#33373c 1px, transparent 1px);
+}
+.blockProgram__row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.blockProgram__row + .blockProgram__row { margin-top: -3px; }
+.blockProgram__block {
+  display: block;
+  height: auto;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Real block-program screenshot from XRP Code, shown on a white card. */
+.blockShot {
+  display: inline-block;
+  background: #fff;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  max-width: 100%;
+}
+.blockShot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* C-shaped container blocks (Repeat, If, function def): the colored bracket
+   that visually encloses the contained blocks, matching Blockly. */
+.blockGroup { display: block; }
+.blockGroup__body {
+  margin-top: -4px;
+  margin-left: 9px;
+  border-style: solid;
+  border-width: 0 0 10px 14px;      /* left spine + bottom lip only */
+  border-bottom-left-radius: 9px;
+  padding: 7px 0 3px 12px;
+  width: fit-content;
+}
+/* nested rows/groups inside a container still nest tightly */
+.blockGroup__body > .blockProgram__row + .blockProgram__row,
+.blockGroup__body > .blockGroup + .blockGroup,
+.blockGroup__body > .blockProgram__row + .blockGroup,
+.blockGroup__body > .blockGroup + .blockProgram__row { margin-top: -3px; }
+.blockProgram__note {
+  font-size: 0.82rem;
+  color: var(--ifm-color-emphasis-700);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Real-world / choice cards ---------- */
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.4rem 0;
+}
+.infoCard {
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-top: 3px solid var(--xrp-red);
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem;
+  background: var(--ifm-background-surface-color);
+}
+.infoCard h4 { margin: 0.2rem 0 0.5rem; }
+.infoCard__link { color: inherit; text-decoration: underline; text-decoration-color: var(--ifm-color-primary); text-underline-offset: 3px; }
+.infoCard__link:hover { color: var(--ifm-color-primary); }
+.infoCard__tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--xrp-red);
+}
+
+/* ---------- Decide (Lesson 0 robot-or-not fill-in) ---------- */
+.decide {
+  background: var(--xrp-gray-200);
+  border-left: 5px solid var(--xrp-blue);
+  border-radius: 0 10px 10px 0;
+  padding: 0.85rem 1.1rem;
+  margin: 0.75rem 0 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+[data-theme='dark'] .decide { background: #2b2f33; }
+.decide__row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.decide__device {
+  font-weight: 700;
+  color: var(--xrp-blue);
+  margin-right: auto;
+}
+[data-theme='dark'] .decide__device { color: var(--ifm-color-primary-lightest); }
+.decide__prompt { font-weight: 600; }
+.decide__btn {
+  border: 2px solid var(--xrp-blue);
+  background: #fff;
+  color: var(--xrp-blue);
+  font: inherit;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.25rem 1.1rem;
+  cursor: pointer;
+}
+[data-theme='dark'] .decide__btn { background: transparent; color: var(--ifm-color-primary-lightest); border-color: var(--ifm-color-primary-lightest); }
+.decide__btn--on, .decide__btn--on:hover {
+  background: var(--xrp-red);
+  border-color: var(--xrp-red);
+  color: #fff;
+}
+.decide__why {
+  width: 100%;
+  font: inherit;
+  padding: 0.5rem 0.2rem;
+  border: 0;
+  border-bottom: 2px solid var(--xrp-blue);
+  background: transparent;
+  color: inherit;
+  outline: none;
+}
+.decide__why::placeholder { color: #6c757d; font-style: italic; }
+[data-theme='dark'] .decide__why { border-bottom-color: var(--ifm-color-primary-lightest); }
+
+/* ---------- C-shaped container blocks, drawn from the real artwork ----------
+   The block image is sliced into bar / spine / foot (scripts/slice_c_blocks.py)
+   so the container stretches around its contents the way XRP Code draws it. */
+.cblock { display: block; }
+.cblock__bar { display: block; image-rendering: -webkit-optimize-contrast; }
+.cblock__mid {
+  display: flex;
+  align-items: stretch;
+  margin-top: -4px;              /* child stack tucks under the bar's notch */
+}
+.cblock__spine {
+  flex: 0 0 auto;
+  background-position: top left, top left;
+  background-repeat: no-repeat, repeat-y;
+  image-rendering: -webkit-optimize-contrast;
+}
+.cblock__kids {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.cblock__kids > .blockProgram__row + .blockProgram__row,
+.cblock__kids > .cblock + .cblock,
+.cblock__kids > .blockProgram__row + .cblock,
+.cblock__kids > .cblock + .blockProgram__row { margin-top: -3px; }
+.cblock__foot {
+  display: block;
+  margin-top: -5px;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* ---------- Printable knowledge-check sheets ---------- */
+/* The link from a lesson page to its sheet. */
+.quizLink {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  background: var(--xrp-gray-100);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-left: 5px solid var(--xrp-blue);
+  border-radius: 0 10px 10px 0;
+  padding: 0.9rem 1.1rem;
+  margin: 1.6rem 0;
+}
+[data-theme='dark'] .quizLink { background: #2b2f33; }
+.quizLink__icon { font-size: 1.3rem; line-height: 1.4; }
+/* teacher-only bit sits inside a sentence, so it can't be a block */
+html[data-teacher='on'] .teacherNote--inline {
+  display: inline;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font-style: italic;
+}
+
+/* The sheet itself. */
+.quizSheet {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1rem 0 3rem;
+}
+.quizSheet__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--xrp-blue);
+}
+[data-theme='dark'] .quizSheet__eyebrow { color: var(--ifm-color-primary-lightest); }
+.quizSheet__title { font-size: 1.7rem; margin: 0.2rem 0 0.6rem; }
+.quizSheet__keyTag {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.6rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--xrp-red);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.quizSheet__meta { color: var(--ifm-color-emphasis-700); font-size: 0.9rem; }
+.quizSheet__nameRow {
+  display: flex;
+  gap: 2rem;
+  margin: 1.2rem 0 0.4rem;
+  font-size: 0.95rem;
+}
+.quizSheet__nameRow > span { display: flex; align-items: baseline; gap: 0.4rem; flex: 1; }
+.quizSheet__rule {
+  flex: 1;
+  min-width: 6rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-500);
+  height: 1rem;
+  display: inline-block;
+}
+.quizSheet__ruleShort { width: 7rem; border-bottom: 1px solid var(--ifm-color-emphasis-500); height: 1rem; display: inline-block; }
+.quizSheet__list { padding-left: 1.4rem; }
+.quizSheet__item { margin: 0 0 1.6rem; break-inside: avoid; page-break-inside: avoid; }
+.quizSheet__q { font-weight: 600; margin-bottom: 0.5rem; }
+.quizSheet__code {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  background: var(--ifm-color-emphasis-100);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 6px;
+  padding: 0.5rem 0.7rem;
+  margin: 0 0 0.6rem;
+}
+/* On paper a gray fill wastes toner and can print muddy — keep the border and
+   the monospace, drop the fill. */
+@media print {
+  .quizSheet__code { background: none; border-color: #999; }
+}
+.quizSheet__options { list-style: none; padding-left: 0.2rem; margin: 0 0 0.6rem; }
+.quizSheet__option { display: flex; gap: 0.5rem; margin: 0.25rem 0; }
+.quizSheet__letter { font-weight: 700; min-width: 1.3rem; }
+.quizSheet__option--correct { font-weight: 700; color: #2e7d32; }
+[data-theme='dark'] .quizSheet__option--correct { color: #7bc47f; }
+.quizSheet__tick { font-weight: 700; }
+.quizSheet__why {
+  font-size: 0.92rem;
+  color: var(--ifm-color-emphasis-800);
+  border-left: 3px solid var(--ifm-color-emphasis-300);
+  padding-left: 0.7rem;
+  margin: 0.4rem 0 0;
+}
+.quizSheet__answerLine {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ifm-color-emphasis-700);
+}
+.quizSheet__box {
+  display: inline-block;
+  width: 2.2rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-600);
+  height: 1.1rem;
+}
+.quizSheet__foot {
+  margin-top: 2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  font-size: 0.9rem;
+}
+
+/* ---------- Printing ----------
+   Anything that isn't the sheet gets out of the way, and the page prints black
+   on white so it photocopies cleanly. */
+@media print {
+  .navbar,
+  .footer,
+  .theme-doc-sidebar-container,
+  .theme-doc-toc-desktop,
+  .tableOfContents,
+  .pagination-nav,
+  .breadcrumbs,
+  .teacherToggle,
+  .quizSheet__foot {
+    display: none !important;
+  }
+  html, body, .main-wrapper {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .quizSheet { max-width: none; padding: 0; }
+  .quizSheet__eyebrow, .quizSheet__option--correct { color: #000 !important; }
+  .quizSheet__keyTag {
+    background: none !important;
+    color: #000 !important;
+    border: 1px solid #000;
+  }
+  .quizSheet__title { font-size: 1.4rem; }
+  .quizSheet__item { margin-bottom: 1.1rem; }
+  a { text-decoration: none !important; color: #000 !important; }
+  @page { margin: 1.6cm; }
+}
+.quizIndex__module { margin-top: 1.8rem; }
+.quizIndex__module h2 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+.quizIndex__list { list-style: none; padding-left: 0; }
+.quizIndex__list li { padding: 0.28rem 0; border-bottom: 1px solid var(--ifm-color-emphasis-200); }
+.quizIndex__count { color: var(--ifm-color-emphasis-600); font-size: 0.85rem; }
+.quizIndex__key { font-size: 0.85rem; float: right; }
+
+/* ---------- "Do this" badge on activity headings ----------
+   Docusaurus derives a heading's id from its text, so a section titled
+   "Activity · Make your functions flexible" gets id="activity--make-your-…".
+   That lets the badge be pure CSS: no component wrapper, and the heading stays
+   a real markdown heading, so it still appears in the right-hand contents. */
+.markdown h2[id^='activity']::before,
+.markdown h2[id^='challenge']::before {
+  content: 'Do this';
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.6rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--xrp-red);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  position: relative;
+  top: -0.2rem;
+}
+/* the right-hand contents marks them too, without shouting */
+.table-of-contents a[href^='#activity']::before,
+.table-of-contents a[href^='#challenge']::before {
+  content: '●';
+  color: var(--xrp-red);
+  font-size: 0.7em;
+  margin-right: 0.35rem;
+}
+@media print {
+  .markdown h2[id^='activity']::before,
+  .markdown h2[id^='challenge']::before {
+    background: none !important;
+    color: #000 !important;
+    border: 1px solid #000;
+  }
+}
+
+/* ---------- Click-to-reveal answers ---------- */
+.reveal {
+  border: 1px dashed var(--ifm-color-emphasis-400);
+  border-radius: 10px;
+  margin: 1.4rem 0;
+  background: var(--xrp-gray-100);
+}
+[data-theme='dark'] .reveal { background: #26292d; }
+.reveal--open { border-style: solid; border-color: var(--xrp-blue); }
+.reveal__button {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--xrp-blue);
+  cursor: pointer;
+  text-align: left;
+}
+[data-theme='dark'] .reveal__button { color: var(--ifm-color-primary-lightest); }
+.reveal__button:hover { text-decoration: underline; }
+.reveal__chevron { font-size: 0.85em; }
+.reveal__hint {
+  margin-left: auto;
+  font-weight: 400;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--ifm-color-emphasis-600);
+  white-space: nowrap;
+}
+.reveal__body {
+  padding: 0.2rem 1rem 0.8rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+.reveal__body > :first-child { margin-top: 0.8rem; }
+/* a closed box shouldn't waste space on a printed handout */
+@media print {
+  .reveal { border-style: solid; }
+  .reveal__hint { display: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   Callout — student-facing "watch out" box (src/components/Callout.js).
+   Docusaurus ::: admonitions do not render on this site, so this is the
+   supported callout. Colors are tuned to sit beside, not compete with, the
+   red KnowledgeCheck and the gray TeacherNote.
+   ------------------------------------------------------------------------ */
+
+.callout {
+  --callout-accent: #B8860B;
+  --callout-bg: #FFF8E6;
+  border: 1px solid #F0D98C;
+  border-left: 5px solid var(--callout-accent);
+  background: var(--callout-bg);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  margin: 1.6rem 0;
+}
+
+.callout--tip {
+  --callout-accent: var(--xrp-blue, #22527B);
+  --callout-bg: #EEF4FA;
+  border-color: #C5D8EA;
+}
+
+.callout--note {
+  --callout-accent: #6C757D;
+  --callout-bg: #F5F6F7;
+  border-color: #DDE1E4;
+}
+
+.callout__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: var(--callout-accent);
+  letter-spacing: 0.01em;
+  margin-bottom: 0.5rem;
+}
+
+.callout__icon {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.callout__body > *:first-child { margin-top: 0; }
+.callout__body > *:last-child { margin-bottom: 0; }
+
+.callout__body ol,
+.callout__body ul {
+  margin-bottom: 0;
+  padding-left: 1.3rem;
+}
+
+html[data-theme='dark'] .callout {
+  --callout-bg: rgba(184, 134, 11, 0.12);
+  border-color: rgba(240, 217, 140, 0.35);
+}
+html[data-theme='dark'] .callout--tip { --callout-bg: rgba(34, 82, 123, 0.18); }
+html[data-theme='dark'] .callout--note { --callout-bg: rgba(108, 117, 125, 0.15); }
+html[data-theme='dark'] .callout__title { color: #F0D98C; }
+html[data-theme='dark'] .callout--tip .callout__title { color: #9CC3E5; }
+
+@media print {
+  .callout {
+    background: none !important;
+    border: 1px solid #000 !important;
+    border-left: 4px solid #000 !important;
+  }
+  .callout__title { color: #000 !important; }
+}
+
+/* ---------------------------------------------------------------------------
+   Pacing guide (/pacing) — src/components/Pacing.js, data from
+   scripts/extract_pacing.js. Prints as one planning sheet per module.
+   ------------------------------------------------------------------------ */
+
+.pacingControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: flex-end;
+  padding: 0.9rem 1.1rem;
+  background: var(--xrp-teacher-bg, #f1f3f5);
+  border: 1px solid var(--xrp-teacher-border, #adb5bd);
+  border-radius: 10px;
+  margin-bottom: 1.4rem;
+}
+
+.pacingControls label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6C757D;
+}
+
+.pacingControls select {
+  font: inherit;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-color);
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+}
+
+.pacingSummary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.pacingStat {
+  border: 1px solid #E3E6E8;
+  border-top: 4px solid var(--ifm-color-primary);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  background: #FCFCFD;
+}
+
+.pacingStat__value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--xrp-blue, #22527B);
+  line-height: 1.2;
+}
+
+.pacingStat__label {
+  font-size: 0.85rem;
+  color: #6C757D;
+  margin-top: 0.25rem;
+}
+
+.pacingNote {
+  font-size: 0.92rem;
+  color: #495057;
+}
+
+.pacingModule { margin-top: 2.2rem; }
+
+.pacingModule__summary {
+  font-size: 0.92rem;
+  color: #495057;
+  margin-top: -0.4rem;
+}
+
+.pacingTable {
+  display: table;
+  width: 100%;
+  font-size: 0.92rem;
+}
+
+.pacingTable th {
+  text-align: left;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6C757D;
+}
+
+.pacingTable td { vertical-align: top; }
+.pacingCell--lesson { width: 32%; font-weight: 600; }
+.pacingCell--time { width: 14%; white-space: nowrap; }
+.pacingCell--checks { width: 10%; text-align: center; }
+
+.pacingActivities {
+  margin: 0;
+  padding-left: 1.05rem;
+}
+.pacingActivities li { margin: 0.1rem 0; }
+
+.pacingMuted { color: #ADB5BD; }
+
+.pacingChip {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #E9ECEF;
+  color: #495057;
+}
+.pacingChip--project {
+  background: rgba(209, 24, 44, 0.1);
+  color: var(--ifm-color-primary);
+}
+
+html[data-theme='dark'] .pacingStat { background: rgba(255,255,255,0.03); border-color: #444; }
+html[data-theme='dark'] .pacingNote,
+html[data-theme='dark'] .pacingModule__summary { color: #CED4DA; }
+
+@media print {
+  .pacingControls { display: none; }
+  .pacingStat { border: 1px solid #000; background: none !important; }
+  .pacingStat__value { color: #000 !important; }
+  .pacingModule { break-before: page; page-break-before: always; }
+  .pacingModule:first-of-type { break-before: auto; page-break-before: auto; }
+  .pacingTable { font-size: 10pt; }
+  .pacingTable tr { break-inside: avoid; page-break-inside: avoid; }
+}
+
+.pacingKind {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ifm-color-primary);
+  margin-right: 0.25rem;
+}
+
+/* ---------- Authoring TODOs ----------
+   Notes about things in a lesson that still need fixing. They ship with the
+   site and are hidden behind the "Show TODOs" switch, which sets
+   html[data-todos='off'] — the same arrangement teacher notes use. (An older
+   version of this comment said "dev server only"; that was the design until
+   2026-09-23, when it turned out to hide the notes from the one person who
+   needed to read them.) SHOW_TODOS=0 builds a site with them removed entirely. */
+.todo {
+  --todo-accent: #c0392b;
+  position: relative;
+  border: 2px dashed var(--todo-accent);
+  border-left-width: 6px;
+  border-left-style: solid;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--todo-accent) 8%, var(--ifm-background-color));
+  padding: 0.9rem 1.1rem 0.95rem;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  /* Landing here from /todos must clear the sticky navbar. Set in CSS rather
+     than as a scroll offset in JS so it applies to the browser's own hash
+     scrolling too. */
+  scroll-margin-top: 5rem;
+}
+.todo__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--todo-accent);
+  border-radius: 999px;
+  padding: 0.16rem 0.6rem;
+  margin-bottom: 0.55rem;
+}
+.todo__icon { font-size: 0.85rem; }
+.todo__body { color: var(--ifm-font-color-base); }
+.todo__body code { font-size: 0.86em; }
+
+.todo--bug        { --todo-accent: #c0392b; }
+.todo--blocked    { --todo-accent: #b9770e; }
+.todo--answers    { --todo-accent: #7d3c98; }
+.todo--convention { --todo-accent: #2874a6; }
+.todo--media      { --todo-accent: #117864; }
+
+/* The switch hides them without needing a restart. */
+html[data-todos='off'] .todo { display: none; }
+
+/* Never print them, and never let one leak into a printable check sheet. */
+@media print { .todo { display: none !important; } }
+
+/* The switch itself — stacked above Teacher mode, same shape. Every rule here
+   is scoped to .todoToggle, and the teacher rules are scoped to
+   .teacherToggle--teacher, because the two switches share the pill class: an
+   unscoped state rule on either one silently drives the other. */
+.todoToggle { bottom: 4.2rem; }
+html[data-todos='on'] .todoToggle .teacherToggle__track { background: #c0392b; }
+html[data-todos='on'] .todoToggle .teacherToggle__thumb { transform: translateX(18px); }
+.todoToggle__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: #c0392b;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+/* The "index" link in the corner of every note — the return leg of the loop
+   that starts on /todos. Sits inside the category pill, so it inherits the
+   accent color and stays legible on it. */
+.todo__index {
+  margin-left: 0.5rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+}
+.todo__index:hover { color: #fff; text-decoration: underline; }
+
+/* The navbar tab for /todos. Gated on the same switch as the notes themselves:
+   a student browsing the site should not meet a tab listing everything wrong
+   with the course. The page still exists at its URL — like the answer keys,
+   which are already public — this only keeps it out of the furniture. */
+.navbar__item--todos { display: none; }
+html[data-todos='on'] .navbar__item--todos { display: inline-block; }
+
+/* ---------- /todos — the index page ---------- */
+.todoIndex { margin-top: 1.5rem; }
+.todoIndex__empty {
+  padding: 1.25rem;
+  border: 1px dashed var(--xrp-teacher-border, #adb5bd);
+  border-radius: 10px;
+  background: var(--xrp-teacher-bg, #f1f3f5);
+}
+
+.todoIndex__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+.todoIndex__chip {
+  --todo-accent: #6c757d;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 2px solid var(--todo-accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--todo-accent);
+  padding: 0.3rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.todoIndex__chip:hover {
+  background: color-mix(in srgb, var(--todo-accent) 12%, transparent);
+}
+.todoIndex__chip--on {
+  background: var(--todo-accent);
+  color: #fff;
+}
+.todoIndex__chip--bug        { --todo-accent: #c0392b; }
+.todoIndex__chip--blocked    { --todo-accent: #b9770e; }
+.todoIndex__chip--answers    { --todo-accent: #7d3c98; }
+.todoIndex__chip--convention { --todo-accent: #2874a6; }
+.todoIndex__chip--media      { --todo-accent: #117864; }
+
+.todoIndex__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.todoIndex__section { margin-bottom: 2.5rem; }
+.todoIndex__heading {
+  --todo-accent: #6c757d;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.15rem;
+  color: var(--todo-accent);
+  border-bottom: 2px solid color-mix(in srgb, var(--todo-accent) 35%, transparent);
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+.todoIndex__heading--bug        { --todo-accent: #c0392b; }
+.todoIndex__heading--blocked    { --todo-accent: #b9770e; }
+.todoIndex__heading--answers    { --todo-accent: #7d3c98; }
+.todoIndex__heading--convention { --todo-accent: #2874a6; }
+.todoIndex__heading--media      { --todo-accent: #117864; }
+.todoIndex__blurb {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.todoIndex__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.todoIndex__card {
+  --todo-accent: #6c757d;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-left: 5px solid var(--todo-accent);
+  border-radius: 10px;
+  background: var(--ifm-background-surface-color, #fff);
+  transition: box-shadow 0.12s ease, transform 0.12s ease;
+}
+.todoIndex__card:hover {
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+.todoIndex__card--bug        { --todo-accent: #c0392b; }
+.todoIndex__card--blocked    { --todo-accent: #b9770e; }
+.todoIndex__card--answers    { --todo-accent: #7d3c98; }
+.todoIndex__card--convention { --todo-accent: #2874a6; }
+.todoIndex__card--media      { --todo-accent: #117864; }
+
+.todoIndex__link {
+  display: block;
+  padding: 0.85rem 1.1rem;
+  color: inherit;
+  text-decoration: none;
+}
+.todoIndex__link:hover { color: inherit; text-decoration: none; }
+
+.todoIndex__where {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.35rem;
+}
+.todoIndex__lesson {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--todo-accent);
+}
+.todoIndex__module {
+  font-size: 0.76rem;
+  color: var(--ifm-color-emphasis-600);
+}
+.todoIndex__text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.todoIndex__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--ifm-color-emphasis-600);
+}
+.todoIndex__cite {
+  font-weight: 700;
+  color: var(--todo-accent);
+}
+.todoIndex__file { font-family: var(--ifm-font-family-monospace); }
+
+@media print {
+  .todoIndex__filters { display: none; }
+  .todoIndex__card { break-inside: avoid; }
+}
+
+/* ---------------------------------------------------------------------------
+   Optional Extension — the classes track (src/components/OptionalExtension.js).
+   Closed by default; the header carries the standing "after it works, not
+   graded" rule. SideBySide puts the functions and class versions next to each
+   other with the same names aligned.
+   ------------------------------------------------------------------------ */
+.ext {
+  border: 1px solid #C5D8EA;
+  border-radius: 10px;
+  margin: 1.8rem 0;
+  background: #F8FAFC;
+  overflow: hidden;
+}
+[data-theme='dark'] .ext { background: #1f2a35; border-color: #35506b; }
+.ext--open { border-color: var(--xrp-blue, #22527B); }
+.ext__button {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  background: var(--xrp-blue, #22527B);
+  color: #fff;
+  border: 0;
+  padding: 0.65rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+.ext__button:hover { background: #1b4367; }
+.ext__chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(255,255,255,0.18);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  white-space: nowrap;
+}
+.ext__title { flex: 1; }
+.ext__chevron { font-size: 0.9em; }
+.ext__gate {
+  padding: 0.5rem 1rem;
+  font-size: 0.86rem;
+  font-style: italic;
+  color: var(--ifm-color-emphasis-700);
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+.ext__body { padding: 0.4rem 1rem 1rem; }
+.ext__body > :first-child { margin-top: 0.8rem; }
+@media print {
+  .ext__button { background: none; color: #000; border-bottom: 1px solid #000; }
+  .ext__chip { border: 1px solid #000; }
+}
+
+.sbs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin: 1rem 0 1.2rem;
+}
+@media (max-width: 820px) { .sbs { grid-template-columns: 1fr; } }
+.sbs__col { min-width: 0; }
+.sbs__col pre { margin: 0; }
+.sbs__head {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--xrp-blue, #22527B);
+  margin-bottom: 0.35rem;
+}
+[data-theme='dark'] .sbs__head { color: var(--ifm-color-primary-lightest); }
+
+/* PlayFigure (Media.js): an animated SVG parked on its first frame until clicked. */
+.playFigure__frame { position: relative; cursor: pointer; max-width: 680px; margin: 0 auto; }
+.playFigure__frame object { display: block; width: 100%; aspect-ratio: 680 / 350; border-radius: 12px; pointer-events: none; }
+.playFigure__button {
+  position: absolute; right: 14px; bottom: 34px;
+  font-family: inherit; font-weight: 700; font-size: 0.95rem;
+  color: #fff; background: var(--xrp-red, #D1182C); border: 0; border-radius: 999px;
+  padding: 0.45rem 1.05rem; box-shadow: 0 2px 6px rgba(0,0,0,0.25); cursor: pointer;
+}
+.playFigure__button:hover { filter: brightness(1.08); }
+.playFigure__button:focus-visible { outline: 3px solid #22527B; outline-offset: 2px; }
+.playFigure__modes { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-top: 0.6rem; }
+.playFigure__button--inline { position: static; box-shadow: none; }
+.playFigure__button--inline { background: var(--xrp-blue); }
+.playFigure__button--inline.is-active { background: var(--xrp-red); }
+.playFigure__button--inline:disabled { opacity: 0.5; cursor: default; }
+.playFigure__button--inline.is-active:not(:disabled) { outline: 3px solid rgba(0,0,0,0.15); }
+@media print { .playFigure__button, .playFigure__modes { display: none; } }
+
+/* TreeFigure (Media.js): a tree diagram that opens one level per click. */
+.treeFigure object { display: block; width: 100%; max-width: 680px; margin: 0 auto; border-radius: 12px; transition: aspect-ratio .3s ease; }
+.treeFigure__bar { display: flex; gap: 0.6rem; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 0.5rem; }
+.treeFigure__hint { font-size: 0.9rem; color: var(--ifm-color-emphasis-700); }
+.treeFigure__button {
+  font-family: inherit; font-weight: 700; font-size: 0.85rem;
+  color: #fff; background: var(--xrp-blue, #22527B); border: 0; border-radius: 999px;
+  padding: 0.3rem 0.9rem; cursor: pointer;
+}
+.treeFigure__button:hover { filter: brightness(1.1); }
+.treeFigure__button:focus-visible { outline: 3px solid #D1182C; outline-offset: 2px; }
+@media print { .treeFigure__bar { display: none; } }
+.treeFigure__button:disabled { opacity: 0.45; cursor: default; filter: none; }
+
+/* StepFigure (Media.js): an animation with Step, Back and Play buttons. */
+.stepFigure object { display: block; width: 100%; max-width: 680px; margin: 0 auto; border-radius: 12px; }
+@media print { .stepFigure .treeFigure__bar { display: none; } }
