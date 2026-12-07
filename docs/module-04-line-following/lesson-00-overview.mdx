@@ -7,7 +7,7 @@ sidebar_position: 0
 <LessonHeader
   eyebrow="Module 4 · Line Following"
   title="Line Following"
-  meta={['Module overview', 'Blockly first, Python optional', 'Draft']}
+  meta={['2 lessons', 'Blockly first, Python optional', 'Draft']}
 />
 
 <TeacherBanner>
@@ -17,36 +17,14 @@ switch (bottom-right) to preview the student view.
 
 The line sensor sees light and dark, so the robot can use lines as landmarks and follow them.
 
+## Lessons in this module
+
+1. [4-1 · Reading the floor](./lesson-01-reading-the-floor): The line sensor sees light and dark.
+2. [4-2 · Following the line](./lesson-02-following-the-line): Small corrections keep the robot on track. The rangefinder's proportional control, now for steering.
+
 <Callout kind="note" title="Draft outline">
 
-This module is being written. The lessons below are the plan from the course
-concept, and they may change once the game and the classroom kit are set.
+These lessons are being written. Titles and order may change once the game and
+the classroom kit are set.
 
 </Callout>
-
-## Lesson 7: Reading the floor
-
-**Big idea:** The line sensor sees light and dark.
-
-**Hands-on ladder.** Every class does the first rung, and each group climbs as far as it can.
-
-1. Print sensor values on and off a line.
-2. In a 12 to 18 inch circle: drive until the edge and stop.
-3. Turn 180 degrees and keep going.
-4. Turn a random 135 to 225 degrees.
-5. Robot sumo: two robots, first one pushed out loses.
-
-**Unlocks:** Use lines as landmarks
-
-## Lesson 8: Following the line
-
-**Big idea:** Small corrections keep the robot on track. The rangefinder's proportional control, now for steering.
-
-**Hands-on ladder.** Every class does the first rung, and each group climbs as far as it can.
-
-1. Follow the circle with one sensor: steer away from the line when on it, toward it when off.
-2. Two sensors: straight when both are on the line, left when the right one is off, right when the left one is off.
-3. Proportional control with one sensor: the setpoint is the reading at the line's edge, error = value minus setpoint, and the error steers through arcade drive.
-4. Two sensors, with error = left minus right.
-
-**Unlocks:** Reliable travel between stations

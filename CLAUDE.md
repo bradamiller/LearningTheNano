@@ -43,15 +43,14 @@ scripts/                        # Blockly block image helpers (slice_c_blocks, m
 ```
 
 Modules follow the Curriculum tab of the NanoXRP Project Plan. The overview pages
-hold the plan from the concept doc and are marked as drafts.
+list each module's lessons; each lesson page is a placeholder holding its plan from the concept doc (big idea, hands-on ladder, game mission).
 
 ## Adding a lesson
 
 1. Copy the structure of LearningPython's template lesson
    (`docs/module-01-driving/lesson-01-meet-the-xrp.mdx` there).
 2. Save it as `docs/<module>/lesson-NN-short-name.mdx`.
-3. Add its id to that module in `sidebars.js` (the `module()` helper takes the
-   overview only; add lesson ids to its `items`).
+3. Add its id under that module in `sidebars.js`.
 
 Use `<Callout>` for boxes: Docusaurus `:::` admonitions do not render on these sites.
 
