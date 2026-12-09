@@ -68,8 +68,9 @@ const sidebars = {
       collapsed: true,
       items: [
         'module-06-teleop/lesson-00-overview',
-        'module-06-teleop/lesson-01-driving-with-a-game-controller',
-        'module-06-teleop/lesson-02-controller-buttons-and-a-practice-match',
+        'module-06-teleop/lesson-01-gamepad-or-keyboard',
+        'module-06-teleop/lesson-02-driving-with-a-game-controller',
+        'module-06-teleop/lesson-03-controller-buttons-and-a-practice-match',
       ],
     },
     {
