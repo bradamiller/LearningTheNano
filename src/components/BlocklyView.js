@@ -70,14 +70,20 @@ export default function BlocklyView({program, caption, alt}) {
           zoom: {controls: false, wheel: false, pinch: false, startScale: 1},
         });
         B.Xml.domToWorkspace(B.utils.xml.textToDom(xml), ws);
-        const bb = ws.getBlocksBoundingBox();
-        const w = Math.ceil(bb.right - bb.left) + 2 * PAD;
-        const h = Math.ceil(bb.bottom - bb.top) + 2 * PAD;
-        host.current.style.width = `${w}px`;
-        host.current.style.height = `${h}px`;
-        B.svgResize(ws);
-        ws.translate(PAD - bb.left, PAD - bb.top);
-        setSize({w, h});
+        // Blockly draws blocks on the next frame, so wait for that before
+        // measuring them.
+        const rm = B.renderManagement;
+        return (rm && rm.finishQueuedRenders ? rm.finishQueuedRenders() : Promise.resolve()).then(() => {
+          if (cancelled || !host.current) return;
+          const bb = ws.getBlocksBoundingBox();
+          const w = Math.ceil(bb.right - bb.left) + 2 * PAD;
+          const h = Math.ceil(bb.bottom - bb.top) + 2 * PAD;
+          host.current.style.width = `${w}px`;
+          host.current.style.height = `${h}px`;
+          B.svgResize(ws);
+          ws.translate(PAD - bb.left, PAD - bb.top);
+          setSize({w, h});
+        });
       })
       .catch((e) => {
         // eslint-disable-next-line no-console
@@ -99,7 +105,7 @@ export default function BlocklyView({program, caption, alt}) {
             className="blocklyView__host"
             role="img"
             aria-label={altText}
-            style={size ? {width: size.w, height: size.h} : {width: '100%', height: 120}}
+            style={size ? {width: size.w, height: size.h} : {width: 640, height: 120}}
           />
         </div>
         {(failed || !xml) && <p className="blocklyView__fallback">{altText}</p>}
