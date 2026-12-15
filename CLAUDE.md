@@ -31,6 +31,8 @@ docs/
   module-06-teleop/
   module-07-game-strategy/
   teacher-guide/index.mdx
+  outline/index.mdx             # temporary lesson outline (navbar tab 'Outline'); to remove,
+                                # delete this folder and the 'Outline' navbar item
   _templates/                   # not published (underscore folders are skipped)
 src/components/                 # LessonHeader, TeacherNote, KnowledgeCheck, Figure, Video,
                                 # Block/BlockProgram/BlockShot, Callout, Reveal, ...

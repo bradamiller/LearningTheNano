@@ -1,0 +1,240 @@
+---
+title: Lesson outline
+sidebar_label: Lesson outline
+slug: /outline
+---
+
+<LessonHeader
+  eyebrow="Course planning"
+  title="Lesson outline"
+  meta={['For course authors', 'Temporary']}
+/>
+
+<Callout kind="note" title="A planning page">
+
+This outline guides writing each lesson. It will be removed once the lessons
+are mostly written.
+
+</Callout>
+
+The course has 7 modules and 17 lessons. As outlined, they fill 13 to 16 class
+periods of 45 minutes, against a target of about 10, so some content will be
+trimmed or marked as stretch.
+
+## How to read this
+
+Each lesson has the same short lines: Teaches, Activities, Supplies, Field,
+Teacher prep, and Open. Tags show where each line stands:
+
+- **[decided]:** settled for the course.
+- **[draft]:** a placeholder, likely to change.
+- **[open]:** waits on a decision about the game or the kit.
+
+Lessons are set on the game field: the classroom kit's double-sided field
+tiles (a grid on one side, a line-following track on the other), with walls,
+pedestals, scoring zones and goals. Every class period follows the rhythm in
+[How this course works](/how-this-course-works): hook, teach, do, teach, do,
+wrap.
+
+## Module 1: Getting started
+
+About 2 class periods [draft]: build and parts in one, XRPCode and the first
+program in the other.
+
+### 1-1 Assembling the Nano
+
+- **Teaches:** how the robot goes together, explaining each part as it goes on. [decided]
+- **Activities:** build the Nano from the assembly booklet, then power it on. [decided]
+- **Supplies:** one robot kit per student or pair, with its assembly booklet. [decided] Tools and batteries for the build. [open]
+- **Field:** none; tables. [draft]
+- **Teacher prep:** build one robot first and time it; charge batteries; check the firmware is current. [draft]
+- **Open:** does assembly plus the parts explanation fit one 45 minute period?
+
+### 1-2 Robot Components
+
+- **Teaches:** sense, think, act. What each part does: motors, encoders, IMU, rangefinder, line sensor, servo port, controller board. [decided]
+- **Activities:** name and point to each part on your own robot; a quick teacher demo of each sensor. [draft]
+- **Supplies:** built robots; a labeled parts diagram handout. [draft]
+- **Field:** none. [draft]
+- **Teacher prep:** a demo program that prints each sensor's reading. [draft]
+- **Open:** could fold into 1-1, since parts are explained during the build.
+
+### 1-3 Using XRPCode
+
+- **Teaches:** open XRPCode with and without a Google login; connect the robot; create, save and run a Blockly program. [decided]
+- **Activities:** connect, make the robot beep or blink, save and reopen the program. [draft]
+- **Supplies:** one computer per robot with a supported browser; USB cable. [draft] Google accounts optional. [decided]
+- **Field:** none. [draft]
+- **Teacher prep:** test XRPCode on school devices and network; decide on Google login; check USB and Bluetooth are allowed. [draft]
+- **Open:** which devices and browsers are supported (Chromebooks, iPads).
+
+### 1-4 First Program: Driving a Square
+
+- **Teaches:** a program is a list of steps. [decided]
+- **Activities:** drive a square using timed moves. [decided]
+- **Supplies:** robots, computers. [draft]
+- **Field:** grid side of the tiles, or the floor. [draft]
+- **Teacher prep:** a working square program to show. [draft]
+- **Open:** the square comes back in 2-3 with the IMU. Keep both as before and after, or drop one?
+
+## Module 2: Driving
+
+About 4 class periods [draft], one per lesson. The maze may need a fifth.
+
+### 2-1 Motors and Effort
+
+- **Teaches:** motors, effort and direction. [decided]
+- **Activities:** drive forward and back; spin in place; curve with different wheel speeds; race to a zone on the field. [decided]
+- **Supplies:** robots, computers. [draft]
+- **Field:** grid side of the tiles; a start zone and a target zone. [draft]
+- **Teacher prep:** lay out the tiles; mark the target zone if the print has none. [draft]
+- **Open:** none.
+
+### 2-2 Encoders and Distance
+
+- **Teaches:** encoders count wheel turns, so the robot can measure distance. [decided]
+- **Activities:** drive and adjust by trial; drive a set distance and check with a ruler; park inside a scoring zone. [decided]
+- **Supplies:** a ruler or tape measure per pair. [draft]
+- **Field:** grid side; a scoring zone to park in. [draft]
+- **Teacher prep:** know the tile and zone sizes so students can plan distances. [draft]
+- **Open:** inches or centimeters in the blocks.
+
+### 2-3 Turning with the IMU
+
+- **Teaches:** the IMU knows which way the robot faces; turn by degrees. [decided]
+- **Activities:** quarter and half turns; any angle; drive a square; the maze (plan 4 legs and 3 turns on paper, then drive zone 1 to zone 2 without crossing a line). Stretch: one reusable block per leg. [decided]
+- **Supplies:** masking tape and the maze map (13 x 15 in) for each maze; a protractor is optional. [decided]
+- **Field:** the maze on a table or two tiles. [decided]
+- **Teacher prep:** tape out the mazes before class. [draft]
+- **Open:** could the maze use the field's walls and pedestals instead of tape?
+
+### 2-4 Loops and Reusable Blocks
+
+- **Teaches:** break a big job into steps; repeat blocks; make your own blocks. [decided]
+- **Activities:** plan a multi-stop route on paper and run it; shorten it with repeat blocks; make your own reusable blocks. [decided]
+- **Supplies:** a printed field map worksheet for planning. [draft]
+- **Field:** the full grid side, with field elements as stops. [draft]
+- **Teacher prep:** a field map printout; a sample route. [draft]
+- **Open:** needs the field prototype to pick real stops.
+
+## Module 3: Measuring distance
+
+About 1 to 2 class periods [draft]. Comes before the line sensor because
+proportional control is easier to see here. [decided]
+
+### 3-1 The Rangefinder
+
+- **Teaches:** the rangefinder measures distance to objects; if/else decisions; random turns; proportional control (slow down as you get close). [decided]
+- **Activities:** print readings; stop before an object; turn around at a set distance and keep driving; turn a random amount; roam the floor or a walled field avoiding obstacles; then proportional stopping, trying different gains and speeds. [decided]
+- **Supplies:** boxes or blocks as obstacles. [draft]
+- **Field:** the full field with walls on; pedestals as obstacles. [draft]
+- **Teacher prep:** check that the robot sees the low walls and pedestals at the distances the activities use. [draft]
+- **Open:** does the rangefinder see the low field walls reliably? Needs a test on the prototype field.
+- **Open:** proportional control is a stretch rung; should it be its own period for older students?
+
+## Module 4: Line following
+
+About 2 class periods [draft], one per lesson.
+
+### 4-1 The Line Sensor
+
+- **Teaches:** the line sensor sees light and dark. Same ladder as 3-1, with a different sensor. [decided]
+- **Activities:** print values on and off a line; in a 12 to 18 in circle, drive to the edge and stop; turn 180 degrees and keep going; turn a random 135 to 225 degrees; robot sumo (two robots, first one pushed out loses). [decided]
+- **Supplies:** a circle per pair: black electrical tape on white board or paper, or a printed circle. [draft]
+- **Field:** circles on tables or the floor. [draft]
+- **Teacher prep:** make the circles; check sensor readings on the actual surface. [draft]
+- **Open:** does the line track side of the tiles include a circle, or do teachers make one?
+
+### 4-2 Line Following
+
+- **Teaches:** small corrections keep the robot on track; proportional control for steering. [decided]
+- **Activities:** one sensor on/off on the circle; two sensors (straight when both are on, left when the right one is off, right when the left one is off); one-sensor proportional (the setpoint is the edge reading, error = value minus setpoint, steer with arcade drive); two-sensor proportional (error = left minus right). [decided]
+- **Supplies:** robots, computers. [draft]
+- **Field:** the line track side of the tiles. [decided]
+- **Teacher prep:** flip the tiles; find the line's light and dark readings on the print for students. [draft]
+- **Open:** the proportional rungs are stretch; core stops at two-sensor on/off. [draft]
+
+## Module 5: Manipulation
+
+About 1 to 2 class periods [draft].
+
+### 5-1 Servos and Mechanisms
+
+- **Teaches:** a servo drives a predesigned device to set positions. [decided]
+- **Activities:** move the servo to set positions; attach the kit's device and find its open, closed or ready positions; use it on game pieces to grab, collect or shoot a ball and score. [decided]
+- **Supplies:** the kit's mechanisms and servo; balls. [decided] Number of balls per field. [open]
+- **Field:** goals and pedestals on the grid side. [draft]
+- **Teacher prep:** assemble one of each mechanism; know each one's servo positions. [draft]
+- **Open:** which mechanisms are final (claw, collector, shooter, elevator).
+- **Open:** does every student try every mechanism, or pick one for their game plan? Trying all would need more periods.
+- **Open:** does any mechanism use a motor instead of the servo? If so, it needs a motor rung.
+
+## Module 6: Teleop
+
+About 2 class periods [draft]. Driving can come right after Module 2, and
+buttons right after Module 5, as add-ons. [decided]
+
+### 6-1 Gamepad or Keyboard
+
+- **Teaches:** a driver's controls reach the robot and become motor efforts. [decided]
+- **Activities:** connect a gamepad and print stick and button values; or, with no gamepad, read the W, A, S and D keys (keys are only on or off). [decided]
+- **Supplies:** one Bluetooth gamepad per robot, or the computer's keyboard. [open]
+- **Field:** none. [draft]
+- **Teacher prep:** pair gamepads before class; test that the robot holds both the gamepad and XRPCode at once. [draft]
+- **Open:** whether gamepads come in the kit or are sold separately.
+- **Open:** connecting a gamepad and XRPCode at the same time, and whether Blockly gets one set of gamepad blocks for wired and wireless.
+
+### 6-2 Driving with a Game Controller
+
+- **Teaches:** tank drive and arcade drive. [decided]
+- **Activities:** tank drive (each stick runs a wheel); arcade drive (one stick forward and back, one for turning); compare which is easier; drive a lap of the field. [decided]
+- **Supplies:** gamepads or keyboards. [open]
+- **Field:** the full field with walls. [draft]
+- **Teacher prep:** a driving course on the field. [draft]
+- **Open:** none beyond 6-1.
+
+### 6-3 Controller Buttons and a Practice Match
+
+- **Teaches:** buttons can trigger actions and autonomous blocks. [decided]
+- **Activities:** one button moves the servo to a set position; another runs a block from earlier lessons, such as a 90 degree turn; a practice match with an autonomous start, then teleop. [decided]
+- **Supplies:** gamepads or keyboards; mechanisms; balls; a timer. [draft]
+- **Field:** the full game field. [draft]
+- **Teacher prep:** a simple match timer and score sheet. [draft]
+- **Open:** needs the game rules for the practice match.
+
+## Module 7: Game strategy
+
+About 1 to 2 class periods [draft]: one to plan and test, one for the
+tournament.
+
+### 7-1 Competition Strategy
+
+- **Teaches:** strategy: which missions, in what order, in the time allowed. [decided]
+- **Activities:** score one easy mission; chain two; plan, test and run a full autonomous routine from blocks written in earlier lessons; add teleop if the class has controllers. [decided]
+- **Supplies:** the full game field and pieces; a match timer; score sheets; a tournament bracket. [draft]
+- **Field:** the full game field. [decided]
+- **Teacher prep:** print score sheets; set up a match schedule. [draft]
+- **Open:** game rules and scoring.
+- **Open:** how long the autonomous period is.
+- **Open:** does the tournament need a second period?
+
+## Course-wide supplies
+
+- **Kit:** robots, mechanisms, double-sided field tiles, walls, goals and pedestals, and an assembly booklet. [decided]
+- **Per robot:** one computer with a browser for XRPCode; a USB cable. [draft]
+- **Per classroom:** rulers, masking tape, black electrical tape, paper for planning, boxes as obstacles, a timer. [draft]
+- **Teacher materials:** slides, teacher notes in teacher mode, a printable maze map, field map and score sheet. [draft]
+- **Open:** how many kits a class needs; tools and batteries for assembly.
+
+## Open decisions
+
+| Decision | Lessons it affects |
+|----------|--------------------|
+| Game rules and scoring | 6-3, 7-1, and every game tie-in |
+| A prototype field to test on | 2-4, 3-1, 5-1, 7-1 |
+| Autonomous period length | 7-1 |
+| Gamepads in the kit or sold separately | 6-1 to 6-3 |
+| Gamepad and XRPCode connected at once | 6-1 to 6-3 |
+| Final mechanisms and ball count | 5-1, 7-1 |
+| Course length: 13 to 16 periods vs about 10 | All |
+| Also support the current XRP | All |

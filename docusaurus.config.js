@@ -90,6 +90,13 @@ const config = {
             label: 'Teacher Guide',
           },
           {
+            // Temporary planning page: remove once the lessons are mostly written.
+            type: 'doc',
+            docId: 'outline/index',
+            position: 'left',
+            label: 'Outline',
+          },
+          {
             href: 'https://xrpcode.wpi.edu',
             label: 'XRP Code IDE',
             position: 'right',
