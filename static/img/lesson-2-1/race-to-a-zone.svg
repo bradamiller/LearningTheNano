@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="fT fD">
+  <title id="fT">Race to a zone</title>
+  <desc id="fD">A field seen from above, made of square tiles. On the left, a green start zone with a small robot inside it, facing right. On the right, a blue target zone. A dashed arrow runs from the robot to the target zone. Below: start with the whole robot in the start zone, press the button, and stop with the whole robot inside the target zone. Fastest robot that stops inside wins.</desc>
+  <style>
+    .h   { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: #142D50; }
+    .n   { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 13.5px; fill: #343A40; }
+    .zs  { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #2B8A3E; }
+    .zt  { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #22527B; }
+  </style>
+  <defs>
+    <pattern id="tiles" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="80" height="80" fill="#F4F5F7"/>
+      <path d="M80 0 H0 V80" fill="none" stroke="#D3D7DB" stroke-width="2"/>
+    </pattern>
+    <marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#142D50"/></marker>
+  </defs>
+
+  <text class="h" x="380" y="28" text-anchor="middle">Race to a zone</text>
+  <rect x="60" y="45" width="640" height="160" fill="url(#tiles)" stroke="#9AA1A8" stroke-width="2"/>
+
+  <!-- start zone -->
+  <rect x="80" y="75" width="120" height="100" fill="#2B8A3E" fill-opacity="0.15" stroke="#2B8A3E" stroke-width="3" stroke-dasharray="8 5"/>
+  <text class="zs" x="140" y="196" text-anchor="middle">START</text>
+  <!-- target zone -->
+  <rect x="540" y="75" width="140" height="100" fill="#22527B" fill-opacity="0.15" stroke="#22527B" stroke-width="3"/>
+  <text class="zt" x="610" y="196" text-anchor="middle">TARGET</text>
+
+  <!-- robot, front to the right -->
+  <g transform="translate(140,125)">
+    <rect x="-26" y="-22" width="52" height="44" rx="7" fill="#D3D7DB" stroke="#5F666D" stroke-width="2"/>
+    <rect x="-14" y="-31" width="26" height="9" rx="3" fill="#343A40"/>
+    <rect x="-14" y="22" width="26" height="9" rx="3" fill="#343A40"/>
+    <path d="M 14 -8 L 24 0 L 14 8 z" fill="#C92A2A"/>
+  </g>
+  <line x1="180" y1="125" x2="530" y2="125" stroke="#142D50" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#aB)"/>
+
+  <text class="n" x="380" y="236" text-anchor="middle">1. Start with the whole robot inside START.  2. Press the button.</text>
+  <text class="n" x="380" y="258" text-anchor="middle">3. Stop with the whole robot inside TARGET. No touching the robot.</text>
+  <text class="n" x="380" y="284" text-anchor="middle">The fastest robot that stops inside wins.</text>
+</svg>

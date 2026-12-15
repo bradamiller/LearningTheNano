@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-hold="5.30" viewBox="0 0 680 350" width="680" height="350" role="img" aria-labelledby="fT fD">
+  <title id="fT">Motor case: spin</title>
+  <desc id="fD">An animation, seen from above, of an XRP with the left side driving backward and the right side forward, shown by arrows beside the wheels that ride along with it. A faded copy marks where it started, and a blue line traces the path of the point midway between its wheels. A purple target marks the point it turns around, joined to the robot by a dashed line: here it is midway between the wheels, so the robot turns on the spot.</desc>
+  <style>
+    .h   { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #22527B; }
+    .n   { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 12.5px; fill: #343A40; }
+    .nb  { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #142D50; }
+    .sm  { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #6C757D; }
+    .ax  { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #6C757D; }
+    .m   { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; fill: #142D50; }
+    .ms  { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #343A40; }
+  </style>
+  <defs>
+    <marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22527B"/></marker>
+    <marker id="aW" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FFFFFF"/></marker>
+    <marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6C757D"/></marker>
+    <marker id="aR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D1182C"/></marker>
+    <marker id="aGr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/></marker>
+    <marker id="pcArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6C757D"/>
+    </marker>
+    <marker id="pcDim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,1 L5,5 L0,9" fill="none" stroke="#142D50" stroke-width="1.6"/>
+    </marker>
+
+    <!-- The XRP from above, traced from SparkFun's top-view photo. Front is UP.
+         Origin = center of rotation (the pen hole between the drive wheels).
+         Units: 1 unit = 4 photo px; the sensors are 60 units (8.75 cm) ahead of the origin. -->
+    <g id="pcXRP" stroke-linejoin="round">
+      <!-- rails out to the front casters -->
+      <rect x="-59" y="-80" width="8" height="40" fill="#C3C8CD" stroke="#5F666D" stroke-width="1.3"/>
+      <rect x="51"  y="-80" width="8" height="40" fill="#C3C8CD" stroke="#5F666D" stroke-width="1.3"/>
+      <!-- main chassis plate -->
+      <rect x="-59" y="-46" width="118" height="75" rx="8" fill="#D3D7DB" fill-opacity="0.92" stroke="#5F666D" stroke-width="1.5"/>
+      <rect x="-50" y="-38" width="100" height="58" rx="4" fill="#E9ECEF" fill-opacity="0.85" stroke="#9AA1A8" stroke-width="0.8"/>
+      <!-- caster bosses at the front corners -->
+      <circle cx="-49" cy="-79" r="10" fill="#C3C8CD" stroke="#5F666D" stroke-width="1.3"/>
+      <circle cx="49"  cy="-79" r="10" fill="#C3C8CD" stroke="#5F666D" stroke-width="1.3"/>
+      <circle cx="-49" cy="-79" r="4.5" fill="#F1EBDD" stroke="#8A7E62" stroke-width="0.8"/>
+      <circle cx="49"  cy="-79" r="4.5" fill="#F1EBDD" stroke="#8A7E62" stroke-width="0.8"/>
+      <!-- drive wheels -->
+      <rect x="-56" y="-21" width="11" height="42" rx="3.5" fill="#2B2B2B"/>
+      <rect x="45"  y="-21" width="11" height="42" rx="3.5" fill="#2B2B2B"/>
+      <line x1="-50.5" y1="-17" x2="-50.5" y2="17" stroke="#6C757D" stroke-width="1"/>
+      <line x1="50.5"  y1="-17" x2="50.5"  y2="17" stroke="#6C757D" stroke-width="1"/>
+      <!-- battery latches -->
+      <rect x="-40" y="-30" width="6" height="12" rx="2" fill="#F05A28"/>
+      <rect x="34"  y="-30" width="6" height="12" rx="2" fill="#F05A28"/>
+      <!-- controller board -->
+      <rect x="-24" y="-42" width="48" height="37" rx="2" fill="#D1182C"/>
+      <rect x="-6" y="-41" width="12" height="35" rx="1" fill="#2B2B2B"/>
+      <!-- servo + arm at the back -->
+      <rect x="-26" y="22" width="15" height="13" rx="1.5" fill="#2B2B2B"/>
+      <rect x="-34" y="24" width="8" height="26" rx="2" fill="#AEB4BA" stroke="#5F666D" stroke-width="1"/>
+      <!-- rangefinder bracket, board and the two cylinders -->
+      <rect x="-16" y="-58" width="32" height="13" rx="2" fill="#AEB4BA" stroke="#5F666D" stroke-width="1"/>
+      <rect x="-18" y="-65" width="36" height="8" rx="1.5" fill="#B5172A"/>
+      <circle cx="-8" cy="-68" r="5.5" fill="#E4E7EA" stroke="#868E96" stroke-width="1"/>
+      <circle cx="8"  cy="-68" r="5.5" fill="#E4E7EA" stroke="#868E96" stroke-width="1"/>
+      <!-- the two line sensors, under the rangefinder (drawn as if seen through it) -->
+      <circle cx="-6.5" cy="-60" r="4" fill="#FFD43B" stroke="#142D50" stroke-width="1.4"/>
+      <circle cx="6.5"  cy="-60" r="4" fill="#FFD43B" stroke="#142D50" stroke-width="1.4"/>
+      <!-- center of rotation: the pen hole -->
+      <circle cx="0" cy="0" r="5" fill="#FFFFFF" stroke="#142D50" stroke-width="1.8"/>
+      <circle cx="0" cy="0" r="1.8" fill="#142D50"/>
+    </g>
+
+    <!-- the same robot after a right turn, as a dashed ghost -->
+    <g id="pcGhost" fill="none" stroke="#343A40" stroke-width="1.4" stroke-dasharray="4 3">
+      <path d="M -51 -46 V -72 M 51 -46 V -72 M -59 -36 V -79 M 59 -36 V -79 M -59 -46 H 59"/>
+      <circle cx="-49" cy="-79" r="10"/>
+      <circle cx="49"  cy="-79" r="10"/>
+      <rect x="-18" y="-65" width="36" height="8" rx="1.5"/>
+      <circle cx="-6.5" cy="-60" r="4.5" fill="#FFFFFF" stroke="#D1182C" stroke-width="2.4" stroke-dasharray="none"/>
+      <circle cx="6.5"  cy="-60" r="4.5" fill="#FFFFFF" stroke="#D1182C" stroke-width="2.4" stroke-dasharray="none"/>
+    </g>
+  </defs>
+  <style>.halo{paint-order:stroke;stroke:#F3F4F6;stroke-width:5px;stroke-linejoin:round}</style><rect width="680" height="350" fill="#FFFFFF"/>
+  <text class="h" x="20" y="26">Which way will it drive?</text>
+  <rect x="20" y="40" width="640" height="300" rx="10" fill="#F3F4F6" stroke="#DEE2E6"/>
+  <g opacity="0.22" transform="translate(340 195) rotate(0) scale(0.75)"><use href="#pcXRP"/></g>
+  <g><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.9447;0.9982;1.0000;1" dur="5.61s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0;340.0 195.0" keyTimes="0.00000;0.16043;0.16875;0.17706;0.18538;0.19370;0.20202;0.21034;0.21866;0.22698;0.23529;0.24361;0.25193;0.26025;0.26857;0.27689;0.28520;0.29352;0.30184;0.31016;0.31848;0.32680;0.33512;0.34343;0.35175;0.36007;0.36839;0.37671;0.38503;0.39335;0.40166;0.40998;0.41830;0.42662;0.43494;0.44326;0.45157;0.45989;0.46821;0.47653;0.48485;0.49317;0.50149;0.50980;0.51812;0.52644;0.53476;0.54308;0.55140;0.55971;0.56803;0.57635;0.58467;0.59299;0.60131;0.60963;0.61794;0.62626;0.63458;0.64290;0.65122;0.65954;0.94474;0.99822;1.00000" dur="5.61s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="0.0;0.0;-4.9;-9.9;-14.8;-19.8;-24.7;-29.7;-34.6;-39.5;-44.5;-49.4;-54.4;-59.3;-64.2;-69.2;-74.1;-79.1;-84.0;-89.0;-93.9;-98.8;-103.8;-108.7;-113.7;-118.6;-123.5;-128.5;-133.4;-138.4;-143.3;-148.3;-153.2;-158.1;-163.1;-168.0;-173.0;-177.9;-182.8;-187.8;-192.7;-197.7;-202.6;-207.6;-212.5;-217.4;-222.4;-227.3;-232.3;-237.2;-242.1;-247.1;-252.0;-257.0;-261.9;-266.9;-271.8;-276.7;-281.7;-286.6;-291.6;-296.5;-296.5;-296.5;0.0" keyTimes="0.00000;0.16043;0.16875;0.17706;0.18538;0.19370;0.20202;0.21034;0.21866;0.22698;0.23529;0.24361;0.25193;0.26025;0.26857;0.27689;0.28520;0.29352;0.30184;0.31016;0.31848;0.32680;0.33512;0.34343;0.35175;0.36007;0.36839;0.37671;0.38503;0.39335;0.40166;0.40998;0.41830;0.42662;0.43494;0.44326;0.45157;0.45989;0.46821;0.47653;0.48485;0.49317;0.50149;0.50980;0.51812;0.52644;0.53476;0.54308;0.55140;0.55971;0.56803;0.57635;0.58467;0.59299;0.60131;0.60963;0.61794;0.62626;0.63458;0.64290;0.65122;0.65954;0.94474;0.99822;1.00000" dur="5.61s" repeatCount="indefinite"/><g transform="scale(0.75)"><use href="#pcXRP"/><g transform="translate(-80 0)"><path d="M -9 -35.0 L -9 35.0 L -20 35.0 L 0 55.0 L 20 35.0 L 9 35.0 L 9 -35.0 Z" fill="#FFFFFF" stroke="#D1182C" stroke-width="3" stroke-linejoin="round"/></g><g transform="translate(80 0)"><path d="M -9 35.0 L -9 -35.0 L -20 -35.0 L 0 -55.0 L 20 -35.0 L 9 -35.0 L 9 35.0 Z" fill="#FFFFFF" stroke="#D1182C" stroke-width="3" stroke-linejoin="round"/></g></g></g></g>
+  <g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;0.1604;0.9982" calcMode="discrete" dur="5.61s" repeatCount="indefinite"/><g><circle cx="340.0" cy="195.0" r="9" fill="#FFFFFF" stroke="#7B4FA0" stroke-width="3"/><path d="M 326.0 195.0 h 28 M 340.0 181.0 v 28" stroke="#7B4FA0" stroke-width="2.4"/><circle cx="340.0" cy="195.0" r="3" fill="#7B4FA0"/></g><text class="nb halo" x="340.0" y="312.0" text-anchor="middle" style="fill:#7B4FA0">turning center: midway between the wheels</text><text class="sm" x="340" y="330" text-anchor="middle">Blue: the path of the point midway between the wheels. Purple: the point it turns around.</text></g>
+  <text class="nb" x="40" y="70">Left side: backward</text><text class="nb" x="640" y="70" text-anchor="end">Right side: forward</text>
+</svg>

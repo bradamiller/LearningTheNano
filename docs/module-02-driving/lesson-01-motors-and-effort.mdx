@@ -7,7 +7,7 @@ sidebar_position: 1
 <LessonHeader
   eyebrow="Module 2 · Driving"
   title="Lesson 2-1 · Motors and Effort"
-  meta={['Blockly first, Python optional', 'Placeholder']}
+  meta={['About 45 min', 'Blockly first, Python optional', 'Field: a start zone and a target zone']}
 />
 
 <TeacherBanner>
@@ -15,23 +15,360 @@ Teacher mode is on. Gray boxes and this banner are visible only to you. Flip the
 switch (bottom-right) to preview the student view.
 </TeacherBanner>
 
-<Callout kind="note" title="Coming soon">
+Your robot has two motors, one for each wheel, and no steering wheel. Today you
+drive those two motors yourself: forward, backward, spinning and curving.
 
-This lesson hasn't been written yet. Below is its plan from the course concept.
+<Objectives>
+
+By the end of this lesson you will be able to:
+
+- Predict how the robot moves from what each wheel is doing
+- Use **Set effort** to run the motors, from `-1` (full backward) to `1` (full forward)
+- Explain why **effort** is not the same as **speed**
+- Steer with **Arcade**
+- Drive from a start zone and stop inside a target zone
+
+</Objectives>
+
+<TeacherNote title="Pacing (about 45 min)">
+
+- **Teach (10 min):** two wheels, four ways to drive them; the Set effort block.
+- **Hands-on (15 min):** forward and back, spin in place, curve.
+- **Teach (5 min):** effort vs. speed; Arcade.
+- **Hands-on (15 min):** race to a zone, then the climb-further rungs.
+
+</TeacherNote>
+
+## Two wheels, no steering wheel
+
+The robot can only control **how fast each wheel turns, and which way**. That is
+enough for every move it makes. Robots that steer this way are called
+**differential drive** robots.
+
+### Predict first
+
+Each picture shows the robot from above, front at the top. The arrows show what
+each wheel is doing: which way it turns, and how fast (longer arrow means faster).
+Decide what the robot will do, then press **Drive it** to check.
+
+<PlayFigure
+  src="/img/lesson-2-1/motors-straight-drive.svg"
+  alt="An XRP seen from above, front at the top; both side arrows point forward and are the same length. Pressing Drive it plays an animation: both sides forward at the same speed, so the robot drives straight ahead."
+  caption="1 · Both wheels forward, same speed."
+/>
+
+<PlayFigure
+  src="/img/lesson-2-1/motors-curve-drive.svg"
+  alt="An XRP seen from above, front at the top; both side arrows point forward, but the left one is much longer than the right. Pressing Drive it plays an animation: the robot curves to the right, around a point beyond its slower right side."
+  caption="2 · Both wheels forward, one faster."
+/>
+
+<PlayFigure
+  src="/img/lesson-2-1/motors-pivot-drive.svg"
+  alt="An XRP seen from above, front at the top; the right side has a forward arrow and the left side is marked stopped. Pressing Drive it plays an animation: the robot swings around its stopped left wheel."
+  caption="3 · One wheel forward, the other stopped."
+/>
+
+<PlayFigure
+  src="/img/lesson-2-1/motors-spin-drive.svg"
+  alt="An XRP seen from above, front at the top; the left side arrow points backward and the right side arrow points forward. Pressing Drive it plays an animation: the robot spins on the spot, around the point midway between its wheels."
+  caption="4 · One wheel forward, one backward."
+/>
+
+<CardGrid>
+  <InfoCard tag="Same" title="Same speed">
+    Drives straight.
+  </InfoCard>
+  <InfoCard tag="Different" title="One side faster">
+    Curves toward the slower side. Bigger difference, tighter curve.
+  </InfoCard>
+  <InfoCard tag="Opposite" title="Opposite directions">
+    Spins in place.
+  </InfoCard>
+</CardGrid>
+
+<KnowledgeCheck
+  question="Your robot should drive straight, but it drifts to the left. What does that tell you?"
+  options={[
+    {text: 'Both wheels are turning at exactly the same speed'},
+    {text: 'The right wheel is turning a little faster than the left', correct: true},
+    {text: 'The wheels are turning in opposite directions'},
+    {text: 'One wheel is stopped'},
+  ]}
+  explanation="The faster wheel travels farther, so the robot curves toward the slower side. Drifting left means the right wheel is winning."
+/>
+
+<TeacherNote title="These pictures show the full-size XRP">
+
+The animations are drawn from the full-size XRP. The Nano drives the same way,
+two wheels and no steering, so the ideas carry over. Nano versions of the
+pictures are coming.
+
+</TeacherNote>
+
+## The Set effort block
+
+**Set effort** <Block name="set_effort" /> runs each motor on its own. You give
+it one number for the left wheel and one for the right.
+
+<Figure
+  src="/img/lesson-2-1/effort-scale.svg"
+  alt="A number line from -1 to 1. -1 is full backward, -0.5 half backward, 0 stopped, 0.5 half forward, 1 full forward. Wheels above each value have arrows: red pointing back for negative numbers, green pointing forward for positive ones."
+  caption="Effort goes from -1 to 1. The sign is the direction; the size is how hard the motor pushes."
+/>
+
+Set effort **starts** the motors and goes straight on to the next block. The
+motors keep running until something stops them. So we add a **Sleep** to let
+them run for a while:
+
+<BlockProgram
+  blocks={[
+    {name: 'wait_for_button_press', note: 'wait until you press the robot\'s button'},
+    {name: 'set_effort', note: 'left 0.5, right 0.5: both wheels forward'},
+    {name: 'sleep', note: '2 seconds: the motors run the whole time'},
+  ]}
+  caption="Drive forward for 2 seconds. The motors stop when the program ends."
+/>
+
+Three things stop the motors:
+
+- **Stop motors** <Block name="stop_motors" />
+- Another Set effort with `0` for both wheels
+- The end of the program
+
+<KnowledgeCheck
+  question="What does Set effort with left 0.5 and right -0.5 do?"
+  options={[
+    {text: 'Drives straight'},
+    {text: 'Spins in place', correct: true},
+    {text: 'Drives backward'},
+    {text: 'Curves gently'},
+  ]}
+  explanation="One wheel goes forward and the other backward, so the robot turns on the spot."
+/>
+
+<TeacherNote title="Why Wait for button">
+
+Putting **Wait for button** first means the robot sits still after RUN until a
+student presses its button. That gives them time to unplug the cable and set the
+robot down in the start zone. Make it a habit for every driving program.
+
+</TeacherNote>
+
+## Activity · Drive it yourself
+
+Climb as far as you can. Each rung changes only the Set effort numbers (and
+sometimes the Sleep).
+
+**1. Forward and back.** Drive forward for 2 seconds, then backward for 2
+seconds, to end up where you started.
+
+<BlockProgram
+  blocks={[
+    {name: 'wait_for_button_press'},
+    {name: 'set_effort', note: 'left 0.5, right 0.5: forward'},
+    {name: 'sleep', note: '2 seconds'},
+    {name: 'set_effort', note: 'left -0.5, right -0.5: backward'},
+    {name: 'sleep', note: '2 seconds'},
+  ]}
+  caption="Out and back. Did it land exactly where it started?"
+/>
+
+**2. Spin in place.** Make the wheels go in opposite directions. Can you make it
+spin the other way? Can you find the Sleep that makes exactly one full turn?
+
+**3. Curve.** Keep both wheels going forward, but give one wheel more effort than
+the other. Which way does it curve? What makes the curve tighter?
+
+**You've succeeded when:**
+
+- [ ] Your robot drove out and back
+- [ ] It spun in place both ways
+- [ ] It curved left and right, and you can say which wheel was faster each time
+
+<TeacherNote title="Snags">
+
+- **Nothing moves:** check the power switch and battery, and that the program
+  has a Sleep. Without it, the program ends straight away and the motors stop.
+- **Out-and-back doesn't land on the start:** expected. Timed driving is never
+  exact. This sets up the next section and Lesson 2-2.
+- **Very low efforts may not move the robot at all.** The motor needs a little
+  push to get going.
+
+</TeacherNote>
+
+## Effort is not speed
+
+The block is called Set **effort**, not set speed. Effort is **how hard the
+motors push**. Speed is **how fast the robot actually goes**. Think of riding a
+bike: pedal just as hard uphill and you slow down; pedal the same on the flat and
+you go faster.
+
+**Speed** works the other way round. You pick the speed you want, and the robot
+changes its own effort to keep it: pushing harder uphill, easing off downhill.
+Press each button and watch the two gauges.
+
+<PlayFigure
+  src="/img/lesson-2-1/effort-vs-speed-on-a-hill.svg"
+  alt="An animation of an XRP, seen from the side, driving over a hill, with an effort gauge and a speed gauge beside it. Effort control: the effort gauge stays the same the whole way, and the robot crawls uphill and speeds up downhill; red dots dropped at equal times bunch together uphill and spread out downhill. Speed control: the speed gauge stays the same while the effort gauge climbs high uphill and drops low downhill; blue dots are evenly spaced."
+  caption="Effort control keeps the effort the same, so the hill changes the speed. Speed control keeps the speed the same by changing the effort."
+/>
+
+XRPCode has a block for each:
+
+<BlockProgram
+  blocks={[
+    {name: 'set_effort', note: 'how hard each motor pushes, -1 to 1'},
+    {name: 'set_speed', note: 'how fast each wheel goes, in cm per second'},
+  ]}
+  caption="Set effort picks the push. Set speed picks the speed and adjusts the push for you."
+/>
+
+**Try it.** Hold the robot so its wheels are off the table and run a Set effort
+program. Gently press a pencil against one wheel: it slows down. Now try the same
+with **Set speed** <Block name="set_speed" />. What does the motor do when you
+press?
+
+<KnowledgeCheck
+  question="You set both motors to effort 0.5 and drive on a smooth floor, then on thick carpet. What happens?"
+  options={[
+    {text: 'Same speed on both: effort sets the speed'},
+    {text: 'Slower on the carpet: same push, more for it to push against', correct: true},
+    {text: 'Faster on the carpet'},
+    {text: 'It will not move on carpet'},
+  ]}
+  explanation="Effort is the push, not the result. The same push against more resistance gives less speed, like pedalling uphill."
+/>
+
+<KnowledgeCheck
+  question="A robot is set to hold a steady speed as it drives up and over a hill. What does its effort do?"
+  options={[
+    {text: 'Stays the same the whole way'},
+    {text: 'Goes up on the way up and down on the way down', correct: true},
+    {text: 'Goes down on the way up'},
+    {text: 'Drops to zero at the top'},
+  ]}
+  explanation="Speed control changes the effort by itself to keep the speed you asked for."
+/>
+
+<TeacherNote title="Effort vs. speed: name it">
+
+Students will read "effort 0.5" as "half speed" and then be puzzled when the same
+program goes a different distance on carpet, on a slope, or with a tired battery.
+The bike-uphill picture lands fastest. If you have a ramp or a carpet square, run
+one Set effort program on both back to back: thirty seconds of demo and it sticks.
+
+Set speed uses the wheel encoders to measure speed and adjust the effort, which
+is a preview of Lesson 2-2. Younger groups can skip the Set speed try-it.
+
+</TeacherNote>
+
+## Steering with Arcade
+
+Setting two numbers for every move gets fiddly. **Arcade** <Block name="arcade" />
+works like a game controller. You give it:
+
+- **Straight:** how fast to go forward (negative goes backward)
+- **Turn:** how hard to turn. `0` is straight; positive turns left, negative
+  turns right.
+
+Arcade works out the two wheel efforts for you.
+
+<BlockProgram
+  blocks={[
+    {name: 'wait_for_button_press'},
+    {name: 'arcade', note: 'Straight 0.5, Turn 0.3: forward, curving left'},
+    {name: 'sleep', note: '3 seconds'},
+  ]}
+  caption="Forward and curving left. More Turn makes a tighter curve."
+/>
+
+<KnowledgeCheck
+  question="In Arcade, what does changing Turn from 0.3 to 0.6 do?"
+  options={[
+    {text: 'Makes a bigger circle'},
+    {text: 'Makes a tighter circle', correct: true},
+    {text: 'Makes the robot go faster in a straight line'},
+    {text: 'Makes the robot drive straight'},
+  ]}
+  explanation="Turn is how hard the robot bends. More bend at the same forward speed means a tighter circle."
+/>
+
+## Activity · Race to a zone
+
+<Figure
+  src="/img/lesson-2-1/race-to-a-zone.svg"
+  alt="A tiled field seen from above. A small robot sits in a green start zone on the left, facing right. A dashed arrow leads to a blue target zone on the right. Rules below: start inside START, press the button, stop with the whole robot inside TARGET, no touching. The fastest robot that stops inside wins."
+  caption="Start inside the start zone. Stop with the whole robot inside the target zone."
+/>
+
+1. Plan first: which blocks, and roughly what numbers?
+2. Test, look where the robot stops, change one number, test again.
+3. When you stop inside the zone every time, try to get there faster.
+
+**You've succeeded when** your robot stops with all of it inside the target zone,
+three runs in a row.
+
+<Callout kind="tip" title="Change one number at a time">
+
+If you change the effort and the Sleep together, you can't tell which one fixed
+it, or which one broke it.
 
 </Callout>
 
-## Big idea
+### Climb further
 
-Motors, effort and direction. A program is a list of steps.
+- **Go fast.** More effort means less Sleep. What happens to stopping accuracy
+  when you go faster?
+- **Back in.** Start facing away from the target and reverse into it.
+- **Around a block.** Put an object between the zones and curve around it with
+  Arcade.
 
-## Hands-on ladder
+<KnowledgeCheck
+  question="Your robot reaches the target zone on a fresh battery but stops short when the battery is low. Why?"
+  options={[
+    {text: 'The program changed'},
+    {text: 'Same effort and same time, but a weaker battery pushes less, so it goes slower and less far', correct: true},
+    {text: 'The Sleep block runs faster on a low battery'},
+    {text: 'Set effort only works on a full battery'},
+  ]}
+  explanation="A time is not a distance. The same effort for the same time covers a different distance on a different battery or floor. In Lesson 2-2 the robot measures distance itself."
+/>
 
-Every class does the first rung, and each group climbs as far as it can.
+<TeacherNote title="Running the race">
 
-1. Drive forward and back.
-2. Spin in place.
-3. Curve by running the wheels at different speeds.
-4. Race to a zone on the mat.
+- **Field:** use the grid side of the tiles. Mark a start zone and a target zone
+  with tape if the print has none. About 1 m (3 ft) apart is a good first race.
+- **Rule that matters:** the whole robot must be inside the zone. Students can
+  check by looking straight down.
+- **The real lesson:** groups find their numbers stop working when the battery
+  runs down or they move to another tile. Name it: the robot is only guessing
+  distance from time. Lesson 2-2 fixes that with the encoders.
+- **More support:** give the forward-and-back program to start from. **More
+  challenge:** Back in, then Around a block.
 
-**Game mission it unlocks:** Leave the start zone
+</TeacherNote>
+
+## Wrap-up
+
+- How does a two-wheeled robot turn? (By running its wheels at different speeds
+  or in different directions.)
+- What effort makes a wheel go full backward? (`-1`.)
+- What's the difference between effort and speed? (Effort is how hard the motor
+  pushes; speed is how fast it actually goes.)
+- Why is stopping after a set time not exact? (The same effort for the same time
+  goes a different distance on a different floor or battery.)
+
+<TeacherNote title="Not yet checked on a Nano">
+
+- The animations show the full-size XRP. Nano versions go in
+  `static/img/lesson-2-1/` with the same file names.
+- Not yet checked on a real Nano: the lowest effort that still moves it, which
+  way positive Turn bends in Arcade, and the speed range for Set speed.
+
+</TeacherNote>
+
+## Resources
+
+- [XRPCode](https://xrpcode.wpi.edu)
+- [XRP User Guide](https://xrpusersguide.readthedocs.io/)

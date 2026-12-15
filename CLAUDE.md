@@ -56,6 +56,20 @@ list each module's lessons; each lesson page is a placeholder holding its plan f
 
 Use `<Callout>` for boxes: Docusaurus `:::` admonitions do not render on these sites.
 
+## Pictures waiting for Nano versions
+
+Some lessons use full-size XRP pictures until Nano versions are shot. Replace
+each file in place, keeping its name, so the lesson needs no edits:
+
+- Lesson 2-1, `static/img/lesson-2-1/`: `motors-straight-drive.svg`,
+  `motors-curve-drive.svg`, `motors-pivot-drive.svg`, `motors-spin-drive.svg`
+  (wheel directions for turning) and `effort-vs-speed-on-a-hill.svg`. These are
+  animated SVGs from LearningPython lesson 1-6 (`static/img/lesson-06/`) played by
+  `<PlayFigure>`. If a Nano version is a still photo or a different format, change
+  the `src` in `docs/module-02-driving/lesson-01-motors-and-effort.mdx` and use
+  `<Figure>` instead.
+- Lesson 1-3, `static/img/lesson-1-3/`: XRPCode screenshots from the XRP User Guide.
+
 ## Hosting
 
 GitHub Pages project site at https://bradamiller.github.io/LearningTheNano/, so
