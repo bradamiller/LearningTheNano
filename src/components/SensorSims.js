@@ -71,7 +71,7 @@ function Sparkline({series, min, max, threshold, colors, width = 220, height = 7
 }
 
 // The Nano seen from above, facing +x, centred on 0,0. size = body width in px.
-function NanoTop({size, eyes = false, sensors = null, ghost = false}) {
+export function NanoTop({size, eyes = false, sensors = null, ghost = false}) {
   const h = size / 2;
   const wheelW = size * 0.5;
   const wheelT = size * 0.14;

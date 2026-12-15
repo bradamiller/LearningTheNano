@@ -75,6 +75,17 @@ export default function BlocklyView({program, caption, alt}) {
         const rm = B.renderManagement;
         return (rm && rm.finishQueuedRenders ? rm.finishQueuedRenders() : Promise.resolve()).then(() => {
           if (cancelled || !host.current) return;
+          // A function definition and the main program: stack them in a column,
+          // in the order the XML gives (read-only blocks can't use cleanUp()).
+          const tops = ws.getTopBlocks(true);
+          if (tops.length > 1) {
+            let y = 0;
+            tops.forEach((b) => {
+              const r = b.getBoundingRectangle();
+              b.moveBy(-r.left, y - r.top);
+              y = b.getBoundingRectangle().bottom + 28;
+            });
+          }
           const bb = ws.getBlocksBoundingBox();
           const w = Math.ceil(bb.right - bb.left) + 2 * PAD;
           const h = Math.ceil(bb.bottom - bb.top) + 2 * PAD;

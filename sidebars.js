@@ -19,7 +19,7 @@ const sidebars = {
         'module-01-getting-started/lesson-01-assembling-the-nano',
         'module-01-getting-started/lesson-02-robot-components',
         'module-01-getting-started/lesson-03-using-xrpcode',
-        'module-01-getting-started/lesson-04-first-program-driving-a-square',
+        'module-01-getting-started/lesson-04-driving-shapes',
       ],
     },
     {

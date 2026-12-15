@@ -1527,3 +1527,24 @@ html[data-todos='on'] .navbar__item--todos { display: inline-block; }
 @media print { .sim__controls { display: none; } }
 .sim__steps--loop { list-style: none; padding-left: 0.6rem; }
 .sim__steps--loop li + li { margin-left: 1.2rem; }
+
+/* ---------- Shape animation (ShapeSims, Lesson 1-4) ---------- */
+.shapeSim__floor { fill: #fbfbf8; }
+[data-theme='dark'] .shapeSim__floor { fill: #f1f1ec; }
+.shapeSim__grid { stroke: #d9dde1; stroke-width: 1; }
+.shapeSim__path { fill: none; stroke: #2563eb; stroke-width: 3; stroke-dasharray: 2 6; stroke-linecap: round; stroke-linejoin: round; }
+.shapeSim__path--old { stroke: #94a3b8; stroke-width: 2.5; }
+.shapeSim__tape { fill: #e9d8a6; stroke: #c9b37a; stroke-width: 1; }
+.shapeSim__scale { stroke: #3c4247; stroke-width: 2; }
+.shapeSim__dialRow { display: flex; align-items: center; gap: 0.7rem; margin-top: 0.3rem; }
+.shapeSim__dial { width: 84px; height: 84px; flex: 0 0 84px; }
+.shapeSim__dialText { font: 700 15px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #e8edf2; }
+.shapeSim__stat { margin-top: 0; line-height: 1.5; }
+.shapeSim__verdict { margin-top: 0.55rem; padding: 0.4rem 0.5rem; border-radius: 6px; background: #4a2b14; color: #fde2c4; font-size: 0.88rem; font-weight: 600; }
+.shapeSim__verdict.is-ok { background: #14432a; color: #c7f5d9; }
+.shapeSim__code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88rem; }
+.sim__steps--loop.shapeSim__code li + li { margin-left: 0; }
+.shapeSim__def { margin-top: 0.35rem; color: #7a4984; }
+[data-theme='dark'] .shapeSim__def { color: #d6bddb; }
+.shapeSim__in, .shapeSim__in1 { margin-left: 1.1rem !important; }
+.shapeSim__in2 { margin-left: 2.2rem !important; }

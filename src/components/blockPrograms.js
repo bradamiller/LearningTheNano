@@ -18,6 +18,13 @@ function stack(blocks) {
 const program = (...blocks) =>
   `<xml xmlns="https://developers.google.com/blockly/xml">${stack(blocks).replace('<block ', '<block x="0" y="0" ')}</xml>`;
 
+// Several stacks in one picture (a function definition and the main program).
+// BlocklyView tidies them into a column, so the positions here only set order.
+const programs = (vars, ...stacks) =>
+  `<xml xmlns="https://developers.google.com/blockly/xml">${
+    vars.length ? `<variables>${vars.map((v) => `<variable id="v_${v}">${v}</variable>`).join('')}</variables>` : ''
+  }${stacks.map((st, k) => stack(st).replace('<block ', `<block x="0" y="${k * 220}" `)).join('')}</xml>`;
+
 // Statement blocks
 const dashboardStart = () => '<block type="xrp_dashboard_start_all"></block>';
 const waitButton = () => '<block type="xrp_wait_for_button_press"></block>';
@@ -25,6 +32,19 @@ const stopMotors = () => '<block type="xrp_stop_motors"></block>';
 const setEffort = (l, r) => `<block type="xrp_seteffort">${val('LEFT', num(l))}${val('RIGHT', num(r))}</block>`;
 const turn = (degrees, effort) =>
   `<block type="xrp_turn_effort">${val('degrees', typeof degrees === 'string' ? degrees : num(degrees))}${val('effort', num(effort))}</block>`;
+const straight = (cm, effort = 0.5) =>
+  `<block type="xrp_straight_effort">${val('dist', typeof cm === 'string' ? cm : num(cm))}${val('effort', num(effort))}</block>`;
+const repeat = (times, body) =>
+  `<block type="controls_repeat_ext">${val('TIMES', typeof times === 'string' ? times : num(times))}<statement name="DO">${stack(body)}</statement></block>`;
+// Your own blocks: a function definition (no return) and a call to it.
+const define = (name, args, body) =>
+  `<block type="procedures_defnoreturn"><mutation>${args.map((a) => `<arg name="${a}" varid="v_${a}"></arg>`).join('')}</mutation><field name="NAME">${name}</field><statement name="STACK">${stack(body)}</statement></block>`;
+const call = (name, args = {}) =>
+  `<block type="procedures_callnoreturn"><mutation name="${name}">${Object.keys(args).map((a) => `<arg name="${a}"></arg>`).join('')}</mutation>${
+    Object.values(args).map((v, k) => val(`ARG${k}`, numBlock(v))).join('')}</block>`;
+const getVar = (v) => `<block type="variables_get"><field name="VAR" id="v_${v}">${v}</field></block>`;
+const divide = (a, b) =>
+  `<block type="math_arithmetic"><field name="OP">DIVIDE</field>${val('A', num(a))}${val('B', b)}</block>`;
 const repeatUntil = (cond, body = []) =>
   `<block type="controls_whileUntil"><field name="MODE">UNTIL</field>${val('BOOL', cond)}${
     body.length ? `<statement name="DO">${stack(body)}</statement>` : ''}</block>`;
@@ -48,6 +68,46 @@ const nearWall = compare('LT', DIST, 28);
 const onLine = compare('GT', LEFT, 0.5);
 
 const PROGRAMS = {
+  // Lesson 1-4: driving shapes
+  'shape-straight': program(waitButton(), straight(20)),
+  'shape-straight-turn': program(waitButton(), straight(20), turn(90, 0.5)),
+  'shape-square-long': program(
+    waitButton(),
+    straight(20), turn(90, 0.5), straight(20), turn(90, 0.5),
+    straight(20), turn(90, 0.5), straight(20), turn(90, 0.5),
+  ),
+  'shape-square-repeat': program(waitButton(), repeat(4, [straight(20), turn(90, 0.5)])),
+  'shape-triangle-repeat': program(waitButton(), repeat(3, [straight(20), turn(120, 0.5)])),
+  'shape-three-triangles-copied': program(
+    waitButton(),
+    repeat(3, [straight(20), turn(120, 0.5)]),
+    repeat(3, [straight(20), turn(120, 0.5)]),
+    repeat(3, [straight(20), turn(120, 0.5)]),
+  ),
+  'shape-triangle-function': programs(
+    [],
+    [define('triangle', [], [repeat(3, [straight(20), turn(120, 0.5)])])],
+    [waitButton(), call('triangle'), call('triangle'), call('triangle')],
+  ),
+  'shape-triangle-side-length': programs(
+    ['side_length'],
+    [define('triangle', ['side_length'], [repeat(3, [straight(getVar('side_length')), turn(120, 0.5)])])],
+    [waitButton(), call('triangle', {side_length: 20}), call('triangle', {side_length: 30}), call('triangle', {side_length: 40})],
+  ),
+  'shape-polygon-function': programs(
+    ['sides', 'side_length'],
+    [define('polygon', ['sides', 'side_length'], [
+      repeat(getVar('sides'), [straight(getVar('side_length')), turn(divide(360, getVar('sides')), 0.5)]),
+    ])],
+    [
+      waitButton(),
+      call('polygon', {sides: 4, side_length: 30}),
+      call('polygon', {sides: 3, side_length: 30}),
+      call('polygon', {sides: 6, side_length: 20}),
+      call('polygon', {sides: 8, side_length: 15}),
+    ],
+  ),
+
   // Lessons 3-1 and 4-1: stream the sensors to the dashboard until the button is pressed
   'sensor-dashboard': program(dashboardStart(), waitButton()),
 

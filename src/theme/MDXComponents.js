@@ -10,6 +10,7 @@ import {
   LineSensorDashboardSim,
   SensorRoamSim,
 } from '@site/src/components/SensorSims';
+import ShapeSim from '@site/src/components/ShapeSims';
 import Callout from '@site/src/components/Callout';
 import OptionalExtension, {SideBySide} from '@site/src/components/OptionalExtension';
 import {
@@ -41,6 +42,7 @@ export default {
   RangefinderDashboardSim,
   LineSensorDashboardSim,
   SensorRoamSim,
+  ShapeSim,
   Reveal,
   Callout,
   OptionalExtension,

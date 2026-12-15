@@ -68,6 +68,13 @@ Use `<Callout>` for boxes: Docusaurus `:::` admonitions do not render on these s
   `<LineSensorDashboardSim />` and `<SensorRoamSim sensor="range|line" />`,
   interactive SVG animations for Lessons 3-1 and 4-1. Readings in them are
   examples; tune the constants at the top of each sim once a Nano is measured.
+- `src/components/ShapeSims.js`: `<ShapeSim variant="free|triangle|polygon" />`,
+  the Lesson 1-4 animation: the Nano drives a shape from a tape start mark,
+  with a running total of degrees turned and whether the shape closed. Turns
+  are drawn to the left (positive = counterclockwise); flip if a Nano differs.
+- `<BlocklyView>` programs can hold a function definition and a main program
+  (`programs(vars, ...stacks)` in `blockPrograms.js`); BlocklyView stacks them
+  in a column in the order given.
 
 ## Pictures waiting for Nano versions
 
@@ -82,6 +89,9 @@ each file in place, keeping its name, so the lesson needs no edits:
   the `src` in `docs/module-02-driving/lesson-01-motors-and-effort.mdx` and use
   `<Figure>` instead.
 - Lesson 1-3, `static/img/lesson-1-3/`: XRPCode screenshots from the XRP User Guide.
+- Lesson 1-4, `static/img/lesson-1-4/`: two XRPCode screenshots from LearningPython
+  lesson 1-4 (the function gear bubble shows a function named square; the lesson's
+  function is triangle). Replace with triangle versions when convenient.
 - Lesson 3-1, `static/img/lesson-3-1/open-the-dashboard.svg` and Lesson 4-1,
   `static/img/lesson-4-1/how-the-line-sensor-sees.svg`: drawings, not
   screenshots. Replace with real XRPCode dashboard screenshots or Nano photos.
