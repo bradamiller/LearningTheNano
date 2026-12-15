@@ -7,7 +7,7 @@ sidebar_position: 1
 <LessonHeader
   eyebrow="Module 4 · Line Following"
   title="Lesson 4-1 · The Line Sensor"
-  meta={['Blockly first, Python optional', 'Placeholder']}
+  meta={['About 50 min', 'Blockly', 'Field: a circle of black tape per pair']}
 />
 
 <TeacherBanner>
@@ -15,24 +15,258 @@ Teacher mode is on. Gray boxes and this banner are visible only to you. Flip the
 switch (bottom-right) to preview the student view.
 </TeacherBanner>
 
-<Callout kind="note" title="Coming soon">
+The rangefinder looks ahead. The **line sensor** looks down. It tells the robot
+whether the floor under it is light or dark, so the robot can find a line, stop
+at it, and stay inside it.
 
-This lesson hasn't been written yet. Below is its plan from the course concept.
+You already know the steps from [Lesson 3-1](../module-03-measuring-distance/lesson-01-the-rangefinder.mdx):
+watch the sensor on the dashboard, stop, turn around, then turn a random amount.
+Same plan, new sensor.
 
-</Callout>
+<Objectives>
 
-## Big idea
+By the end of this lesson you will be able to:
 
-The line sensor sees light and dark.
+- Explain how the line sensor tells light from dark
+- Read the line sensor's live values on the dashboard
+- Drive to a line and stop at it
+- Turn around at a line, and use random turns to keep a robot inside a circle
 
-## Hands-on ladder
+</Objectives>
 
-Every class does the first rung, and each group climbs as far as it can.
+<TeacherNote title="Pacing (about 50 min)">
 
-1. Print sensor values on and off a line.
-2. In a 12 to 18 inch circle: drive until the edge and stop.
-3. Turn 180 degrees and keep going.
-4. Turn a random 135 to 225 degrees.
-5. Robot sumo: two robots, first one pushed out loses.
+- **Teach (10 min):** how the line sensor sees (the slide animation); add it to the dashboard.
+- **Hands-on (10 min):** dashboard: slide the robot on and off the tape.
+- **Teach (5 min):** the 3-1 stop program with the line sensor block swapped in.
+- **Hands-on (10 min):** stop at the line.
+- **Teach (5 min):** turn around and random turns, as in 3-1.
+- **Hands-on (10 min):** stay in the circle; the climb-further rungs.
 
-**Game mission it unlocks:** Use lines as landmarks
+Activities 1 to 4 are the required lesson. Robot sumo is optional. Line
+following comes in Lesson 4-2.
+
+</TeacherNote>
+
+## How the line sensor sees
+
+Under the front of the robot are small **light sensors**. Each one shines an
+invisible light at the floor and measures how much bounces back.
+
+<Figure
+  src="/img/lesson-4-1/how-the-line-sensor-sees.svg"
+  alt="Two side views of a line sensor, each with a light and a detector pointing down. Over white floor, a thick beam bounces back up to the detector and the reading is small, about 0.1. Over black tape, the tape soaks up the light, only a faint beam comes back, and the reading is big, about 0.9."
+  caption="White bounces the light back: a small number. Black soaks it up: a big number."
+/>
+
+The reading goes from **0** (very light) to **1** (very dark). There are two of
+these sensors, a **left** one and a **right** one. Drag the robot across the
+tape and watch both readings.
+
+<LineSensorDashboardSim />
+
+<KnowledgeCheck
+  question="The left sensor reads 0.87 and the right sensor reads 0.11. Where is the line?"
+  options={[
+    {text: 'Under the right sensor'},
+    {text: 'Under the left sensor', correct: true},
+    {text: 'Under both sensors'},
+    {text: 'Nowhere near the robot'},
+  ]}
+  explanation="A big number means dark. Only the left sensor sees the dark tape."
+/>
+
+## The dashboard again
+
+Use the same dashboard program as in Lesson 3-1. This time, press **+** on the
+dashboard and add **Reflectance**. It shows the **Left** and **Right** readings.
+
+<BlocklyView
+  program="sensor-dashboard"
+  alt="Two blocks: Dashboard start all, then Wait for button press."
+  caption="The same program as Lesson 3-1. It sends every sensor to the dashboard until you press the button."
+/>
+
+### Activity 1 · Explore with the dashboard
+
+Run the program with the robot on your white board or paper. Then:
+
+- Slide the robot slowly across the tape, left to right.
+- Lift the robot a little off the floor. What happens?
+- Try other things: the table, your sleeve, a printed picture.
+
+**You've succeeded when:**
+
+- [ ] You wrote down the reading on white and the reading on the tape
+- [ ] You saw the left and right readings change one after the other
+- [ ] You can pick a number halfway between white and black
+
+<TeacherNote title="Why the halfway number matters">
+
+The programs below use **0.5** as the line between "white" and "black". That
+works if white reads low and the tape reads high, which is typical. If a
+group's white surface reads 0.4 or the tape only 0.6, have them use their own
+halfway number. That's the reason for writing both down.
+
+</TeacherNote>
+
+## Stop at the line
+
+This is the stop program from Lesson 3-1 with one change: instead of checking
+the distance, the robot checks the **left line sensor**, and it stops when the
+reading is **more than** 0.5, meaning dark.
+
+<BlocklyView
+  program="line-stop"
+  alt="Wait for button press. Set effort left 0.5 right 0.5. Repeat until Left reflectance is greater than 0.5. Stop motors."
+  caption="Drive forward until the left sensor sees the dark line, then stop."
+/>
+
+<CardGrid>
+  <InfoCard tag="3-1" title="Rangefinder">
+    Repeat until distance **&lt;** 28
+  </InfoCard>
+  <InfoCard tag="4-1" title="Line sensor">
+    Repeat until left reflectance **&gt;** 0.5
+  </InfoCard>
+</CardGrid>
+
+The **Left reflectance** block <Block name="reflectance" /> is with the
+rangefinder block in the robot's sensor blocks.
+
+### Activity 2 · Stop at the line
+
+Put the robot inside your circle of tape, facing the edge, and run it.
+
+**You've succeeded when** the robot stops with its front just over the tape,
+three runs in a row, from different starting spots.
+
+<KnowledgeCheck
+  question="Why does the line program use greater than (>) when the rangefinder program used less than (<)?"
+  options={[
+    {text: 'It doesn\'t matter which you use'},
+    {text: 'The wall gets closer (smaller number), but the line gets darker (bigger number)', correct: true},
+    {text: 'The line sensor counts backward'},
+    {text: 'Greater than is faster'},
+  ]}
+  explanation="Ask what the number does when the robot arrives. Distance drops as it nears the wall; darkness rises as it reaches the tape."
+/>
+
+## Stay inside the circle
+
+Now copy your turn-around program from Lesson 3-1 and swap in the line sensor.
+The robot drives across the circle, sees the edge, and turns around. Then make
+the turn random, 135° to 225°, so it wanders the whole circle.
+
+<BlocklyView
+  program="line-turn-around"
+  alt="Wait for button press. Repeat while true: if Left reflectance is greater than 0.5, Turn 180 degrees with effort 0.5; else Set effort left 0.5 right 0.5."
+  caption="Repeat forever. If the left sensor sees the line, turn around. Else, drive."
+/>
+
+<BlocklyView
+  program="line-random"
+  alt="The same program, but the Turn block's degrees is a random integer from 135 to 225."
+  caption="Random turns between 135° and 225°, so the robot explores the whole circle."
+/>
+
+Press **Turn around**, then **Random turns**, and compare the trails.
+
+<SensorRoamSim sensor="line" />
+
+### Activity 3 · Turn around at the edge
+
+**You've succeeded when** your robot turns around at the edge five times in a
+row without leaving the circle.
+
+### Activity 4 · Wander the circle
+
+**You've succeeded when:**
+
+- [ ] Your robot turns a different amount each time it reaches the edge
+- [ ] It crosses the circle in many directions, not just one
+- [ ] It stays inside for a whole minute
+
+<KnowledgeCheck
+  question="Your robot drives out of the circle without turning. Which is the most likely cause?"
+  options={[
+    {text: 'The turn is too big'},
+    {text: 'It crossed the tape so fast that the sensor never read above 0.5, or 0.5 is wrong for your surface', correct: true},
+    {text: 'The random block picked 180'},
+    {text: 'The rangefinder saw a wall'},
+  ]}
+  explanation="Check the dashboard: what does your tape actually read? Then try a slower effort or a better halfway number."
+/>
+
+### Climb further
+
+- **Two sensors.** Turn when the left sensor **or** the right sensor sees the
+  line. Use the **or** block in Logic. Does it leave the circle less often?
+- **Smarter turns.** If the left sensor sees the line, turn right; if the right
+  one does, turn left.
+- **Robot sumo.** Two robots in one circle, both running their wander program.
+  A robot that leaves the circle, or gets pushed out, loses the round.
+
+<OptionalExtension title="Coming next · Follow the line" gate="This is Lesson 4-2.">
+
+Instead of turning away from the line, the robot can drive **along** it, using
+the same left and right readings to steer. That's line following, and it's how
+your robot will find its way around the field in the final game.
+
+</OptionalExtension>
+
+<TeacherNote title="Snags">
+
+- **Never stops at the line:** check the compare block says **&gt;**, and check
+  the tape's reading on the dashboard. Shiny tape can read lighter than you'd
+  expect.
+- **Stops before the line:** shadows or a gray surface read dark. Use the
+  dashboard to pick a better number than 0.5.
+- **Leaves the circle:** effort too high for the sensor to catch the tape, or the
+  tape is thin. Slow down, or use wider tape.
+- **More support:** hand out the 3-1 programs and change only the sensor block.
+  **More challenge:** two sensors with **or**, then smarter turns.
+
+</TeacherNote>
+
+<TeacherNote title="Setting up the circles">
+
+- **One circle per pair:** about 30 to 45 cm (12 to 18 in) across, black
+  electrical tape on white foam board, poster board or paper. A printed circle
+  works too.
+- **Check the surface:** run the dashboard program on your actual tape and board
+  before class. Glossy boards can glare.
+- **The final game:** robots will use lines on the field as landmarks. Say so
+  when a robot stops neatly on the tape.
+
+</TeacherNote>
+
+## Wrap-up
+
+- How does the line sensor tell light from dark? (It shines light down and
+  measures how much bounces back.)
+- Is white a big number or a small one? (Small. Black is big.)
+- What did you change from the rangefinder programs? (The sensor block, and
+  less than became greater than.)
+- Why do random turns keep the robot in the circle better than you might
+  expect? (Every crossing goes a new way, but every turn still points it back
+  inside.)
+
+<TeacherNote title="Not yet checked on a Nano">
+
+- How many line sensors the Nano has and where they sit. XRPCode also has a
+  **Middle reflectance** block marked for the Nano; this lesson uses only Left
+  and Right until that's checked.
+- The Nano's readings on white and on black tape, and its block labels. The
+  blocks say "(%)" but the readings shown here run from 0 to 1, as on the
+  full-size XRP.
+- The dashboard's Reflectance panel on a Nano; the numbers in the animation are
+  examples.
+- Whether effort 0.5 is slow enough for the Nano to catch the tape every time.
+
+</TeacherNote>
+
+## Resources
+
+- [XRPCode](https://xrpcode.wpi.edu)
+- [XRP User Guide](https://xrpusersguide.readthedocs.io/)

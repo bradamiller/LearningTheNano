@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="680" height="300" fill="#f4f6f8"/>
+  <!-- step 1 -->
+  <g transform="translate(14 20)">
+    <rect width="206" height="240" rx="10" fill="#fff" stroke="#c9cfd5"/>
+    <rect width="206" height="34" rx="10" fill="#142d50"/>
+    <rect y="20" width="206" height="14" fill="#142d50"/>
+    <text x="12" y="23" fill="#fff" font-size="13" font-weight="700">XRPCode</text>
+    <circle cx="186" cy="17" r="12" fill="#d1182c"/>
+    <circle cx="186" cy="11" r="1.8" fill="#fff"/><circle cx="186" cy="17" r="1.8" fill="#fff"/><circle cx="186" cy="23" r="1.8" fill="#fff"/>
+    <rect x="96" y="38" width="104" height="96" rx="6" fill="#fff" stroke="#c9cfd5"/>
+    <text x="106" y="58" font-size="12" fill="#5b6168">Settings</text>
+    <rect x="100" y="68" width="96" height="22" rx="4" fill="#fde68a"/>
+    <text x="106" y="83" font-size="12" font-weight="700" fill="#142d50">Dashboard</text>
+    <text x="106" y="106" font-size="12" fill="#5b6168">Help</text>
+    <text x="106" y="126" font-size="12" fill="#5b6168">…</text>
+    <text x="103" y="185" font-size="40" font-weight="800" fill="#d1182c" text-anchor="middle">1</text>
+    <text x="103" y="212" font-size="13" fill="#142d50" text-anchor="middle">Open the ⋮ menu (top right)</text>
+    <text x="103" y="229" font-size="13" fill="#142d50" text-anchor="middle">and pick Dashboard</text>
+  </g>
+  <path d="M228 140 h16" stroke="#22527b" stroke-width="3"/><path d="M244 133 l9 7 -9 7z" fill="#22527b"/>
+  <!-- step 2 -->
+  <g transform="translate(260 20)">
+    <rect width="186" height="240" rx="10" fill="#fff" stroke="#c9cfd5"/>
+    <rect x="10" y="10" width="76" height="26" rx="6" fill="#e6ecf2"/>
+    <text x="48" y="28" font-size="13" font-weight="700" fill="#142d50" text-anchor="middle">Sensors</text>
+    <circle cx="160" cy="23" r="13" fill="#d1182c"/>
+    <path d="M160 16 v14 M153 23 h14" stroke="#fff" stroke-width="3"/>
+    <rect x="58" y="44" width="118" height="92" rx="6" fill="#fff" stroke="#c9cfd5"/>
+    <text x="66" y="62" font-size="11" fill="#5b6168">Accelerometer</text>
+    <text x="66" y="78" font-size="11" fill="#5b6168">Encoders</text>
+    <rect x="62" y="85" width="110" height="18" rx="4" fill="#fde68a"/>
+    <text x="66" y="98" font-size="11" font-weight="700" fill="#142d50">Rangefinder</text>
+    <text x="66" y="116" font-size="11" fill="#5b6168">Reflectance</text>
+    <text x="66" y="130" font-size="11" fill="#5b6168">…</text>
+    <text x="93" y="185" font-size="40" font-weight="800" fill="#d1182c" text-anchor="middle">2</text>
+    <text x="93" y="212" font-size="13" fill="#142d50" text-anchor="middle">Press + and add the</text>
+    <text x="93" y="229" font-size="13" fill="#142d50" text-anchor="middle">sensor you want</text>
+  </g>
+  <path d="M454 140 h16" stroke="#22527b" stroke-width="3"/><path d="M470 133 l9 7 -9 7z" fill="#22527b"/>
+  <!-- step 3 -->
+  <g transform="translate(486 20)">
+    <rect width="180" height="240" rx="10" fill="#fff" stroke="#c9cfd5"/>
+    <rect x="12" y="12" width="156" height="118" rx="8" fill="#1d2630"/>
+    <text x="22" y="30" font-size="10" fill="#9fb0c2" letter-spacing="1">RANGEFINDER</text>
+    <text x="22" y="56" font-size="11" fill="#9fb0c2">Distance</text>
+    <text x="80" y="57" font-size="20" font-weight="700" fill="#e8edf2" font-family="Menlo, monospace">42.7</text>
+    <text x="140" y="57" font-size="11" fill="#9fb0c2">cm</text>
+    <rect x="22" y="68" width="136" height="52" rx="4" fill="#111820"/>
+    <polyline points="24,108 44,106 64,96 84,84 104,84 124,92 144,100 156,100" fill="none" stroke="#10b981" stroke-width="2"/>
+    <text x="90" y="185" font-size="40" font-weight="800" fill="#d1182c" text-anchor="middle">3</text>
+    <text x="90" y="212" font-size="13" fill="#142d50" text-anchor="middle">Run your program and</text>
+    <text x="90" y="229" font-size="13" fill="#142d50" text-anchor="middle">watch the numbers</text>
+  </g>
+  <text x="340" y="288" font-size="12" fill="#5b6168" text-anchor="middle" font-style="italic">A drawing of XRPCode, not a screenshot. Your screen will look a little different.</text>
+</svg>

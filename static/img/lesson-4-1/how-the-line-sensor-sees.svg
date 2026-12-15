@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" font-family="Helvetica, Arial, sans-serif">
+  <rect width="680" height="280" fill="#f4f6f8"/>
+  <!-- white floor -->
+  <g transform="translate(40 0)">
+    <text x="130" y="30" font-size="18" font-weight="700" fill="#142d50" text-anchor="middle">Over white</text>
+    <rect x="70" y="70" width="120" height="34" rx="6" fill="#3c4247"/>
+    <circle cx="105" cy="104" r="9" fill="#fca5a5" stroke="#fff" stroke-width="2"/>
+    <rect x="146" y="98" width="18" height="12" rx="2" fill="#8b5cf6" stroke="#fff" stroke-width="2"/>
+    <text x="70" y="62" font-size="12" fill="#5b6168">light</text>
+    <text x="146" y="62" font-size="12" fill="#5b6168">detector</text>
+    <path d="M105 114 L128 190" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+    <path d="M132 190 L155 116" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+    <path d="M150 122 l5 -9 3 10z" fill="#ef4444"/>
+    <rect x="0" y="190" width="260" height="30" fill="#ffffff" stroke="#c9cfd5"/>
+    <text x="130" y="250" font-size="15" fill="#142d50" text-anchor="middle">Lots of light bounces back</text>
+    <rect x="80" y="258" width="100" height="18" rx="9" fill="#1d2630"/>
+    <text x="130" y="271" font-size="12" font-weight="700" fill="#e8edf2" text-anchor="middle" font-family="Menlo, monospace">small: 0.1</text>
+  </g>
+  <!-- black tape -->
+  <g transform="translate(380 0)">
+    <text x="130" y="30" font-size="18" font-weight="700" fill="#142d50" text-anchor="middle">Over black tape</text>
+    <rect x="70" y="70" width="120" height="34" rx="6" fill="#3c4247"/>
+    <circle cx="105" cy="104" r="9" fill="#fca5a5" stroke="#fff" stroke-width="2"/>
+    <rect x="146" y="98" width="18" height="12" rx="2" fill="#8b5cf6" stroke="#fff" stroke-width="2"/>
+    <path d="M105 114 L128 190" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+    <path d="M132 190 L155 116" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round" opacity="0.6"/>
+    <rect x="0" y="190" width="260" height="30" fill="#ffffff" stroke="#c9cfd5"/>
+    <rect x="70" y="190" width="120" height="30" fill="#151515"/>
+    <text x="130" y="250" font-size="15" fill="#142d50" text-anchor="middle">The tape soaks the light up</text>
+    <rect x="80" y="258" width="100" height="18" rx="9" fill="#1d2630"/>
+    <text x="130" y="271" font-size="12" font-weight="700" fill="#e8edf2" text-anchor="middle" font-family="Menlo, monospace">big: 0.9</text>
+  </g>
+</svg>

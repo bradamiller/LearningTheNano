@@ -7,7 +7,7 @@ sidebar_position: 1
 <LessonHeader
   eyebrow="Module 3 · Measuring Distance"
   title="Lesson 3-1 · The Rangefinder"
-  meta={['Blockly first, Python optional', 'Placeholder']}
+  meta={['About 50 min', 'Blockly', 'Field: the floor, a hallway, or the field with walls']}
 />
 
 <TeacherBanner>
@@ -15,25 +15,318 @@ Teacher mode is on. Gray boxes and this banner are visible only to you. Flip the
 switch (bottom-right) to preview the student view.
 </TeacherBanner>
 
-<Callout kind="note" title="Coming soon">
+Until now your robot has driven blind. It went where you told it, even straight
+into a wall. Today it gets eyes: the **rangefinder** tells it how far away the
+thing in front of it is, so it can stop, turn around, and explore on its own.
 
-This lesson hasn't been written yet. Below is its plan from the course concept.
+<Objectives>
+
+By the end of this lesson you will be able to:
+
+- Explain how the rangefinder measures distance with sound
+- Watch a sensor's live values on XRPCode's **dashboard**
+- Drive until the robot is a set distance from a wall, then stop
+- Use **if / else** to turn around at a wall and keep driving
+- Use a **random number** so the robot explores instead of getting stuck
+
+</Objectives>
+
+<TeacherNote title="Pacing (about 50 min)">
+
+- **Teach (10 min):** how the rangefinder works (the box animation); opening the dashboard.
+- **Hands-on (10 min):** dashboard: hand, box, wall, nothing at all.
+- **Teach (5 min):** Repeat until and the 11 in paper sheet.
+- **Hands-on (10 min):** stop 11 in from a wall.
+- **Teach (5 min):** Repeat forever with if / else; then the random turn.
+- **Hands-on (10 min):** turn around, then random turns; the climb-further rungs.
+
+Activities 1 to 4 are the required lesson. Proportional stopping comes later and
+is optional.
+
+</TeacherNote>
+
+## How the rangefinder sees
+
+The two round "eyes" on the front of the robot are not eyes at all. One is a
+tiny **speaker** and the other is a tiny **microphone**.
+
+1. The speaker sends out a short **ping**: a sound too high for you to hear.
+2. The ping hits whatever is in front and **echoes** back.
+3. The robot times how long the trip took. Longer trip, farther away.
+
+Bats and dolphins find things the same way. Drag the box, or use the slider, and
+watch the reading.
+
+<RangefinderDashboardSim />
+
+<CardGrid>
+  <InfoCard tag="Close" title="Short trip">
+    The echo comes back fast. Small number.
+  </InfoCard>
+  <InfoCard tag="Far" title="Long trip">
+    The echo takes longer. Big number.
+  </InfoCard>
+  <InfoCard tag="Nothing" title="No echo">
+    Nothing to bounce off, so no echo comes back. The robot reports 65535.
+  </InfoCard>
+</CardGrid>
+
+<KnowledgeCheck
+  question="The rangefinder suddenly reads 65535. What is most likely in front of the robot?"
+  options={[
+    {text: 'A wall 65535 cm away'},
+    {text: 'Nothing it can hear an echo from: open space, or something too far or at a steep angle', correct: true},
+    {text: 'Something touching the robot'},
+    {text: 'A broken robot'},
+  ]}
+  explanation="65535 is the robot's way of saying 'no echo came back'. It is not a real distance."
+/>
+
+<TeacherNote title="Sound, not light">
+
+Students often guess "laser" or "camera". It's sound, like a bat. What the
+rangefinder struggles with follows from that: soft things (a sweater) soak up
+the ping, and a wall at a steep angle bounces the echo away. Clap once in a big
+room and listen for the echo if you want a quick demo.
+
+</TeacherNote>
+
+## The dashboard: watch the numbers live
+
+XRPCode has a **dashboard** that shows what the robot's sensors read, many times
+a second, as a number and as a graph. You'll use it with every sensor from now on.
+
+<Figure
+  src="/img/lesson-3-1/open-the-dashboard.svg"
+  alt="Three steps drawn side by side. 1: in XRPCode, open the menu with three dots at the top right and pick Dashboard. 2: on the Sensors tab, press the plus button and choose Rangefinder. 3: a Rangefinder panel shows Distance 42.7 cm and a small graph. A note says this is a drawing, not a screenshot."
+  caption="Open the dashboard, add the Rangefinder, then run a program that sends it the numbers."
+/>
+
+The robot only sends its numbers while a program asks it to. This tiny program
+does just that: it starts the dashboard, then keeps running until you press the
+robot's button.
+
+<BlocklyView
+  program="sensor-dashboard"
+  alt="Two blocks: Dashboard start all, then Wait for button press."
+  caption="Dashboard start all sends every sensor to the dashboard. Wait for button press keeps the program running while you watch."
+/>
+
+### Activity 1 · Explore with the dashboard
+
+Keep the robot plugged in (or connected by Bluetooth) and run the program. Then:
+
+- Hold your hand in front of the robot and move it closer and farther.
+- Point the robot at a box, then at a wall.
+- Point it at nothing: across the room or up at the ceiling.
+- Try something soft, like a sweater or a backpack.
+
+**You've succeeded when:**
+
+- [ ] The number gets smaller as your hand gets closer
+- [ ] You found the closest and farthest distances it can read
+- [ ] You made it show 65535
+
+<KnowledgeCheck
+  question="Why use the dashboard instead of just watching the robot?"
+  options={[
+    {text: 'It makes the robot faster'},
+    {text: 'You see exactly what the robot senses, so you know what your program will see', correct: true},
+    {text: 'The robot cannot move while the dashboard is open'},
+    {text: 'It turns the rangefinder on'},
+  ]}
+  explanation="A program can only react to what the sensor reports. The dashboard shows you those same numbers."
+/>
+
+## Stop before the wall
+
+To stop at a wall, the robot drives forward and keeps checking the distance. As
+soon as the distance is small enough, it stops.
+
+**How close is close enough?** Use a sheet of 8.5 x 11 in paper as a measuring
+stick. The rangefinder reads in **centimeters**, and 11 in is about **28 cm**.
+
+<BlocklyView
+  program="range-stop"
+  alt="Wait for button press. Set effort left 0.5 right 0.5. Repeat until Sonar distance (cm) is less than 28. Stop motors."
+  caption="Drive forward, keep checking, stop when the wall is closer than 28 cm."
+/>
+
+Find the new blocks in the toolbox:
+
+- **Repeat until** <Block name="repeat_while" /> in **Loops**: keeps checking
+  until the condition is true. Change *while* to *until* in its menu.
+- The **compare** block <Block name="relational_operators" /> in **Logic**: set
+  it to **&lt;** (less than).
+- **Sonar distance (cm)** <Block name="sonar" /> in the robot's sensor blocks.
+  *Sonar* is another name for the rangefinder.
+
+### Activity 2 · Stop at 11 inches
+
+Lay the paper on the floor with its long side touching the wall, pointing out
+into the room. Start the robot about 1 m (3 ft) back, facing the wall.
+
+**You've succeeded when** the robot's front stops right at the edge of the
+paper, three runs in a row.
+
+<Callout kind="tip" title="It stopped late?">
+
+The robot was moving when it saw 28 cm, and it rolls a little before it stops.
+Try a slower effort, or a bigger number than 28. Which works better?
 
 </Callout>
 
-## Big idea
+<KnowledgeCheck
+  question="Your robot stops 40 cm from the wall instead of 28 cm. What should you change?"
+  options={[
+    {text: 'Make the number in the compare block bigger'},
+    {text: 'Make the number in the compare block smaller', correct: true},
+    {text: 'Change less than to greater than'},
+    {text: 'Add a Sleep block'},
+  ]}
+  explanation="The robot stops as soon as the distance is less than your number. A smaller number lets it get closer."
+/>
 
-The rangefinder measures distance to objects. If/else decisions, random turns, and proportional control: slow down as you get close.
+## Turn around and keep going
 
-## Hands-on ladder
+Stopping is safe, but a bit dull. Now the robot keeps driving, and **every
+time** it gets close to a wall, it turns around. The program checks over and
+over, forever, and makes a choice each time:
 
-Every class does the first rung, and each group climbs as far as it can.
+<CardGrid>
+  <InfoCard tag="If" title="Wall close?">
+    Turn around 180°.
+  </InfoCard>
+  <InfoCard tag="Else" title="Path clear?">
+    Keep driving forward.
+  </InfoCard>
+</CardGrid>
 
-1. Print distance readings.
-2. Stop before hitting an object.
-3. Turn around at a set distance and keep driving.
-4. Turn a random amount.
-5. Let it roam the floor, or the field if it has borders, avoiding obstacles.
-6. Stop with proportional control (slow down as the wall gets closer) to avoid overshoot, and try different gains and forward speeds.
+<BlocklyView
+  program="range-turn-around"
+  alt="Wait for button press. Repeat while true: if Sonar distance (cm) is less than 28, Turn 180 degrees with effort 0.5; else Set effort left 0.5 right 0.5."
+  caption="Repeat forever. If the wall is close, turn around. Else, drive."
+/>
 
-**Game mission it unlocks:** Line up on field elements
+The **if** block <Block name="if_do" /> is in **Logic**. Press its gear to add an
+**else**. *Repeat while true* is how XRPCode says *repeat forever*.
+
+### Activity 3 · Bounce between walls
+
+Run it in a hallway, between two boxes, or on the field with its walls on.
+
+**You've succeeded when** your robot turns around at three walls in a row
+without touching any.
+
+Now press **Turn around** below and watch the trail it leaves. Then try **Random
+turns** and compare how much of the floor each one covers.
+
+<SensorRoamSim sensor="range" />
+
+<KnowledgeCheck
+  question="With an exact 180° turn, the robot drives back and forth on the same line forever. Why?"
+  options={[
+    {text: 'The rangefinder stops working'},
+    {text: 'Turning exactly around sends it back exactly the way it came, so it never reaches new places', correct: true},
+    {text: 'The robot is too slow'},
+    {text: 'It runs out of battery'},
+  ]}
+  explanation="Same turn every time, same path every time. A little randomness breaks the pattern."
+/>
+
+## Random turns: explore the room
+
+To explore, the robot turns **about** 180°, but a different amount each time:
+anywhere from 135° to 225°. That's 180°, give or take 45°.
+
+<BlocklyView
+  program="range-random"
+  alt="The same program, but the Turn block's degrees is a random integer from 135 to 225."
+  caption="The only change: turn a random integer from 135 to 225 degrees."
+/>
+
+The **random integer** block <Block name="random" /> is in **Math**. It picks a
+new number every time the loop comes round.
+
+### Activity 4 · Let it roam
+
+Run it in a hallway or on the walled field. Watch where it goes in one minute,
+then compare with the exact 180° program.
+
+**You've succeeded when:**
+
+- [ ] Your robot turns a different amount at each wall
+- [ ] It reaches places the 180° program never did
+- [ ] It runs for a whole minute without hitting anything
+
+### Climb further
+
+- **Wider or narrower.** Try 90 to 270, or 170 to 190. Which explores best?
+  Which gets stuck?
+- **Obstacle course.** Add boxes in the middle of the floor. Does the robot
+  still get around them?
+- **Slow down near walls.** Add a second if: when closer than 50 cm, drive at a
+  lower effort. Does it turn more neatly?
+
+<OptionalExtension title="Coming later · Stop smoothly with proportional control" gate="This part is still being written.">
+
+Real robots don't slam on the brakes. They slow down as they get close: far from
+the wall, fast; near the wall, slow; at the wall, stopped. That's called
+**proportional control**, and it's how your robot will line up on things in the
+final game. You'll try different **gains** and speeds to see which stops best.
+
+</OptionalExtension>
+
+<TeacherNote title="Snags">
+
+- **Drives straight into the wall:** check the compare block says **&lt;** and
+  the loop says *until*. Then check the dashboard: is it reading the wall at
+  all? A wall at an angle, or a soft one, may not echo.
+- **Turns around at nothing:** a hand or a cable in front of the rangefinder can
+  give a stray small reading.
+- **Spins in a corner:** in a tight corner, the wall may still be closer than
+  28 cm after the turn. Start in more open space, or try a smaller number.
+- **Hits a low or thin obstacle:** the rangefinder looks straight ahead. Things
+  lower than it, or very thin (chair legs), may not echo back.
+- **More support:** hand out the stop program and change only the number.
+  **More challenge:** the climb-further rungs, then two robots in the same space.
+
+</TeacherNote>
+
+<TeacherNote title="Running the activities">
+
+- **Space:** a hallway or a cleared floor with walls or boxes is best. The field
+  works once its walls are on.
+- **Paper:** one sheet of 8.5 x 11 in paper (or A4, about 30 cm) per pair.
+- **The final game:** robots will use the rangefinder to stop at and line up on
+  things on the field. Say so when a robot stops neatly at the paper.
+
+</TeacherNote>
+
+## Wrap-up
+
+- How does the rangefinder measure distance? (It times a sound echo.)
+- What does 65535 mean? (No echo came back.)
+- Why is 11 in written as 28 in the program? (The rangefinder reads centimeters.)
+- What does if / else let the robot do? (Choose: turn around when the wall is
+  close, else keep driving.)
+- Why add a random turn? (So the robot explores instead of repeating one path.)
+
+<TeacherNote title="Not yet checked on a Nano">
+
+- Opening the dashboard and the Dashboard start all block on a Nano, over USB
+  and over Bluetooth. The dashboard picture is a drawing; a real screenshot can
+  replace `static/img/lesson-3-1/open-the-dashboard.svg` later.
+- The Nano rangefinder's closest and farthest readings, how wide it "sees", and
+  whether it sees the field's low walls.
+- How far the Nano rolls after Stop motors at effort 0.5, which way a positive
+  Turn goes, and whether effort 0.5 is a good indoor speed for it.
+- The small inline block pictures come from the full-size XRP's XRPCode; the
+  Nano's labels may differ.
+
+</TeacherNote>
+
+## Resources
+
+- [XRPCode](https://xrpcode.wpi.edu)
+- [XRP User Guide](https://xrpusersguide.readthedocs.io/)

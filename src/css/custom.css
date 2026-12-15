@@ -1434,3 +1434,96 @@ html[data-todos='on'] .navbar__item--todos { display: inline-block; }
 /* StepFigure (Media.js): an animation with Step, Back and Play buttons. */
 .stepFigure object { display: block; width: 100%; max-width: 680px; margin: 0 auto; border-radius: 12px; }
 @media print { .stepFigure .treeFigure__bar { display: none; } }
+
+/* ---------- Real Blockly programs (BlocklyView) ---------- */
+.blocklyView__card { padding: 0.2rem; }
+.blocklyView__scroll { overflow-x: auto; max-width: 100%; }
+.blocklyView__host { display: block; }
+.blocklyView__host .blocklySvg { background: transparent !important; }
+.blocklyView__host .blocklyMainBackground { fill: #ffffff !important; stroke: none !important; }
+.blocklyView__fallback { margin: 0.4rem 0.6rem; font-size: 0.9rem; color: #555; }
+.blocklyView .injectionDiv { overflow: visible; }
+
+/* ---------- Sensor animations (SensorSims) ---------- */
+.sim {
+  margin: 1.4rem 0;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ifm-background-surface-color);
+}
+.sim__stage { background: #f4f6f8; }
+[data-theme='dark'] .sim__stage { background: #1f2226; }
+.sim__svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
+.sim__bg { fill: #f4f6f8; }
+.sim__floor { fill: #e4ddd0; }
+.sim__room { fill: #fbfbf8; stroke: #3c4247; stroke-width: 6; stroke-linejoin: round; }
+.sim__tick { stroke: #6b6258; stroke-width: 1.5; }
+.sim__small { font: 600 13px var(--ifm-font-family-base); fill: #3c4247; }
+.sim__tiny { font: 600 10px var(--ifm-font-family-base); fill: #5b6168; }
+.sim__label { font: 700 16px var(--ifm-font-family-base); fill: var(--xrp-navy, #142d50); }
+.sim__paper { fill: #ffffff; stroke: #9aa3ab; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.sim__dim { stroke: var(--xrp-navy, #142d50); stroke-width: 1.5; marker-start: none; }
+.sim__ping { fill: none; stroke: #10b981; stroke-width: 3; stroke-linecap: round; }
+.sim__echo { fill: none; stroke: #f59e0b; stroke-width: 3; stroke-linecap: round; }
+.sim__beam { stroke: #10b981; stroke-width: 2; stroke-dasharray: 6 4; }
+.sim__hit { fill: #f59e0b; }
+.sim__trail { fill: none; stroke: rgba(209, 24, 44, 0.35); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+
+.sim__panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.9rem 1rem 1rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+.sim__dash {
+  flex: 0 0 240px;
+  background: #1d2630;
+  color: #e8edf2;
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem 0.7rem;
+}
+.sim__dashTitle { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: #9fb0c2; }
+.sim__dashValue { display: flex; align-items: baseline; gap: 0.4rem; margin: 0.2rem 0 0.4rem; }
+.sim__dashValue--two { display: grid; grid-template-columns: auto 1fr; gap: 0 0.5rem; }
+.sim__dashKey { font-size: 0.85rem; color: #9fb0c2; font-weight: 600; }
+.sim__dashNum { font: 700 1.6rem/1.15 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.sim__dashValue--two .sim__dashNum { font-size: 1.25rem; }
+.sim__dashNum.is-hot { color: #fbbf24; }
+.sim__dashUnit { font-size: 0.9rem; color: #9fb0c2; }
+.sim__spark { display: block; width: 100%; height: auto; }
+.sim__sparkBg { fill: #111820; }
+.sim__sparkThreshold { stroke: #fbbf24; stroke-width: 1; stroke-dasharray: 4 3; }
+.sim__stat { margin-top: 0.45rem; font-size: 0.85rem; color: #c8d3de; }
+.sim__controls { flex: 1 1 240px; display: flex; flex-direction: column; gap: 0.6rem; }
+.sim__slider { display: flex; flex-direction: column; font-weight: 600; font-size: 0.95rem; gap: 0.2rem; }
+.sim__slider input { width: 100%; accent-color: var(--xrp-red, #d1182c); }
+.sim__note { margin: 0; font-size: 0.95rem; }
+.sim__buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sim__btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+  background: var(--xrp-blue, #22527b);
+  cursor: pointer;
+}
+.sim__btn:hover { filter: brightness(1.08); }
+.sim__btn:focus-visible { outline: 3px solid var(--xrp-navy, #142d50); outline-offset: 2px; }
+.sim__btn.is-active { background: var(--xrp-red, #d1182c); }
+.sim__btn--quiet { background: transparent; color: var(--ifm-font-color-base); border: 1px solid var(--ifm-color-emphasis-400); }
+.sim__steps {
+  margin: 0;
+  padding: 0.5rem 0.6rem 0.5rem 2rem;
+  background: var(--ifm-color-emphasis-100);
+  border-radius: 8px;
+  font-weight: 600;
+}
+.sim__steps li { padding: 0.1rem 0.3rem; border-radius: 4px; }
+.sim__steps li.is-on { background: #fde68a; color: #3b2a00; }
+@media print { .sim__controls { display: none; } }
+.sim__steps--loop { list-style: none; padding-left: 0.6rem; }
+.sim__steps--loop li + li { margin-left: 1.2rem; }

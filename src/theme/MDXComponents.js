@@ -4,6 +4,12 @@ import KnowledgeCheck from '@site/src/components/KnowledgeCheck';
 import {Video, Figure, PlayFigure, TreeFigure, StepFigure} from '@site/src/components/Media';
 import {Block, BlockProgram, BlockShot} from '@site/src/components/Blocks';
 import Reveal from '@site/src/components/Reveal';
+import BlocklyView from '@site/src/components/BlocklyView';
+import {
+  RangefinderDashboardSim,
+  LineSensorDashboardSim,
+  SensorRoamSim,
+} from '@site/src/components/SensorSims';
 import Callout from '@site/src/components/Callout';
 import OptionalExtension, {SideBySide} from '@site/src/components/OptionalExtension';
 import {
@@ -31,6 +37,10 @@ export default {
   Block,
   BlockProgram,
   BlockShot,
+  BlocklyView,
+  RangefinderDashboardSim,
+  LineSensorDashboardSim,
+  SensorRoamSim,
   Reveal,
   Callout,
   OptionalExtension,

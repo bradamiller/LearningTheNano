@@ -56,6 +56,19 @@ list each module's lessons; each lesson page is a placeholder holding its plan f
 
 Use `<Callout>` for boxes: Docusaurus `:::` admonitions do not render on these sites.
 
+### Real block programs and sensor animations
+
+- `<BlocklyView program="name" />` draws a real XRPCode block program with its
+  numbers filled in, using Blockly 12 vendored in `static/vendor/blockly/` (no
+  npm dependency) and XRPCode's block definitions copied into
+  `src/components/xrpBlocks.js`. Programs are Blockly XML in
+  `src/components/blockPrograms.js`; add a new one there by name. Prefer it to
+  `<BlockProgram>` when a program needs its numbers shown.
+- `src/components/SensorSims.js`: `<RangefinderDashboardSim />`,
+  `<LineSensorDashboardSim />` and `<SensorRoamSim sensor="range|line" />`,
+  interactive SVG animations for Lessons 3-1 and 4-1. Readings in them are
+  examples; tune the constants at the top of each sim once a Nano is measured.
+
 ## Pictures waiting for Nano versions
 
 Some lessons use full-size XRP pictures until Nano versions are shot. Replace
@@ -69,6 +82,9 @@ each file in place, keeping its name, so the lesson needs no edits:
   the `src` in `docs/module-02-driving/lesson-01-motors-and-effort.mdx` and use
   `<Figure>` instead.
 - Lesson 1-3, `static/img/lesson-1-3/`: XRPCode screenshots from the XRP User Guide.
+- Lesson 3-1, `static/img/lesson-3-1/open-the-dashboard.svg` and Lesson 4-1,
+  `static/img/lesson-4-1/how-the-line-sensor-sees.svg`: drawings, not
+  screenshots. Replace with real XRPCode dashboard screenshots or Nano photos.
 
 ## Hosting
 
