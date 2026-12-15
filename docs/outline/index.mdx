@@ -17,9 +17,10 @@ are mostly written.
 
 </Callout>
 
-The course has 7 modules and 17 lessons. As outlined, they fill 14 to 18 class
-periods of 45 minutes, against a target of about 10, so some content will be
-trimmed or marked as stretch.
+The course has 7 modules and 16 lessons. Each required lesson fits in about 50
+minutes, and anything longer is optional, so that about 10 required lessons get a
+class ready to play the final game. [decided] The draft required path below has 12
+lessons, so 2 more need to merge or become optional.
 
 **Style for every lesson:** students range widely in age and experience, so each lesson is very graphical, with screenshots and diagrams wherever they help explain a concept. [decided]
 
@@ -38,10 +39,34 @@ pedestals, scoring zones and goals. Every class period follows the rhythm in
 [How this course works](/how-this-course-works): hook, teach, do, teach, do,
 wrap.
 
+## Required path to the game
+
+Which parts are required is a draft. [draft]
+
+| Lesson | Required, about 50 min | Optional |
+|---|---|---|
+| 1-1 Assembling the Nano | build and power on | none |
+| 1-2 Robot Components | what each part does | none |
+| 1-3 Using XRPCode | connect; a first Blockly program; save, run, stop | Google Drive; looking at the Python |
+| 1-4 First Program | square the long way; Repeat; triangle | square function with a size; polygon function |
+| 2-1 Motors and Effort | effort and direction; curves | none |
+| 2-2 Encoders and Distance | drive a set distance; park in a zone | none |
+| 2-3 Turning with the IMU | turn by degrees; drive a square | the maze |
+| 2-4 Loops and Reusable Blocks | none | the whole lesson; route planning comes back in 7-1 |
+| 3-1 The Rangefinder | print distances; stop at 11 in; turn around at a wall; random turns | proportional stopping |
+| 4-1 The Line Sensor | print values; stop at the edge; turn around; random turns | robot sumo |
+| 4-2 Line Following | one and two sensor on/off following | proportional following |
+| 5-1 Servos and Mechanisms | set positions; score with the kit's device | none |
+| 6-1 to 6-3 Teleop | none | all three, for the game's optional teleop part |
+| 7-1 Competition Strategy | plan, test and run an autonomous routine | add teleop; a tournament |
+
+That is 12 required lessons. Merging 1-1 with 1-2, and 4-1 with 4-2, would make 10.
+Which lessons the game truly needs depends on its rules. [open]
+
 ## Module 1: Getting started
 
-About 3 to 4 class periods [draft]: build and parts in one, XRPCode in one, and the
-shapes and functions of 1-4 in one or two.
+About 4 class periods required [draft], one per lesson. The 1-4 functions and
+polygons are an optional fifth.
 
 ### 1-1 Assembling the Nano
 
@@ -77,13 +102,14 @@ shapes and functions of 1-4 in one or two.
 - **Activities:** the Blockly sequence of the Python course, Lessons 1-2 to 1-5 [decided]:
   1. Drive straight 20 cm, add a 90° turn, then build a square the long way, with 8 blocks.
   2. Shorten the square with a Repeat block. Then drive a triangle: let the 90° and 60° tries miss, walk the triangle to find 120°, then try other shapes.
-  3. Make a square function and call it. Give it a side length parameter and draw squares of different sizes.
+  3. Make a square function and call it. Give it a side length parameter and drive squares of different sizes.
   4. Make a polygon function with sides and side length that works out its own turn. Test it on 3, 4, 6 and 8 sides. Stretch: a star. [draft]
-- **Supplies:** robots, computers. A marker the robot carries and paper to draw on, if the Nano can hold one. [draft]
-- **Field:** grid side of the tiles, or the floor; paper over it for drawing. [draft]
+- **Required:** steps 1 and 2, about 50 minutes. Steps 3 and 4 are an optional lesson. [draft]
+- **Supplies:** robots, computers; masking tape for a start mark. The Nano can't carry a marker, so students check each shape by where the robot stops, not by drawing it. [decided]
+- **Field:** grid side of the tiles, whose lines make the shape easy to see; or the floor. [draft]
 - **Teacher prep:** working square, triangle and polygon programs to show. [draft]
 - **Source:** Lessons 1-2 to 1-5 of the [Python course](https://learningpython.bradhouse.com/), Blockly only. [decided]
-- **Open:** the Python course spends 4 lessons on this, so split 1-4 into two lessons (shapes and Repeat; functions and polygons)? It also covers the Repeat and own-block parts of 2-4, which could then keep only route planning. Can the Nano carry a marker? The square comes back in 2-3 with the IMU; keep both or drop one?
+- **Open:** the square comes back in 2-3 with the IMU; keep both or drop one?
 
 ## Module 2: Driving
 
@@ -141,11 +167,11 @@ proportional control is easier to see here. [decided]
   3. Drive to a wall and turn around 180°, so the robot never gets stuck or hits anything on the floor or in a walled space.
   4. Turn 180° plus or minus a random 0 to 45°, so it doesn't get stuck going back and forth in a hallway.
   5. Stretch: proportional stopping, trying different gains and speeds.
+- **Required:** steps 1 to 4, about 50 minutes. Step 5 is optional. [draft]
 - **Supplies:** a sheet of 8.5 x 11 in paper per pair; boxes or blocks as obstacles. [draft]
 - **Field:** the floor, a hallway, or the field with walls on. [draft]
 - **Teacher prep:** a clear stretch of floor or hallway; check that the robot sees the low walls and pedestals at these distances. [draft]
 - **Open:** does the rangefinder see the low field walls reliably? Needs a test on the prototype field.
-- **Open:** this is more than one period. Split it into two lessons (measure and stop; turn around and random turns), with proportional control as a stretch?
 
 ## Module 4: Line following
 
@@ -251,5 +277,5 @@ tournament.
 | Gamepads in the kit or sold separately | 6-1 to 6-3 |
 | Gamepad and XRPCode connected at once | 6-1 to 6-3 |
 | Final mechanisms and ball count | 5-1, 7-1 |
-| Course length: 14 to 18 periods vs about 10 | All |
+| Required path: 12 lessons vs about 10 | All |
 | Also support the current XRP | All |
