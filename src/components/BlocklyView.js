@@ -79,12 +79,16 @@ export default function BlocklyView({program, caption, alt}) {
         ws.translate(PAD - bb.left, PAD - bb.top);
         setSize({w, h});
       })
-      .catch(() => setFailed(true));
+      .catch((e) => {
+        // eslint-disable-next-line no-console
+        console.error('BlocklyView', program, e);
+        setFailed(true);
+      });
     return () => {
       cancelled = true;
       if (ws) ws.dispose();
     };
-  }, [xml, base]);
+  }, [xml, base, program]);
 
   return (
     <figure className="blockProgram blocklyView">
@@ -95,7 +99,7 @@ export default function BlocklyView({program, caption, alt}) {
             className="blocklyView__host"
             role="img"
             aria-label={altText}
-            style={size ? undefined : {width: '100%', height: 120}}
+            style={size ? {width: size.w, height: size.h} : {width: '100%', height: 120}}
           />
         </div>
         {(failed || !xml) && <p className="blocklyView__fallback">{altText}</p>}
