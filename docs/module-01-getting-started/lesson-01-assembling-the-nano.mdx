@@ -7,7 +7,7 @@ sidebar_position: 1
 <LessonHeader
   eyebrow="Module 1 · Getting Started"
   title="Lesson 1-1 · Assembling the Nano"
-  meta={['Blockly first, Python optional', 'Placeholder']}
+  meta={['About 50 min', 'No programming today', 'No experience needed']}
 />
 
 <TeacherBanner>
@@ -15,18 +15,313 @@ Teacher mode is on. Gray boxes and this banner are visible only to you. Flip the
 switch (bottom-right) to preview the student view.
 </TeacherBanner>
 
-<Callout kind="note" title="Coming soon">
+Today you build your own robot. It goes together in five steps, with no tools,
+and as each part goes on you'll learn what it does. At the end you'll turn it on.
 
-This lesson hasn't been written yet. Below is its plan from the course concept.
+<Figure
+  src="/img/lesson-1-1/completed-nano.jpg"
+  alt="A finished XRP Nano: a small blue frame on two black wheels, with a white cover on top, the round eyes of the rangefinder at the front, and two loops of rainbow wire over the top."
+  caption="Your Nano when it's done. The two rainbow wire loops are supposed to stick up like that."
+/>
+
+<Objectives>
+
+By the end of this lesson you will be able to:
+
+- Check that your kit has every part
+- Build the Nano in five steps
+- Say what each part of the robot does
+- Turn the robot on
+
+</Objectives>
+
+<TeacherNote title="Pacing (about 50 min)">
+
+- **Teach (5 min):** what's in the box; the three safety rules.
+- **Hands-on (5 min):** lay out and check the parts.
+- **Hands-on (30 min):** Steps 1 to 5, at each pair's own pace.
+- **Hands-on (5 min):** turn it on.
+- **Wrap-up (5 min):** questions; put robots away.
+
+Fast pairs can help a neighbor or start naming parts for Lesson 1-2. One person
+can build while the other reads the steps aloud, then they swap at Step 3.
+
+This plan has not yet been timed with a class. Build one robot yourself first
+and time it: if your build takes more than about 15 minutes, students will
+likely need two periods.
+
+</TeacherNote>
+
+## What's in the box
+
+Lay all the parts out on a flat table and check each one off. Find each number
+in the pictures.
+
+### The frame and wheels
+
+<Figure
+  src="/img/lesson-1-1/parts-plastic.jpg"
+  alt="Plastic parts laid on a cutting mat, numbered: 1, the blue chassis frame; 2, the white top cover; 3, the flat blue bottom plate; 4, two wheels with black tires; 5, two small clear caster balls."
+  caption="The plastic parts."
+/>
+
+1. **Chassis:** the frame that holds everything.
+2. **Top cover:** covers the battery and holds the rangefinder in place.
+3. **Bottom plate:** clips under the robot and holds the board in.
+4. **2 wheels**
+5. **2 caster balls:** small balls that let the front slide along the floor.
+
+### The electronics
+
+<Figure
+  src="/img/lesson-1-1/parts-electronics.jpg"
+  alt="Electronic parts laid on a cutting mat, numbered: 1, two small gold and silver motors; 2, two rainbow motor wires; 3, the purple controller board; 4, the blue rangefinder with two round silver eyes; 5, the flat battery with a red and black wire."
+  caption="The electronics. There are two of parts 1 and 2."
+/>
+
+1. **2 motors with encoders:** the motors spin the wheels, and the encoders
+   count how far they turn.
+2. **2 motor wires:** rainbow cables that connect the motors to the board.
+3. **Controller board:** the purple board is the robot's brain. It runs your
+   programs, and it also holds the line sensors and a sensor that knows which
+   way the robot is facing.
+4. **Rangefinder:** measures how far away things in front of the robot are.
+5. **Battery:** powers the robot.
+
+<Callout title="Missing a part?">
+
+Raise your hand and tell your teacher before you start. Don't build with a part
+missing.
 
 </Callout>
 
-## Big idea
+## Safety first
 
-A robot senses, thinks and acts. Each part has a job.
+1. **Be gentle with the battery.** Don't drop it, bend it or pull on its wire.
+2. **Hold the board by its edges.** Don't touch the metal parts on the bottom.
+3. **Never force anything.** Parts fit together easily. If something won't go,
+   stop and ask for help.
 
-## Hands-on ladder
+## Step 1 · Connect the wires and battery
 
-Every class does the first rung, and each group climbs as far as it can.
+**Connect the motor wires.** Plug one motor wire into each motor port on the
+board, left and right. Each plug fits only one way, so look before you push.
 
-1. Assemble the Nano, learning what each component does as it goes on.
+<Figure
+  src="/img/lesson-1-1/step1-motor-wires.jpg"
+  alt="Two photos. Before: the purple board with a rainbow wire on each side. After: one end of each wire is plugged into a port on the bottom corners of the board."
+  caption="Before and after: one motor wire in each motor port."
+/>
+
+**Plug in the battery.** Plug the battery's small white plug into the battery
+port on the board.
+
+<Figure
+  src="/img/lesson-1-1/step1-battery.jpg"
+  alt="Two photos. Before: the board with both motor wires connected, and the battery beside it. After: the battery's wire is plugged into the board and the battery rests next to it."
+  caption="Before and after: the battery plugged in."
+/>
+
+<Callout title="Check which way the plug faces">
+
+Plugs go in only one way. If one won't slide in, turn it over. Forcing a plug in
+backwards can bend or break the pins.
+
+</Callout>
+
+## Step 2 · Attach the wheels and motors
+
+**Press a wheel onto each motor.** Push the wheel onto the motor's metal shaft,
+with the bump in the middle of the wheel facing the motor. You may need to push
+hard, which is normal. Don't push on the small black disk on the back of the
+motor: that's part of the encoder.
+
+<Figure
+  src="/img/lesson-1-1/step2-wheels.jpg"
+  alt="Two photos. Before: two wheels and two motors, separate. After: each motor stands upright with a wheel pressed onto its shaft."
+  caption="Before and after: a wheel on each motor."
+/>
+
+**Press the motors and caster balls into the chassis.** Turn the chassis upside
+down. Press a caster ball into each round holder at the front, then press both
+motors in, with their plugs facing down, toward the table.
+
+<Figure
+  src="/img/lesson-1-1/step2-motors-and-casters.jpg"
+  alt="Two photos. Before: the upside-down chassis with the motors and caster balls beside it. After: both motors sit in the middle of the chassis with the wheels on the outside, and a caster ball sits in each front holder."
+  caption="Before and after, chassis upside down: motors in the middle, caster balls at the front."
+/>
+
+## Step 3 · Put the board in and route the wires
+
+Turn the chassis right side up. The board goes under the middle of the chassis.
+Feed the battery up through the middle, and bring each motor wire up through the
+back of its wheel opening.
+
+<Figure
+  src="/img/lesson-1-1/step3-route-wires.jpg"
+  alt="Two photos. Before: the chassis right side up, with the board and its wires below it. After: the board sits under the middle of the chassis, the battery is in the middle, and the two rainbow wires loop up through the openings beside the wheels."
+  caption="The battery comes up through the middle, and each motor wire comes up beside its wheel."
+/>
+
+<Callout kind="tip" title="No pinched wires">
+
+Gently tug each wire. It should move freely. A pinched wire can make the robot
+act strangely or stop working.
+
+</Callout>
+
+## Step 4 · Clip on the bottom plate
+
+**Clip on the bottom plate.** Turn the robot upside down, with the board in
+place. Snap the bottom plate on. Its three small square holes go at the front,
+over the line sensors, so the sensors can see the floor.
+
+<Figure
+  src="/img/lesson-1-1/step4-bottom-plate.jpg"
+  alt="Two photos, robot upside down. Before: the underside of the purple board inside the chassis, with the bottom plate beside it. After: the bottom plate covers the board, and three small square holes near the front show the line sensors."
+  caption="Before and after: the three holes line up with the line sensors."
+/>
+
+**Plug the motor wires into the motors.** Turn the robot right side up. Plug the
+free end of each rainbow wire into the motor on the same side.
+
+<Figure
+  src="/img/lesson-1-1/step4-plug-motors.jpg"
+  alt="Two photos from above. Before: the two rainbow wires hang loose. After: each wire makes a loop from the board to the motor on its side."
+  caption="Before and after: each wire loops over to its own motor."
+/>
+
+## Step 5 · Add the rangefinder and top cover
+
+**Connect the rangefinder.** Plug the rangefinder onto the four pins at the
+front of the board. Be gentle: these pins bend easily. Then slide the
+rangefinder into its slot at the front of the chassis, with its two round eyes
+facing forward.
+
+<Figure
+  src="/img/lesson-1-1/step5-rangefinder.jpg"
+  alt="Two photos. Before: the rangefinder sits on the table in front of the robot. After: it stands in the front of the chassis with its two round eyes facing forward."
+  caption="Before and after: the rangefinder at the front, eyes forward."
+/>
+
+**Add the top cover.** Clip the white top cover onto the chassis over the
+battery, and slide it forward until it presses against the back of the
+rangefinder.
+
+<Figure
+  src="/img/lesson-1-1/step5-top-cover.jpg"
+  alt="Two photos. Before: the white top cover next to the robot. After: the cover sits over the battery, snug against the back of the rangefinder."
+  caption="Before and after: the cover slides forward to hold the rangefinder in."
+/>
+
+Your robot is built.
+
+## Turn it on
+
+Press the red **Power** button on the board. A small light on the board should
+come on.
+
+<Figure
+  src="/img/lesson-1-1/power-button.jpg"
+  alt="A close-up of the top of the purple board. The red button in the top right corner is labeled Power BTN, with a smaller RESET button below it."
+  caption="The red Power button. The smaller RESET button below it restarts the robot."
+/>
+
+If nothing lights up, check that the battery is plugged in firmly, then ask your
+teacher. The battery may need charging.
+
+<TeacherNote title="Power on: not yet checked on a production Nano">
+
+The beta Nano has a red Power button and small lights on the board. Whether one
+press turns it on, which light comes on, and how the battery is charged may
+differ on the production robot. Check on your own robot before class and correct
+the students' steps if needed.
+
+</TeacherNote>
+
+<KnowledgeCheck
+  question="A part won't go in. What should you do?"
+  options={[
+    {text: 'Push harder until it clicks'},
+    {text: 'Swap it with a part from another kit'},
+    {text: 'Stop and ask your teacher for help', correct: true},
+    {text: 'Skip that step'},
+  ]}
+  explanation="Parts fit together easily. Forcing one can break it, so stop and ask."
+/>
+
+<KnowledgeCheck
+  question="What can happen if you push a plug in backwards?"
+  options={[
+    {text: 'The motor spins the other way'},
+    {text: 'Nothing, plugs work either way'},
+    {text: 'The pins on the board can bend or break', correct: true},
+    {text: 'The battery runs down faster'},
+  ]}
+  explanation="Each plug fits only one way. Forcing it in backwards can damage the pins."
+/>
+
+<KnowledgeCheck
+  question="Why does the bottom plate have three small holes at the front?"
+  options={[
+    {text: 'To let air in to cool the board'},
+    {text: 'So the line sensors can see the floor', correct: true},
+    {text: 'For screws'},
+    {text: 'To make the robot lighter'},
+  ]}
+  explanation="The line sensors are on the bottom of the board. They look down through the holes to see lines on the floor."
+/>
+
+## If something goes wrong
+
+- **A wheel won't go on:** line it up straight on the shaft and push firmly. Ask
+  for help if it still won't go.
+- **The bottom plate won't snap on:** check that the board is all the way in and
+  no wire is caught under its edge.
+- **A plug won't go in:** turn it over. Never force it.
+- **No light when you press Power:** check the battery plug, then charge the
+  battery.
+
+## Wrap-up
+
+- What does each part do? Point to the motors, the encoders, the rangefinder,
+  the controller board and the battery.
+- Where are the line sensors? (On the bottom of the board, looking through the
+  three holes.)
+- Why do the plugs fit only one way? (So the wires connect the right way.)
+
+<TeacherNote title="Before this lesson">
+
+- Build one robot yourself first and time it. Keep it as a model on your desk.
+- Check that every kit has every part. Spare caster balls and wheels help.
+- Charge the batteries, or check whether they arrive charged.
+- If several classes share robots, decide whether robots stay built between
+  classes. If they do, this lesson becomes a tour of a built robot.
+
+**Next lesson:** students learn what each part does, on the robot they just
+built.
+
+</TeacherNote>
+
+<TeacherNote title="Not yet checked on a production Nano">
+
+These steps and photos are from the beta Nano. On the production robot, check:
+
+- The parts list, colors and plastic parts (the beta frame is 3D printed).
+- The battery, its plug, and how it is charged.
+- How the rangefinder plugs in, and whether it still slides into the chassis.
+- The power button and which light comes on.
+- Whether the motor ports are marked left and right.
+
+Replace any photo in `static/img/lesson-1-1/` with a production photo of the same
+name, and the lesson needs no other edits.
+
+</TeacherNote>
+
+## Resources
+
+- [Learn NanoXRP, Lesson 1](https://saintsampo.github.io/LearnNanoXRP/): Jacob
+  Williams's build guide for the beta Nano, the source of these steps and photos
+
+<small>Build steps and photos adapted from Jacob Williams's Learn NanoXRP lessons, with thanks.</small>
