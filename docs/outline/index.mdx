@@ -50,7 +50,7 @@ Which parts are required is a draft. [draft]
 | 1-1 Assembling the Nano | build and power on | none |
 | 1-2 Robot Components | what each part does | none |
 | 1-3 Using XRPCode | connect; a first Blockly program; save, run, stop | Google Drive; looking at the Python |
-| 1-4 First Program | square the long way; Repeat; triangle | square function with a size; polygon function |
+| 1-4 Driving Shapes | square the long way; Repeat; triangle | triangle function with a side length; polygon function |
 | 2-1 Motors and Effort | effort and direction; curves | none |
 | 2-2 Encoders and Distance | drive a set distance; park in a zone | none |
 | 2-3 Turning with the IMU | turn by degrees; drive a square | the maze |
@@ -100,13 +100,13 @@ polygons are an optional fifth.
 - **Source:** the Using XRPCode chapter of the [XRP User Guide](https://xrpusersguide.readthedocs.io/). [decided]
 - **Open:** which school devices work. The guide names Chrome and Edge, since only they support the robot's serial connection.
 
-### 1-4 First Program: Driving a Square
+### 1-4 Driving Shapes
 
-- **Teaches:** a program is a list of steps that run in order. [decided] A Repeat block saves writing the same steps again. A closed shape turns 360° in all, so each corner turns 360 ÷ the number of sides. [decided] A function (your own block) lets you reuse steps, and a parameter changes what it does, like the size of a square. [decided]
+- **Teaches:** a program is a list of steps that run in order. [decided] A Repeat block saves writing the same steps again. A closed shape turns 360° in all, so each corner turns 360 ÷ the number of sides. [decided] A function (your own block) lets you reuse steps, and a parameter changes what it does, like the side length of a triangle. [decided]
 - **Activities:** the Blockly sequence of the Python course, Lessons 1-2 to 1-5 [decided]:
   1. Drive straight 20 cm, add a 90° turn, then build a square the long way, with 8 blocks.
   2. Shorten the square with a Repeat block. Then drive a triangle: let the 90° and 60° tries miss, walk the triangle to find 120°, then try other shapes.
-  3. Make a square function and call it. Give it a side length parameter and drive squares of different sizes.
+  3. Make a triangle function and call it. Give it a side length parameter and drive triangles of different sizes.
   4. Make a polygon function with sides and side length that works out its own turn. Test it on 3, 4, 6 and 8 sides. Stretch: a star. [draft]
 - **Required:** steps 1 and 2, about 50 minutes. Steps 3 and 4 are an optional lesson. [draft]
 - **Supplies:** robots, computers; masking tape for a start mark. The Nano can't carry a marker, so students check each shape by where the robot stops, not by drawing it. [decided]
