@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" width="760" height="230" role="img" aria-labelledby="fT fD">
+  <title id="fT">The same program in Blockly and in Python</title>
+  <desc id="fD">On the left, two blocks: LED on, then print "The LED is now on." An arrow labeled View Python File points right to the Python that XRPCode makes from them: from XRPLib.board import Board, then board = Board.get_default_board(), then board.led_on(), then print('The LED is now on.'). Green bars mark the two lines that come from the two blocks. The first two Python lines are labeled setup that XRPCode adds for you.</desc>
+  <style>
+    .h  { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #22527B; }
+    .sm { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 12px; fill: #6C757D; }
+    .bk { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #FFFFFF; }
+    .m  { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; fill: #343A40; }
+    .mq { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #343A40; }
+  </style>
+  <defs>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#22527B"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="230" rx="14" fill="#FFFFFF"/>
+
+  <text x="30" y="34" class="h">Blockly</text>
+  <rect x="30" y="100" width="64" height="26" rx="5" fill="#5BA58C"/>
+  <text x="38" y="118" class="bk">LED on</text>
+  <rect x="30" y="126" width="210" height="26" rx="5" fill="#5BA58C"/>
+  <text x="38" y="144" class="bk">print</text>
+  <rect x="78" y="130" width="156" height="18" rx="4" fill="#C9E6DB"/>
+  <text x="84" y="143" class="mq">"The LED is now on."</text>
+
+  <line x1="262" y1="128" x2="345" y2="128" stroke="#22527B" stroke-width="4" marker-end="url(#aBlue)"/>
+  <text x="303" y="110" text-anchor="middle" class="sm">View Python File</text>
+
+  <text x="360" y="34" class="h">Python</text>
+  <rect x="360" y="48" width="380" height="160" rx="8" fill="#F8F9FA" stroke="#DEE2E6" stroke-width="1.5"/>
+  <rect x="362" y="56" width="5" height="48" fill="#ADB5BD"/>
+  <text x="378" y="74" class="m">from XRPLib.board import Board</text>
+  <text x="378" y="96" class="m">board = Board.get_default_board()</text>
+  <text x="560" y="122" class="sm">↑ setup XRPCode adds for you</text>
+  <rect x="362" y="140" width="5" height="22" fill="#5BA58C"/>
+  <text x="378" y="156" class="m">board.led_on()</text>
+  <rect x="362" y="166" width="5" height="22" fill="#5BA58C"/>
+  <text x="378" y="182" class="m">print('The LED is now on.')</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="fT fD">
+  <title id="fT">Two places to keep your programs</title>
+  <desc id="fD">Two cards side by side. Left card, with a small robot: On the robot. No account needed. You can open the files only while that robot is connected. Right card, with a cloud: In Google Drive. Sign in with Google first. You can open the files from any computer, with or without the robot. An arrow from the robot card to the Drive card is labeled File menu: Copy Files.</desc>
+  <style>
+    .h  { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: #142D50; }
+    .n  { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 13.5px; fill: #343A40; }
+    .ok { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #2B8A3E; }
+    .no { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #C92A2A; }
+    .sm { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #22527B; }
+  </style>
+  <defs>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#22527B"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="300" rx="14" fill="#FFFFFF"/>
+
+  <!-- left card -->
+  <rect x="20" y="20" width="300" height="260" rx="12" fill="#F8F9FA" stroke="#DEE2E6" stroke-width="2"/>
+  <rect x="140" y="38" width="60" height="52" rx="10" fill="#D1182C"/>
+  <rect x="131" y="48" width="9" height="30" rx="3" fill="#343A40"/>
+  <rect x="200" y="48" width="9" height="30" rx="3" fill="#343A40"/>
+  <rect x="152" y="50" width="36" height="26" rx="3" fill="#142D50"/>
+  <text x="170" y="122" text-anchor="middle" class="h">On the robot</text>
+  <text x="40" y="160" class="ok">✓</text><text x="60" y="160" class="n">No account needed</text>
+  <text x="40" y="190" class="ok">✓</text><text x="60" y="190" class="n">Ready as soon as you connect</text>
+  <text x="40" y="220" class="no">✗</text><text x="60" y="220" class="n">Only while that robot</text>
+  <text x="60" y="238" class="n">is connected</text>
+
+  <!-- right card -->
+  <rect x="440" y="20" width="300" height="260" rx="12" fill="#F8F9FA" stroke="#DEE2E6" stroke-width="2"/>
+  <path d="M565,88 h70 a18,18 0 0 0 0,-36 a24,24 0 0 0 -44,-10 a18,18 0 0 0 -26,46 z" fill="#4C8BF5"/>
+  <text x="590" y="122" text-anchor="middle" class="h">In Google Drive</text>
+  <text x="460" y="160" class="ok">✓</text><text x="480" y="160" class="n">Open from any computer</text>
+  <text x="460" y="190" class="ok">✓</text><text x="480" y="190" class="n">Works without the robot</text>
+  <text x="460" y="220" class="no">✗</text><text x="480" y="220" class="n">Needs a Google sign-in</text>
+
+  <!-- copy arrow -->
+  <line x1="330" y1="150" x2="428" y2="150" stroke="#22527B" stroke-width="4" marker-end="url(#aBlue)"/>
+  <text x="380" y="135" text-anchor="middle" class="sm">File menu:</text>
+  <text x="380" y="175" text-anchor="middle" class="sm">Copy Files</text>
+</svg>

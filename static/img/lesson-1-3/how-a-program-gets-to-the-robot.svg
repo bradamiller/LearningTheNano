@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="fT fD">
+  <title id="fT">How a program gets from XRPCode to the robot</title>
+  <desc id="fD">On the left, a laptop running XRPCode shows two blocks, LED on and print. A blue arrow labeled 1 Write, 2 RUN sends it, with "USB cable or Bluetooth" under it, goes right to a small robot seen from above. The robot is labeled 3 The robot runs it, and a green light glows on its board. A gray arrow labeled 4 Messages come back goes from the robot back to the Shell at the bottom of the laptop screen.</desc>
+  <style>
+    .h  { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #22527B; }
+    .n  { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 13px; fill: #343A40; }
+    .sm { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 12px; fill: #6C757D; }
+    .bk { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #FFFFFF; }
+    .m  { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #343A40; }
+    .num { font-family: Montserrat, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+  </style>
+  <defs>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22527B"/></marker>
+    <marker id="aGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#868E96"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="300" rx="14" fill="#FFFFFF"/>
+
+  <!-- laptop -->
+  <rect x="30" y="40" width="270" height="175" rx="8" fill="#343A40"/>
+  <rect x="40" y="50" width="250" height="155" rx="3" fill="#FFFFFF"/>
+  <rect x="40" y="50" width="250" height="20" fill="#005A9C"/>
+  <text x="48" y="64" class="bk" style="font-size:10px">XRPCode</text>
+  <rect x="248" y="54" width="36" height="12" rx="6" fill="#1ED760"/>
+  <text x="256" y="64" class="bk" style="font-size:8px">RUN</text>
+  <!-- file panel -->
+  <rect x="40" y="70" width="55" height="135" fill="#E9ECEF"/>
+  <!-- blocks -->
+  <rect x="115" y="84" width="58" height="22" rx="4" fill="#5BA58C"/>
+  <text x="122" y="99" class="bk">LED on</text>
+  <rect x="115" y="106" width="168" height="22" rx="4" fill="#5BA58C"/>
+  <text x="122" y="121" class="bk">print</text>
+  <rect x="155" y="109" width="124" height="16" rx="3" fill="#C9E6DB"/>
+  <text x="159" y="121" class="m" style="font-size:9.5px">"The LED is now on."</text>
+  <!-- shell -->
+  <rect x="95" y="160" width="195" height="45" fill="#EFEFEF"/>
+  <text x="100" y="174" class="m" style="font-size:9px;fill:#6C757D">Shell</text>
+  <text x="100" y="192" class="m" style="font-size:10px">The LED is now on.</text>
+  <path d="M15,215 L315,215 L300,228 L30,228 z" fill="#ADB5BD"/>
+
+  <!-- robot (top view) -->
+  <rect x="560" y="70" width="150" height="130" rx="22" fill="#D1182C"/>
+  <rect x="540" y="92" width="20" height="56" rx="5" fill="#343A40"/>
+  <rect x="710" y="92" width="20" height="56" rx="5" fill="#343A40"/>
+  <rect x="595" y="95" width="80" height="62" rx="5" fill="#142D50"/>
+  <circle cx="660" cy="110" r="7" fill="#40C057"/>
+  <circle cx="660" cy="110" r="13" fill="#40C057" opacity="0.3"/>
+  <rect x="625" y="150" width="20" height="10" rx="2" fill="#ADB5BD"/>
+
+  <!-- arrow out -->
+  <line x1="320" y1="95" x2="520" y2="95" stroke="#22527B" stroke-width="4" marker-end="url(#aBlue)"/>
+  <text x="420" y="80" text-anchor="middle" class="h">RUN sends it</text>
+  <text x="420" y="117" text-anchor="middle" class="sm">USB cable or Bluetooth</text>
+  <!-- arrow back -->
+  <path d="M545,200 C500,250 380,255 300,200" fill="none" stroke="#868E96" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#aGray)"/>
+  <text x="430" y="272" text-anchor="middle" class="n">Messages from print come back to the Shell</text>
+
+  <!-- step numbers -->
+  <g><circle cx="165" cy="22" r="12" fill="#22527B"/><text x="165" y="27" text-anchor="middle" class="num">1</text><text x="184" y="27" class="h">Write</text></g>
+  <g><circle cx="420" cy="47" r="12" fill="#22527B"/><text x="420" y="52" text-anchor="middle" class="num">2</text></g>
+  <g><circle cx="572" cy="40" r="12" fill="#22527B"/><text x="572" y="45" text-anchor="middle" class="num">3</text><text x="591" y="45" class="h">The robot runs it</text></g>
+  <g><circle cx="430" cy="240" r="12" fill="#868E96"/><text x="430" y="245" text-anchor="middle" class="num">4</text></g>
+</svg>

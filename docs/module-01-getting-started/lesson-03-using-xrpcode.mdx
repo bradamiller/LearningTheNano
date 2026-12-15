@@ -7,7 +7,7 @@ sidebar_position: 3
 <LessonHeader
   eyebrow="Module 1 · Getting Started"
   title="Lesson 1-3 · Using XRPCode"
-  meta={['Blockly first, Python optional', 'Placeholder']}
+  meta={['About 45 min', 'Blockly first, Python optional', 'No experience needed']}
 />
 
 <TeacherBanner>
@@ -15,19 +15,300 @@ Teacher mode is on. Gray boxes and this banner are visible only to you. Flip the
 switch (bottom-right) to preview the student view.
 </TeacherBanner>
 
-<Callout kind="note" title="Coming soon">
+XRPCode is where you write programs for your robot and send them to it. Today
+you'll connect your robot, write a two-block program, and run it.
 
-This lesson hasn't been written yet. Below is its plan from the course concept.
+<Objectives>
+
+By the end of this lesson you will be able to:
+
+- Open XRPCode and name its three main areas
+- Connect your robot by USB cable or Bluetooth
+- Make, save, run and stop a Blockly program
+- Say where your files are kept: on the robot or in Google Drive
+
+</Objectives>
+
+<TeacherNote title="Pacing (about 45 min)">
+
+- **Teach (10 min):** what XRPCode does, the three areas, connecting.
+- **Hands-on (20 min):** first program, save, run, stop.
+- **Teach (5 min):** blocks become Python; where files live.
+- **Climb further (10 min):** the rungs at the end, as far as each pair gets.
+
+</TeacherNote>
+
+## What XRPCode does
+
+<Figure
+  src="/img/lesson-1-3/how-a-program-gets-to-the-robot.svg"
+  alt="A laptop running XRPCode shows two blocks. An arrow labeled RUN sends it, over USB cable or Bluetooth, goes to the robot, whose light turns on. A dashed arrow brings the printed message back to the Shell on the laptop."
+  caption="Write the program, press RUN to send it, the robot runs it, and anything it prints shows up back on your screen."
+/>
+
+- You write programs in **Blockly** (blocks you drag) or **Python** (typed code).
+- **RUN** sends the program to the robot and starts it.
+- Your files are kept **on the robot** or in **Google Drive**.
+
+## Open XRPCode
+
+Go to **[xrpcode.wpi.edu](https://xrpcode.wpi.edu)**. There is nothing to install.
+
+<Callout title="Use Chrome or Edge">
+
+Only Google Chrome and Microsoft Edge can talk to the robot. Other browsers open
+the page, but your robot never shows up when you try to connect.
 
 </Callout>
 
-## Big idea
+<Figure
+  src="/img/lesson-1-3/xrpcode-windows.png"
+  alt="The XRPCode screen with three numbered areas: 1, the file list on the left; 2, the editor in the middle; 3, the Shell along the bottom."
+  caption="1 · Files: your programs, on the robot or in Google Drive. 2 · Editor: where you build programs. 3 · Shell: where messages from your program appear."
+/>
 
-XRPCode is where you write programs and send them to the robot.
+## Connect your robot
 
-## Hands-on ladder
+1. Plug the robot into the computer with a USB cable.
+2. Click **CONNECT XRP** at the top right.
+3. Choose **USB Connection**, then pick your robot if the browser asks.
 
-Every class does the first rung, and each group climbs as far as it can.
+<Figure
+  src="/img/lesson-1-3/xrpcode-connection-choice.png"
+  alt="The Connections box with two choices: Bluetooth Connection and USB Connection."
+  caption="Pick how to connect."
+/>
 
-1. Open XRPCode for the first time, with or without a Google login.
-2. Create, save and run a Blockly program.
+When it works, the button turns into a green **RUN** button with your robot's
+name beside it, and the file list shows the files on your robot.
+
+<Figure
+  src="/img/lesson-1-3/xrpcode-connect-then-run.png"
+  alt="Before: a gray CONNECT XRP button. After: the robot's name, XRP-c5a34, next to a green RUN button."
+  caption="Before and after connecting. Your robot has its own name."
+/>
+
+<Callout kind="tip" title="Not every USB cable works">
+
+Some cables only charge and can't carry data. If your robot doesn't show up, try
+another cable before anything else.
+
+</Callout>
+
+**Bluetooth:** once you're connected by USB, a **Switch to Bluetooth** button
+appears at the top. Click it and follow the steps. After that, XRPCode remembers
+your robot, and **CONNECT XRP** reconnects to it without the cable.
+
+<TeacherNote title="Labels save time">
+
+Have each pair write their robot's name (shown beside RUN) on tape on the robot.
+In a room full of robots, the Bluetooth list is much easier to use when everyone
+knows which name is theirs. Low batteries are the most common cause of Bluetooth
+dropouts, so keep spare charged batteries on hand.
+
+</TeacherNote>
+
+<KnowledgeCheck
+  question="You click CONNECT XRP and pick USB, but your robot never appears. What should you check first?"
+  options={[
+    {text: 'Whether your program has an error'},
+    {text: 'That you are in Chrome or Edge and the cable can carry data', correct: true},
+    {text: 'Whether you are signed in to Google'},
+    {text: 'That the robot has its wheels on'},
+  ]}
+  explanation="Connecting needs Chrome or Edge and a data cable. A charge-only cable or another browser is the usual reason a robot doesn't appear."
+/>
+
+## Activity · Your first program
+
+You'll make a program that turns on the robot's LED and prints a message.
+
+**1. Make a new file.** Choose **File → New File**, pick **Blockly File**, name it
+`First Program`, and click **Submit**.
+
+**2. Find the blocks.** The list on the left of the editor groups blocks by what
+they do. Click a few groups to see what's inside.
+
+<Figure
+  src="/img/lesson-1-3/xrpcode-blockly-palette.png"
+  alt="The Blockly editor with the block groups outlined in red: Individual Motors, DriveTrain, Servos, Sensors, Control Board, Web Server, Dashboard, Gamepad, Logic, Loops, Math, Text, Lists, Variables and Functions."
+  caption="Each group holds the blocks for one job, like driving, sensors or text."
+/>
+
+**3. Build it.** From **Control Board**, drag out **LED on** <Block name="LED_on" />.
+From **Text**, drag out **print** <Block name="print" /> and snap it under the
+first block. A yellow line shows when they're about to click together. Change
+`abc` to a message, like `The LED is now on.`
+
+<BlockProgram
+  blocks={[
+    {name: 'LED_on', note: 'turns on the LED'},
+    {name: 'print', note: 'type your message here'},
+  ]}
+  caption="Your first program: two blocks, run from top to bottom."
+/>
+
+**4. Save it.** Choose **File → Save File**. Your program appears in the file list.
+
+<Figure
+  src="/img/lesson-1-3/xrpcode-save-file.png"
+  alt="The File menu open with Save File highlighted. The editor shows the LED on block with a print block under it. The file list shows First Program.blocks."
+  caption="File → Save File. A dot next to the file name means there are unsaved changes."
+/>
+
+**5. Run it.** Click the green **RUN** button. If XRPCode asks you to turn on the
+robot, flip its power switch on and click **OK**.
+
+**You've succeeded when:**
+
+- [ ] The green LED on the robot's board lights up
+- [ ] Your message appears in the Shell at the bottom
+- [ ] RUN turned into a red **STOP** while the program ran, then back to RUN
+
+Click **STOP** any time to end a program early. When a program ends, the robot
+resets itself so it's ready for the next run.
+
+<KnowledgeCheck
+  question="Your program has an LED on block and then a print block. Where do you look to see your message?"
+  options={[
+    {text: 'On the robot'},
+    {text: 'In the file list on the left'},
+    {text: 'In the Shell at the bottom of XRPCode', correct: true},
+    {text: 'In Google Drive'},
+  ]}
+  explanation="print sends its message back to XRPCode, and the Shell shows it."
+/>
+
+<TeacherNote title="First-run snags">
+
+- **XRPCode offers to update the robot:** let it. Bluetooth needs the latest
+  robot software.
+- **Two XRPCode tabs open:** XRPCode is meant to run in one window. Close them
+  all and open one.
+- **On Windows, reconnecting after STOP can take 10 to 15 seconds.** Letting a
+  program finish on its own avoids the wait.
+
+</TeacherNote>
+
+## Blocks are Python underneath
+
+Before it runs, XRPCode turns your blocks into Python. To see it, choose
+**View → View Python File**.
+
+<Figure
+  src="/img/lesson-1-3/blocks-and-python.svg"
+  alt="Left: the LED on block and the print block. An arrow labeled View Python File points to the matching Python: two setup lines, then board.led_on() and print('The LED is now on.')."
+  caption="The same program in two languages. Each block becomes a line of Python, plus a little setup at the top."
+/>
+
+You don't need Python for this course. It's there when you want it.
+
+## Where your files live
+
+<Figure
+  src="/img/lesson-1-3/where-files-live.svg"
+  alt="Two cards. On the robot: no account needed, ready as soon as you connect, but only while that robot is connected. In Google Drive: open from any computer, works without the robot, but needs a Google sign-in. An arrow labeled File menu, Copy Files goes from the robot card to the Drive card."
+  caption="Two places to keep programs. Your teacher will tell you which one your class uses."
+/>
+
+To use Google Drive, click **Google Sign In** at the top of the file list and pick
+your account. While you're signed in, the file list shows only your Drive files.
+
+<KnowledgeCheck
+  question="You saved your program on the robot. Tomorrow you get a different robot. Where is your program?"
+  options={[
+    {text: 'On the new robot'},
+    {text: "Still on yesterday's robot", correct: true},
+    {text: 'In Google Drive'},
+    {text: 'It was deleted when the robot turned off'},
+  ]}
+  explanation="Files saved on a robot stay on that robot. To get at them from anywhere, keep them in Google Drive."
+/>
+
+<TeacherNote title="Robot or Google Drive?">
+
+Decide before class and tell students.
+
+- **On the robot** is simplest: no accounts. It works best when each pair keeps
+  the same robot all unit.
+- **Google Drive** lets students switch robots or computers, and keeps their
+  work if a robot is wiped. Check first that school accounts can sign in to
+  XRPCode.
+
+</TeacherNote>
+
+## Climb further
+
+Go as far as you can.
+
+1. **Change it.** Change the message, save, and run again.
+2. **Blink.** Add a **Sleep** block <Block name="sleep" /> and an **LED off**
+   block <Block name="LED_off" /> so the light turns on, waits, then turns off.
+3. **Copy it to Drive.** Sign in with Google, then choose **File → Copy Files**.
+   Pick your program on the left, the XRPCode folder on the right, and click **Copy**.
+4. **Make it Python.** Choose **File → Save File As** to make a copy. In the copy,
+   choose **View → Convert to Python** and click **OK**. Change the message in
+   the `print` line and click **RUN**.
+
+<Figure
+  src="/img/lesson-1-3/xrpcode-copy-files.png"
+  alt="The Copy Files to Google Drive box. Robot files are listed on the left, the Google Drive XRPCode folder is on the right, and a Copy button sits between them."
+  caption="Rung 3: robot files on the left, Google Drive on the right."
+/>
+
+<Figure
+  src="/img/lesson-1-3/xrpcode-convert-to-python.png"
+  alt="The View menu open with Convert to Python highlighted, above the two-block program."
+  caption="Rung 4: View → Convert to Python. It can't be undone, so convert a copy."
+/>
+
+<Reveal title="Rung 4: what changed after converting?">
+
+The file name now ends in `.py` instead of `.blocks`, and a `trash` folder
+appears in the file list. The View menu shows Python options. In a Python file,
+clicking **RUN** saves the file and runs it.
+
+</Reveal>
+
+## If something goes wrong
+
+- **Robot not in the list:** use Chrome or Edge, try another cable, and check the
+  cable is pushed in at both ends.
+- **Robot not in the Bluetooth list:** charge the batteries, then press the
+  robot's reset button.
+- **Spinner runs for more than 20 seconds:** reload the page and reset the robot.
+- **Robot was used for something else before:** open the **⋮** menu at the top
+  right, choose **Firmware Loader**, and follow the steps.
+
+## Wrap-up
+
+<KnowledgeCheck
+  question="What does the RUN button do?"
+  options={[
+    {text: 'Only saves the program'},
+    {text: 'Sends the program to the robot and starts it', correct: true},
+    {text: 'Turns the robot on'},
+    {text: 'Copies the program to Google Drive'},
+  ]}
+  explanation="RUN uploads the program to the robot and starts it. The robot then runs it on its own."
+/>
+
+<TeacherNote title="Before this lesson">
+
+- Open XRPCode on the school computers in Chrome or Edge, and connect a robot by
+  USB and by Bluetooth. Some school devices block one or both.
+- Collect known-good USB data cables, plus spares.
+- Connect each robot once by USB and let XRPCode update it. Use the
+  **Firmware Loader** (⋮ menu) for any robot that won't connect.
+- Decide whether students save on the robot or in Google Drive.
+
+**Next lesson:** students use the same steps to make the robot drive a square.
+
+</TeacherNote>
+
+## Resources
+
+- [XRPCode](https://xrpcode.wpi.edu): Chrome or Edge only
+- [Using XRPCode, in the XRP User Guide](https://xrpusersguide.readthedocs.io/en/latest/course/XRPCodeV2.html): the full tour, menus and troubleshooting
+
+<small>XRPCode screenshots are from the XRP User Guide (Open-STEM, GPL-3.0).</small>
