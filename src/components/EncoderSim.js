@@ -1,4 +1,5 @@
 import React from 'react';
+import {XrpNanoTop, NANO_FRONT} from './XrpNano';
 
 /**
  * <EncoderSim />: how an optical wheel encoder works, for Lesson 2-2.
@@ -398,6 +399,297 @@ export function WheelRollSim() {
           <p className="sim__note">
             Watch the paint: the wheel lays its whole tire flat on the floor in one turn.
             So one turn moves the robot exactly one <b>circumference</b>.
+          </p>
+        </div>
+      </div>
+    </figure>
+  );
+}
+
+/* ---------- <StraightSim />: the Straight block counts pulses to a distance ---------- */
+
+// Same simplified encoder as above: 12 pulses per wheel turn, about 11 cm a turn.
+const CM_PER_PULSE = WHEEL_CM / SLOTS;
+const ST = {x0: 110, pxcm: 12, maxCm: 40, robotY: 108, size: 64, ruler: 160, vmax: 30}; // vmax: cm/s at effort 1 (slowed)
+const EFFORT_COLORS = {0.3: '#2563eb', 0.5: '#16a34a', 0.8: '#d1182c'};
+const BLOCK_BROWN = '#925f52'; // the drive blocks' color in XRPCode
+
+function BlockChip({children}) {
+  return (
+    <span style={{display: 'inline-block', background: BLOCK_BROWN, color: '#fff', fontWeight: 700,
+                  borderRadius: 6, padding: '0.2rem 0.55rem', fontSize: '0.9rem', whiteSpace: 'nowrap'}}>
+      {children}
+    </span>
+  );
+}
+
+function NumChip({children}) {
+  return (
+    <span style={{display: 'inline-block', background: '#fff', color: '#1d2630', borderRadius: 999,
+                  padding: '0 0.45rem', margin: '0 0.15rem', fontWeight: 700}}>{children}</span>
+  );
+}
+
+export function StraightSim() {
+  const wrap = React.useRef(null);
+  const visible = useVisible(wrap);
+  const [cm, setCm] = React.useState(30);
+  const [effort, setEffort] = React.useState(0.5);
+  const run = React.useRef({d: 0, t: 0, going: false, goal: 0}).current;
+  const [stops, setStops] = React.useState([]); // efforts of finished runs to the current distance
+  const [going, setGoing] = React.useState(false);
+  const [, redraw] = React.useState(0);
+
+  const goalPulses = Math.round(cm / CM_PER_PULSE);
+  const goalCm = goalPulses * CM_PER_PULSE;
+
+  useFrame(visible && going, (dt) => {
+    if (!run.going) return;
+    const left = run.goal - run.d;
+    const v = effort * ST.vmax * clamp(left / 5, 0.3, 1); // eases off near the end, like the real block
+    run.d = Math.min(run.goal, run.d + v * dt);
+    run.t += dt;
+    if (run.d >= run.goal - 1e-9) {
+      run.going = false;
+      setGoing(false);
+      setStops((list) => [...list, effort]);
+    }
+    redraw((x) => x + 1);
+  });
+
+  const pulses = Math.min(goalPulses, Math.floor(run.d / CM_PER_PULSE + 1e-6));
+  const reset = () => { Object.assign(run, {d: 0, t: 0, going: false, goal: 0}); setGoing(false); redraw((x) => x + 1); };
+  const go = () => { Object.assign(run, {d: 0, t: 0, going: true, goal: goalCm}); setGoing(true); };
+  const pick = (fn) => { reset(); fn(); };
+
+  const axleX = ST.x0 - NANO_FRONT * ST.size + run.d * ST.pxcm;
+  const flagX = ST.x0 + cm * ST.pxcm;
+  const cellW = (cm * ST.pxcm) / goalPulses;
+  const arrived = !going && run.goal > 0;
+
+  return (
+    <figure className="sim straightSim" ref={wrap}>
+      <div className="sim__stage">
+        <svg viewBox="0 0 680 200" className="sim__svg" role="img"
+             aria-label="A Nano drives along a ruler toward a flag. A row of boxes above it lights up one box for each encoder pulse. When every box is lit, the robot has driven the distance and stops at the flag.">
+          <rect x="0" y="0" width="680" height="200" className="sim__bg" />
+          <rect x="0" y="62" width="680" height="138" className="sim__floor" />
+
+          {/* the pulse counter: one box per pulse the robot must count */}
+          <text x={ST.x0 - 10} y="34" className="sim__small" textAnchor="end">pulses</text>
+          {Array.from({length: goalPulses}, (_, i) => (
+            <rect key={i} x={ST.x0 + i * cellW + 1} y="20" width={Math.max(2, cellW - 2)} height="20" rx="3"
+                  fill={i < pulses ? '#fbbf24' : '#ffffff'} stroke="#9aa3ab" strokeWidth="1" />
+          ))}
+          <text x={flagX + 8} y="35" className="sim__small">{pulses} of {goalPulses}</text>
+
+          {/* ruler */}
+          <rect x={ST.x0 - 20} y={ST.ruler} width={ST.maxCm * ST.pxcm + 40} height="30" rx="3" fill="#fdf6d8" stroke="#b8a76a" />
+          {Array.from({length: ST.maxCm + 1}, (_, i) => (
+            <line key={i} x1={ST.x0 + i * ST.pxcm} x2={ST.x0 + i * ST.pxcm} y1={ST.ruler}
+                  y2={ST.ruler + (i % 10 === 0 ? 14 : i % 5 === 0 ? 9 : 5)} className="sim__tick" />
+          ))}
+          {[0, 10, 20, 30, 40].map((i) => (
+            <text key={i} x={ST.x0 + i * ST.pxcm} y={ST.ruler + 26} className="sim__tiny" textAnchor="middle">{i} cm</text>
+          ))}
+
+          {/* start line and goal flag */}
+          <line x1={ST.x0} x2={ST.x0} y1="66" y2={ST.ruler} stroke="#3c4247" strokeWidth="2" strokeDasharray="5 4" />
+          <line x1={flagX} x2={flagX} y1="50" y2={ST.ruler} stroke="#d1182c" strokeWidth="2.5" />
+          <path d={`M ${flagX} 50 L ${flagX + 22} 57 L ${flagX} 64 Z`} fill="#d1182c" />
+
+          {/* where earlier runs stopped */}
+          {stops.slice(-8).map((e, i) => (
+            <circle key={i} cx={flagX + 12 + i * 11} cy={ST.ruler - 9} r="4.5" fill={EFFORT_COLORS[e]} stroke="#fff" strokeWidth="1" />
+          ))}
+
+          <g transform={`translate(${axleX} ${ST.robotY})`}>
+            <XrpNanoTop size={ST.size} />
+          </g>
+        </svg>
+      </div>
+      <div className="sim__panel">
+        <div className="sim__dash">
+          <div className="sim__dashTitle">The block</div>
+          <div style={{margin: '0.35rem 0 0.5rem'}}>
+            <BlockChip>Straight cm:<NumChip>{cm}</NumChip>Effort:<NumChip>{effort}</NumChip></BlockChip>
+          </div>
+          <div className="sim__dashValue sim__dashValue--two">
+            <span className="sim__dashKey">Pulses</span>
+            <span className={`sim__dashNum${going ? ' is-hot' : ''}`}>{pulses} / {goalPulses}</span>
+            <span className="sim__dashKey">Time</span>
+            <span className="sim__dashNum">{run.t.toFixed(1)} s</span>
+          </div>
+          <div className="sim__stat">
+            {arrived ? `Stopped at the flag, ${cm} cm.` : `${cm} cm is about ${goalPulses} pulses.`}
+          </div>
+        </div>
+        <div className="sim__controls">
+          <div className="sim__buttons" aria-label="Distance">
+            {[10, 20, 30].map((d) => (
+              <button key={d} type="button" className={`sim__btn${cm === d ? ' is-active' : ''}`} disabled={going}
+                      onClick={() => pick(() => { setCm(d); setStops([]); })}>{d} cm</button>
+            ))}
+          </div>
+          <div className="sim__buttons" aria-label="Effort">
+            {[0.3, 0.5, 0.8].map((e) => (
+              <button key={e} type="button" className={`sim__btn${effort === e ? ' is-active' : ''}`} disabled={going}
+                      onClick={() => pick(() => setEffort(e))}>Effort {e}</button>
+            ))}
+          </div>
+          <div className="sim__buttons">
+            <button type="button" className="sim__btn" disabled={going} onClick={go}>Run</button>
+            <button type="button" className="sim__btn sim__btn--quiet" disabled={going}
+                    onClick={() => { reset(); setStops([]); }}>Start over</button>
+          </div>
+          <p className="sim__note">
+            Run it at each effort. Each run leaves a dot at the spot where it stopped. Watch the time too.
+          </p>
+        </div>
+      </div>
+    </figure>
+  );
+}
+
+/* ---------- <SpeedSim />: holding a speed by counting pulses each second ---------- */
+
+const SP = {robotX: 210, base: 186, period: 720, hill: 55, pxcm: 5, vmax: 40, grav: 80, target: 20};
+const R_WHEEL = 13;
+
+function hillHeight(x) {
+  const {period: P, hill: H} = SP;
+  const u = ((x % P) + P) % P;
+  if (u < 200) return 0;
+  if (u < 330) return (H * (u - 200)) / 130;
+  if (u < 430) return H;
+  if (u < 560) return H * (1 - (u - 430) / 130);
+  return 0;
+}
+
+function SpeedChart({series, max = 40, target, width = 220, height = 70}) {
+  const n = 240;
+  const toY = (v) => height - 4 - (clamp(v, 0, max) / max) * (height - 8);
+  const pts = series.slice(-n).map((v, i, arr) => `${(width * (i + n - arr.length)) / (n - 1)},${toY(v)}`);
+  return (
+    <svg className="sim__spark" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+      <rect x="0" y="0" width={width} height={height} rx="6" className="sim__sparkBg" />
+      <line x1="0" x2={width} y1={toY(target)} y2={toY(target)} className="sim__sparkThreshold" />
+      {pts.length > 1 && <polyline points={pts.join(' ')} fill="none" stroke="#38bdf8" strokeWidth="2" />}
+    </svg>
+  );
+}
+
+export function SpeedSim() {
+  const wrap = React.useRef(null);
+  const visible = useVisible(wrap);
+  const [mode, setMode] = React.useState('effort');
+  const [going, setGoing] = React.useState(true);
+  const sim = React.useRef({s: 0, v: 0, integ: 0, effort: 0.5, hist: []});
+  const [, redraw] = React.useState(0);
+
+  useFrame(visible && going, (dt) => {
+    const m = sim.current;
+    const steps = Math.max(1, Math.ceil(dt / 0.01));
+    for (let k = 0; k < steps; k += 1) {
+      const h = dt / steps;
+      const dhdx = (hillHeight(m.s + 1) - hillHeight(m.s - 1)) / 2;
+      const sin = dhdx / Math.hypot(1, dhdx);
+      if (mode === 'speed') {
+        const err = SP.target - m.v;
+        m.integ = clamp(m.integ + err * h, -10, 10);
+        m.effort = clamp(0.5 + 0.03 * err + 0.12 * m.integ, 0, 1);
+      } else {
+        m.effort = 0.5;
+      }
+      m.v += (4 * (m.effort * SP.vmax - m.v) - SP.grav * sin) * h;
+      m.s += m.v * SP.pxcm * h;
+    }
+    m.hist.push(m.v);
+    if (m.hist.length > 400) m.hist.splice(0, m.hist.length - 400);
+    redraw((x) => x + 1);
+  });
+
+  const m = sim.current;
+  const switchMode = (next) => {
+    setMode(next);
+    m.integ = 0;
+    m.hist = [];
+    setGoing(true);
+  };
+
+  // ground, drawn from the robot's place on the hill
+  const groundY = (sx) => SP.base - hillHeight(m.s + (sx - SP.robotX));
+  const pts = [];
+  for (let sx = 0; sx <= 680; sx += 8) pts.push(`${sx},${groundY(sx)}`);
+  const ticks = [];
+  for (let wx = Math.ceil((m.s - SP.robotX) / 40) * 40; wx < m.s + 680 - SP.robotX; wx += 40) {
+    const sx = wx - m.s + SP.robotX;
+    ticks.push(<line key={wx} x1={sx} x2={sx} y1={groundY(sx) + 4} y2={groundY(sx) + 12} className="sim__tick" />);
+  }
+  const dhdx = (hillHeight(m.s + 1) - hillHeight(m.s - 1)) / 2;
+  const tilt = (-Math.atan(dhdx) * 180) / Math.PI;
+  const spin = m.s / R_WHEEL;
+  const pps = Math.max(0, m.v / CM_PER_PULSE);
+  const where = dhdx > 0.05 ? 'uphill' : dhdx < -0.05 ? 'downhill' : 'flat';
+
+  return (
+    <figure className="sim speedSim" ref={wrap}>
+      <div className="sim__stage">
+        <svg viewBox="0 0 680 220" className="sim__svg" role="img"
+             aria-label="A Nano drives over hills. With Set effort, it slows down going up and speeds up going down. With Set speed, it counts encoder pulses each second and gives the motors more effort going up and less going down, so its speed stays steady.">
+          <rect x="0" y="0" width="680" height="220" className="sim__bg" />
+          <polygon points={`0,220 ${pts.join(' ')} 680,220`} className="sim__floor" />
+          <polyline points={pts.join(' ')} fill="none" stroke="#a8977c" strokeWidth="2" />
+          {ticks}
+
+          {/* the Nano from the side */}
+          <g transform={`translate(${SP.robotX} ${groundY(SP.robotX)}) rotate(${tilt})`}>
+            <rect x="-34" y="-36" width="64" height="20" rx="6" fill="#38b6d4" stroke="#1d86a3" strokeWidth="2" />
+            <rect x="-20" y="-44" width="34" height="9" rx="3" fill="#f5f5f5" stroke="#9aa3ab" />
+            <circle cx="24" cy="-5" r="5" fill="#5b6168" />
+            <g transform={`translate(-14 ${-R_WHEEL})`}>
+              <circle r={R_WHEEL} fill="#2b2f33" />
+              <circle r={R_WHEEL * 0.55} fill="#5b6168" />
+              <line x1="0" y1="0" x2={R_WHEEL * 0.9 * Math.cos(spin)} y2={R_WHEEL * 0.9 * Math.sin(spin)}
+                    stroke="#fde047" strokeWidth="3" strokeLinecap="round" />
+            </g>
+          </g>
+
+          {/* effort meter */}
+          <text x="20" y="26" className="sim__small">motor effort</text>
+          <rect x="20" y="34" width="160" height="16" rx="4" fill="#ffffff" stroke="#9aa3ab" />
+          <rect x="20" y="34" width={160 * m.effort} height="16" rx="4" fill="#d1182c" />
+          <text x="188" y="47" className="sim__small">{m.effort.toFixed(2)}</text>
+
+          <text x={SP.robotX} y={groundY(SP.robotX) - 60} className="sim__small" textAnchor="middle">{where}</text>
+        </svg>
+      </div>
+      <div className="sim__panel">
+        <div className="sim__dash">
+          <div className="sim__dashTitle">What the encoders say</div>
+          <div className="sim__dashValue sim__dashValue--two">
+            <span className="sim__dashKey">Pulses a second</span>
+            <span className="sim__dashNum">{Math.round(pps)}</span>
+            <span className="sim__dashKey">Speed</span>
+            <span className="sim__dashNum">{Math.round(m.v)} cm/s</span>
+          </div>
+          <SpeedChart series={m.hist} target={SP.target} />
+          <div className="sim__stat">Dashed line: 20 cm/s</div>
+        </div>
+        <div className="sim__controls">
+          <div className="sim__buttons">
+            <button type="button" className={`sim__btn${mode === 'effort' ? ' is-active' : ''}`}
+                    onClick={() => switchMode('effort')}>Set effort 0.5</button>
+            <button type="button" className={`sim__btn${mode === 'speed' ? ' is-active' : ''}`}
+                    onClick={() => switchMode('speed')}>Set speed 20 cm/s</button>
+            <button type="button" className="sim__btn sim__btn--quiet" onClick={() => setGoing((g) => !g)}>
+              {going ? 'Pause' : 'Go'}
+            </button>
+          </div>
+          <p className="sim__note">
+            {mode === 'effort'
+              ? 'Same effort the whole way: watch the speed drop on the way up and jump on the way down.'
+              : 'The brain counts pulses each second. Too few: more effort. Too many: less effort. The speed stays near the line.'}
           </p>
         </div>
       </div>

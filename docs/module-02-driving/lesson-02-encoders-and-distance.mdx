@@ -17,8 +17,8 @@ switch (bottom-right) to preview the student view.
 
 <Callout kind="note" title="Still being written">
 
-The encoder explanation is ready. The rest of this lesson is its plan from the
-course concept.
+How encoders work, driving a set distance and holding a speed are ready. The rest
+of this lesson is its plan from the course concept.
 
 </Callout>
 
@@ -116,9 +116,116 @@ how it tells forward from backward.
 
 </TeacherNote>
 
+## Driving a set distance
+
+The **Straight** block drives a set number of cm. The encoders tell it when to
+stop.
+
+<Block name="straight_cm30" />
+
+<CardGrid>
+  <InfoCard tag="1" title="cm to pulses">
+    30 cm is about 2.7 wheel turns. The robot works out how many pulses that is.
+  </InfoCard>
+  <InfoCard tag="2" title="Drive and count">
+    The motors run. The brain counts every pulse.
+  </InfoCard>
+  <InfoCard tag="3" title="Stop at the count">
+    Enough pulses? The robot slows and stops.
+  </InfoCard>
+</CardGrid>
+
+<StraightSim />
+
+**Try it:** run 30 cm at **Effort 0.3**, then at **Effort 0.8**. What changes?
+What stays the same?
+
+<Reveal title="Check your answer">
+
+Higher effort gets there **faster**. Every run stops at the **same spot**,
+because the robot counts the same number of pulses.
+
+</Reveal>
+
+<Callout kind="tip" title="Two numbers, two jobs">
+
+**cm** says how far. **Effort** says how hard the motors push.
+
+</Callout>
+
+<KnowledgeCheck
+  question="You change Effort from 0.5 to 0.8 and keep cm at 30. What happens?"
+  options={[
+    {text: 'The robot drives farther than 30 cm'},
+    {text: 'The robot gets there faster and stops at 30 cm', correct: true},
+    {text: 'The robot stops sooner, at about 20 cm'},
+    {text: 'Nothing changes'},
+  ]}
+  explanation="Effort changes how fast. The robot still counts pulses until it reaches 30 cm."
+/>
+
+## Holding a speed
+
+Encoders tell **how fast** too: count the pulses **each second**. More pulses a
+second means a faster wheel.
+
+Effort alone is not a speed. Going uphill, the same effort goes slower. Going
+downhill, it goes faster.
+
+The **Set speed** block asks for a speed in cm per second.
+
+<Block name="set_speed" />
+
+The brain checks the pulses each second, over and over:
+
+- **Too few pulses:** more effort.
+- **Too many pulses:** less effort.
+
+<SpeedSim />
+
+**Try it:** watch the speed line with **Set effort 0.5**, then press **Set speed
+20 cm/s**. Which one stays near the dashed line? What does the effort bar do on
+the hill?
+
+<Reveal title="Check your answer">
+
+**Set speed** stays near the line. Its effort bar goes **up** on the way up and
+**down** on the way down.
+
+</Reveal>
+
+<KnowledgeCheck
+  question="The robot is set to 20 cm/s. It starts up a ramp, and the encoders count fewer pulses each second. What does the robot do?"
+  options={[
+    {text: 'Stops'},
+    {text: 'Gives the motors more effort', correct: true},
+    {text: 'Gives the motors less effort'},
+    {text: 'Nothing'},
+  ]}
+  explanation="Fewer pulses each second means it slowed down, so the robot pushes harder to get back to 20 cm/s."
+/>
+
+<TeacherNote title="What the blocks do inside">
+
+**Straight:** XRPLib's `straight()` reads both wheel encoders and drives until
+their average distance reaches the target. The motors' push comes from a
+controller on the distance left, so the robot eases off near the end; Effort is
+the most it will use. It also uses the gyro to keep the heading straight.
+
+**Set speed:** XRPLib turns cm per second into motor turns per minute. Each motor
+then checks its encoder count many times a second and adjusts its effort to hold
+that speed. The speed stays set until the program sets it to 0 or stops the
+motors.
+
+The animations are slowed down and their numbers are made up for show. The Set
+speed block's 60 cm/s default may be more than a Nano can reach; try a few speeds
+on a real robot before giving students a number.
+
+</TeacherNote>
+
 ## Big idea
 
-Encoders count wheel turns, so the robot can measure distance.
+Encoders count wheel turns, so the robot can measure distance and speed.
 
 ## Hands-on ladder
 
