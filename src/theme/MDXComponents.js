@@ -11,7 +11,7 @@ import {
   SensorRoamSim,
 } from '@site/src/components/SensorSims';
 import ShapeSim from '@site/src/components/ShapeSims';
-import EncoderSim from '@site/src/components/EncoderSim';
+import EncoderSim, {WheelRollSim} from '@site/src/components/EncoderSim';
 import GyroHeadingSim from '@site/src/components/GyroSims';
 import Callout from '@site/src/components/Callout';
 import OptionalExtension, {SideBySide} from '@site/src/components/OptionalExtension';
@@ -46,6 +46,7 @@ export default {
   SensorRoamSim,
   ShapeSim,
   EncoderSim,
+  WheelRollSim,
   GyroHeadingSim,
   Reveal,
   Callout,

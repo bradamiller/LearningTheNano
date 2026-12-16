@@ -76,6 +76,8 @@ Use `<Callout>` for boxes: Docusaurus `:::` admonitions do not render on these s
   wheel with a 12-slot disk, a light sensor, pulses running down a wire to a
   counter, and a side-view inset of the light and sensor. 12 slots is for
   counting along; the real Nano has 816 counts per wheel turn (XRPLib).
+  `<WheelRollSim />` (same file): a wheel with a painted tire rolls one or two
+  turns and lays the paint on the floor: one turn = one circumference.
 - `src/components/GyroSims.js`: `<GyroHeadingSim />`, the Lesson 2-3 animation of
   the gyro giving relative heading: the gyro's turn rate, the "+n°" amounts it
   adds at each check, and the running heading, with a dashed 0° line where the

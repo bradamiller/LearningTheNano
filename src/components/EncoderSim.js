@@ -287,3 +287,120 @@ export default function EncoderSim() {
     </figure>
   );
 }
+
+/**
+ * <WheelRollSim />: one wheel turn rolls the robot one circumference.
+ * The tire's edge is painted; as the wheel rolls, the paint is laid on the
+ * floor, so the floor line is the tire "unrolled". Turn 1 red, turn 2 blue.
+ */
+const ROLL = {x0: 70, floor: 150, R: 44, speed: 2.2}; // speed in radians per second
+const TURN_COLORS = ['#d1182c', '#2563eb'];
+
+function arcPath(cx, cy, r, a1, a2) {
+  const p = (a) => `${cx + r * Math.cos(a)} ${cy + r * Math.sin(a)}`;
+  const large = a2 - a1 > Math.PI ? 1 : 0;
+  return `M ${p(a1)} A ${r} ${r} 0 ${large} 1 ${p(a2)}`;
+}
+
+export function WheelRollSim() {
+  const wrap = React.useRef(null);
+  const visible = useVisible(wrap);
+  const [phi, setPhi] = React.useState(0); // radians rolled so far
+  const [target, setTarget] = React.useState(0);
+  const TWO_PI = 2 * Math.PI;
+
+  useFrame(visible && phi < target, (dt) => {
+    setPhi((p) => Math.min(target, p + ROLL.speed * dt));
+  });
+
+  const {x0, floor, R} = ROLL;
+  const C = TWO_PI * R; // circumference in px
+  const cx = x0 + phi * R;
+  const cy = floor - R;
+  const turns = phi / TWO_PI;
+  const k = Math.min(1, Math.floor(turns + 1e-9)); // which turn is being rolled
+  const local = phi - k * TWO_PI; // radians into this turn
+  const done = turns >= 2 - 1e-9;
+  const spokes = [0, 1, 2, 3, 4].map((i) => phi + (i * TWO_PI) / 5);
+
+  return (
+    <figure className="sim wheelRoll" ref={wrap}>
+      <div className="sim__stage">
+        <svg viewBox="0 0 680 215" className="sim__svg" role="img"
+             aria-label="A wheel with a painted tire rolls along the floor. As it rolls, the paint is laid on the floor in a straight line. After one full turn, the line is exactly as long as the distance around the tire: one circumference.">
+          <rect x="0" y="0" width="680" height="215" className="sim__bg" />
+          <rect x="0" y={floor} width="680" height={215 - floor} className="sim__floor" />
+
+          {/* paint laid on the floor, one color per turn */}
+          {[0, 1].map((t) => {
+            const len = clamp(phi - t * TWO_PI, 0, TWO_PI) * R;
+            return len > 0 ? (
+              <rect key={t} x={x0 + t * C} y={floor - 3} width={len} height="6" rx="2" fill={TURN_COLORS[t]} />
+            ) : null;
+          })}
+
+          {/* start mark and a measuring bracket under each finished turn */}
+          <line x1={x0} x2={x0} y1={floor - 8} y2={floor + 30} stroke="#3c4247" strokeWidth="2" />
+          <text x={x0} y={floor + 44} className="sim__small" textAnchor="middle">start</text>
+          {[0, 1].map((t) => (phi >= (t + 1) * TWO_PI - 1e-6 ? (
+            <g key={t}>
+              <line x1={x0 + (t + 1) * C} x2={x0 + (t + 1) * C} y1={floor - 8} y2={floor + 30} stroke="#3c4247" strokeWidth="2" />
+              <line x1={x0 + t * C + 3} x2={x0 + (t + 1) * C - 3} y1={floor + 22} y2={floor + 22} stroke={TURN_COLORS[t]} strokeWidth="2" />
+              <text x={x0 + t * C + C / 2} y={floor + 44} className="sim__small" textAnchor="middle">
+                {t === 0 ? '1st turn = 1 circumference' : '2nd turn = 1 more'}
+              </text>
+            </g>
+          ) : null))}
+
+          {/* the wheel */}
+          <circle cx={cx} cy={cy} r={R} fill="#2b2f33" />
+          <circle cx={cx} cy={cy} r={R * 0.68} fill="#5b6168" />
+          {spokes.map((a, i) => (
+            <line key={i} x1={cx} y1={cy} x2={cx + R * 0.62 * Math.cos(a)} y2={cy + R * 0.62 * Math.sin(a)}
+                  stroke="#3c4247" strokeWidth="5" strokeLinecap="round" />
+          ))}
+          <circle cx={cx} cy={cy} r={R * 0.16} fill="#8a9096" />
+          {/* paint still on the tire for the turn being rolled */}
+          {!done && (local < 1e-3
+            ? <circle cx={cx} cy={cy} r={R - 3} fill="none" stroke={TURN_COLORS[k]} strokeWidth="5" />
+            : <path d={arcPath(cx, cy, R - 3, Math.PI / 2 + local, Math.PI / 2 + TWO_PI)}
+                    fill="none" stroke={TURN_COLORS[k]} strokeWidth="5" />)}
+          {/* the mark that started on the floor */}
+          <circle cx={cx + (R - 3) * Math.cos(Math.PI / 2 + phi)} cy={cy + (R - 3) * Math.sin(Math.PI / 2 + phi)}
+                  r="5" fill="#fde047" stroke="#3c4247" strokeWidth="1.5" />
+          {phi === 0 && (
+            <text x={x0 + R + 16} y={cy - R + 10} className="sim__small">paint around the tire</text>
+          )}
+        </svg>
+      </div>
+      <div className="sim__panel">
+        <div className="sim__dash">
+          <div className="sim__dashTitle">Distance traveled</div>
+          <div className="sim__dashValue sim__dashValue--two">
+            <span className="sim__dashKey">Wheel turns</span>
+            <span className="sim__dashNum">{turns.toFixed(2)}</span>
+            <span className="sim__dashKey">Distance</span>
+            <span className="sim__dashNum" style={{fontSize: '1rem'}}>{turns.toFixed(2)} × circumference</span>
+          </div>
+          <div className="sim__stat">On a Nano, about {(turns * WHEEL_CM).toFixed(1)} cm.</div>
+        </div>
+        <div className="sim__controls">
+          <div className="sim__buttons">
+            <button type="button" className="sim__btn" disabled={phi < target || phi >= TWO_PI}
+                    onClick={() => setTarget(TWO_PI)}>Roll 1 turn</button>
+            <button type="button" className="sim__btn" disabled={phi < target || done}
+                    onClick={() => setTarget(Math.min(2 * TWO_PI, Math.ceil(turns + 1e-9) * TWO_PI + (phi === 0 ? TWO_PI : 0)))}>
+              {phi === 0 ? 'Roll 2 turns' : 'Roll 1 more'}
+            </button>
+            <button type="button" className="sim__btn sim__btn--quiet"
+                    onClick={() => { setPhi(0); setTarget(0); }}>Start over</button>
+          </div>
+          <p className="sim__note">
+            Watch the paint: the wheel lays its whole tire flat on the floor in one turn.
+            So one turn moves the robot exactly one <b>circumference</b>.
+          </p>
+        </div>
+      </div>
+    </figure>
+  );
+}

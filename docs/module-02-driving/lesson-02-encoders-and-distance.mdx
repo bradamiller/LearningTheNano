@@ -55,9 +55,29 @@ full turn of the wheel send?
     Pulses closer together, a faster wheel.
   </InfoCard>
   <InfoCard tag="How far" title="Turns to distance">
-    Each wheel turn rolls the robot once around its tire.
+    Each wheel turn rolls the robot one wheel circumference.
   </InfoCard>
 </CardGrid>
+
+### Turns to distance
+
+A wheel's **circumference** is the distance around its tire.
+
+In one turn, the wheel lays its whole tire flat along the floor. So **one turn
+moves the robot one circumference**.
+
+<WheelRollSim />
+
+<Callout kind="tip" title="Distance traveled">
+
+**distance = wheel turns × circumference**
+
+The Nano's wheel is about 11 cm around, so 3 turns is about 33 cm.
+
+</Callout>
+
+**Measure it yourself:** wrap a strip of paper around a wheel, mark where it
+overlaps, then unroll it and measure. That length is the circumference.
 
 <KnowledgeCheck
   question="The disk has 12 slots. The brain counted 36 pulses. How many times did the wheel turn?"
@@ -68,6 +88,17 @@ full turn of the wheel send?
     {text: '36 times'},
   ]}
   explanation="12 pulses make one turn, so 36 pulses is 3 turns."
+/>
+
+<KnowledgeCheck
+  question="A wheel is 11 cm around. It turns 2 times. How far did the robot drive?"
+  options={[
+    {text: '2 cm'},
+    {text: '11 cm'},
+    {text: '22 cm', correct: true},
+    {text: '13 cm'},
+  ]}
+  explanation="Each turn moves the robot one circumference, 11 cm. Two turns: 11 + 11 = 22 cm."
 />
 
 <TeacherNote title="The real Nano encoder">
