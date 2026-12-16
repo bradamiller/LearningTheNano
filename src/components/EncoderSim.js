@@ -23,7 +23,7 @@ const W = {cx: 140, cy: 150, tire: 92, rim: 70, diskR: 60, slotIn: 44, slotOut: 
 const SENSOR = {x: W.cx + 50, y: W.cy}; // sensor sits at 3 o'clock on the disk
 const WIRE = {x0: 214, x1: 540, y: 150, bump: 20, speed: 240}; // px per second (slowed way down)
 const FLOOR_Y = W.cy + W.tire;
-const INSET = {x: 262, y: 18, w: 210, h: 104};
+const INSET = {x: 262, y: 14, w: 210, h: 114};
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const frac = (v) => v - Math.floor(v);
@@ -154,7 +154,7 @@ export default function EncoderSim() {
 
   // Inset: the disk edge moving through the sensor, seen from the side.
   const ix = INSET.x + INSET.w / 2; // disk edge x
-  const iy = INSET.y + 58; // beam height
+  const iy = INSET.y + 60; // beam height
   const period = 40; // px per slot in the inset
   const phase = s.theta / PITCH;
   const teeth = [];
@@ -201,8 +201,8 @@ export default function EncoderSim() {
           {s.open && <circle cx={SENSOR.x} cy={SENSOR.y} r="13" fill="#fde047" opacity="0.85" />}
           <rect x={SENSOR.x - 13} y={SENSOR.y - 15} width="26" height="30" rx="4"
                 fill="rgba(60,66,71,0.35)" stroke="#3c4247" strokeWidth="3" />
-          <text x={SENSOR.x + 6} y={SENSOR.y - 34} className="sim__small" textAnchor="middle">light sensor</text>
-          <line x1={SENSOR.x + 4} x2={SENSOR.x} y1={SENSOR.y - 30} y2={SENSOR.y - 17} className="sim__tick" />
+          <text x="238" y="204" className="sim__small">light sensor</text>
+          <line x1="242" x2={SENSOR.x + 8} y1="192" y2={SENSOR.y + 16} className="sim__tick" />
 
           {/* the wire and the pulses travelling along it */}
           <line x1={WIRE.x0} x2={WIRE.x1} y1={WIRE.y} y2={WIRE.y} stroke="#9aa3ab" strokeWidth="5" strokeLinecap="round" />
@@ -225,7 +225,7 @@ export default function EncoderSim() {
             <rect x={INSET.x} y={INSET.y} width={INSET.w} height={INSET.h} rx="8" fill="#ffffff" stroke="#9aa3ab" strokeWidth="1.5" />
             <text x={INSET.x + 8} y={INSET.y + 15} className="sim__tiny">Inside the sensor (side view)</text>
             <clipPath id="encoderSimInset">
-              <rect x={INSET.x} y={INSET.y + 22} width={INSET.w} height={INSET.h - 24} />
+              <rect x={INSET.x} y={INSET.y + 22} width={INSET.w} height={INSET.h - 42} />
             </clipPath>
             {/* the light */}
             <circle cx={INSET.x + 30} cy={iy} r="10" fill="#fde047" stroke="#b45309" strokeWidth="2" />
@@ -239,7 +239,7 @@ export default function EncoderSim() {
                 <rect key={i} x={ix - 5} y={y1} width="10" height={y2 - y1} fill="#8a9096" stroke="#5b6168" />
               ))}
             </g>
-            <text x={ix} y={INSET.y + INSET.h - 4} className="sim__tiny" textAnchor="middle">disk edge</text>
+            <text x={ix} y={INSET.y + INSET.h - 6} className="sim__tiny" textAnchor="middle">disk edge</text>
             {/* the light sensor */}
             <rect x={INSET.x + INSET.w - 42} y={iy - 12} width="18" height="24" rx="3"
                   fill={s.open ? '#10b981' : '#3c4247'} stroke="#1d2630" strokeWidth="2" />
