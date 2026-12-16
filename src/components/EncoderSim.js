@@ -377,7 +377,7 @@ export function WheelRollSim() {
         <div className="sim__dash">
           <div className="sim__dashTitle">Distance traveled</div>
           <div className="sim__dashValue sim__dashValue--two">
-            <span className="sim__dashKey">Wheel turns</span>
+            <span className="sim__dashKey">Turns</span>
             <span className="sim__dashNum">{turns.toFixed(2)}</span>
             <span className="sim__dashKey">Distance</span>
             <span className="sim__dashNum" style={{fontSize: '1rem'}}>{turns.toFixed(2)} × circumference</span>
