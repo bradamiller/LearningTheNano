@@ -82,7 +82,8 @@ Use `<Callout>` for boxes: Docusaurus `:::` admonitions do not render on these s
   while one box per pulse lights up; distance and effort buttons show that
   effort changes the time, not where it stops. `<SpeedSim />` (same file): a
   side-view Nano drives over hills with Set effort 0.5 or Set speed 20 cm/s,
-  with an effort bar, pulses a second and a speed graph. Speeds are made up.
+  with an effort bar, pulses a second and a speed graph. Speeds are made up. Not on any page now:
+  Lesson 2-1 owns effort vs speed, and 2-2 only says how Set speed uses pulses.
 - `src/components/GyroSims.js`: `<GyroHeadingSim />`, the Lesson 2-3 animation of
   the gyro giving relative heading: the gyro's turn rate, the "+n°" amounts it
   adds at each check, and the running heading, with a dashed 0° line where the
