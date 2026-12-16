@@ -25,6 +25,34 @@ This lesson hasn't been written yet. Below is its plan from the course concept.
 
 The IMU knows which way the robot faces. Turn by degrees.
 
+## How the gyro measures a turn
+
+Inside the Nano's IMU is a **gyro**. It can't see which way the robot points.
+It only feels how fast the robot is turning. Many times a second, the robot adds
+up how far it turned since the last check. That running total is the
+**heading**.
+
+<GyroHeadingSim />
+
+Try it:
+
+- Hold **Left**, then **Right**. Watch the little amounts add up into the heading.
+- Move the speed slider and run **Left 90°** again. The turn rate changes, but the heading still ends at 90.
+- Press **Start facing a new way**. The heading reads 0 again. Heading means "how far it has turned since the start", not north, south, east or west.
+
+<TeacherNote>
+
+The gyro measures turn rate (degrees per second), and adding up rate × time
+gives the angle turned. That's why the heading is relative: 0 is wherever the
+robot faced when it started or was reset. The animation checks 20 times a
+second so the additions can be read; the real IMU checks far more often.
+Counterclockwise (left) counts up here, as in Lesson 1-4's animation; confirm
+the sign on a Nano. The drift switch is exaggerated so it shows in a few
+seconds: a real gyro drifts slowly, which is one reason to reset the heading
+before a turn.
+
+</TeacherNote>
+
 ## Hands-on ladder
 
 Every class does the first rung, and each group climbs as far as it can.

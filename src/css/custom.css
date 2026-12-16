@@ -1548,3 +1548,28 @@ html[data-todos='on'] .navbar__item--todos { display: inline-block; }
 [data-theme='dark'] .shapeSim__def { color: #d6bddb; }
 .shapeSim__in, .shapeSim__in1 { margin-left: 1.1rem !important; }
 .shapeSim__in2 { margin-left: 2.2rem !important; }
+
+/* ---------- Gyro heading animation (GyroSims, Lesson 2-3) ---------- */
+.gyroSim__ring { fill: none; stroke: #d9dde1; stroke-width: 2; }
+.gyroSim__tick { stroke: #9aa3ab; stroke-width: 2; }
+.gyroSim__zeroLine { stroke: #3c4247; stroke-width: 2.5; stroke-dasharray: 8 6; }
+.gyroSim__zeroText { font: 700 16px var(--ifm-font-family-base); fill: #3c4247; }
+.gyroSim__arc { fill: none; stroke: #2563eb; stroke-width: 7; stroke-linecap: round; opacity: 0.85; }
+.gyroSim__arc--right { stroke: #f59e0b; }
+.gyroSim__lap { fill: none; stroke: #10b981; stroke-width: 5; opacity: 0.7; }
+.gyroSim__headLine { stroke: #d1182c; stroke-width: 3.5; stroke-linecap: round; }
+.gyroSim__tag { fill: #142d50; }
+.gyroSim__tagText { font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #fff; }
+.gyroSim__compass circle { fill: #ffffff; stroke: #9aa3ab; stroke-width: 1.5; }
+.gyroSim__compassN { fill: #3c4247; }
+.gyroSim__zero { stroke: #4b5a68; stroke-width: 1; }
+.gyroSim__barL { fill: #60a5fa; }
+.gyroSim__barR { fill: #fbbf24; }
+.gyroSim__line { fill: none; stroke: #e8edf2; stroke-width: 2; stroke-linejoin: round; }
+.gyroSim__second { margin-top: 0.6rem; }
+.gyroSim__chips { display: flex; flex-wrap: wrap; gap: 0.25rem; min-height: 1.6rem; margin-top: 0.45rem; }
+.gyroSim__chip { font: 700 0.78rem ui-monospace, SFMono-Regular, Menlo, monospace; background: #1e3a5f; color: #bfdbfe; border-radius: 999px; padding: 0.05rem 0.4rem; }
+.gyroSim__chip.is-right { background: #4a3510; color: #fde68a; }
+.gyroSim__chipNone { font-size: 0.8rem; color: #9fb0c2; }
+.gyroSim__check { font-size: 0.9rem; }
+.gyroSim .sim__btn { touch-action: none; -webkit-user-select: none; user-select: none; }
