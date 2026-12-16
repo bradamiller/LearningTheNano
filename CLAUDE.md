@@ -72,6 +72,10 @@ Use `<Callout>` for boxes: Docusaurus `:::` admonitions do not render on these s
   the Lesson 1-4 animation: the Nano drives a shape from a tape start mark,
   with a running total of degrees turned and whether the shape closed. Turns
   are drawn to the left (positive = counterclockwise); flip if a Nano differs.
+- `src/components/XrpNano.js`: `<XrpNanoTop size={px} />`, the detailed top view
+  of the Nano (teal frame, caster pods, wheels, cover, wire loops, rangefinder),
+  drawn about the axle. ShapeSim uses it; the 3-1 and 4-1 sims still use the
+  simpler `NanoTop` in `SensorSims.js`, which places sensors from the body centre.
 - `<BlocklyView>` programs can hold a function definition and a main program
   (`programs(vars, ...stacks)` in `blockPrograms.js`); BlocklyView stacks them
   in a column in the order given.

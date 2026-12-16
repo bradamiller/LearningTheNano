@@ -1,5 +1,5 @@
 import React from 'react';
-import {NanoTop} from './SensorSims';
+import {XrpNanoTop, NANO_BACK} from './XrpNano';
 
 /**
  * ShapeSim — Lesson 1-4 (Driving Shapes). The Nano seen from above runs a
@@ -16,7 +16,8 @@ import {NanoTop} from './SensorSims';
  * A preset is {label, repeat, side, turn}; turn: null means no Turn block. For
  * the polygon variant a preset is {label, sides, side}. Positive turns are
  * drawn to the left (counterclockwise), as in the Python course; check on a
- * Nano. Sizes are to scale: the Nano is about 11 cm square.
+ * Nano. Sizes are to scale: the Nano is about 11 cm square. Its position is the
+ * middle of its axle, which is the point it turns about.
  */
 
 const NANO_CM = 11;
@@ -78,7 +79,7 @@ function pathPoints(moves) {
 // Scale and origin so the given points (cm) fit the picture.
 function layout(pointSets) {
   const all = pointSets.flat();
-  const m = NANO_CM * 0.8;
+  const m = NANO_CM * 0.95; // the robot reaches further ahead of its axle than behind it
   const xs = all.map((p) => p[0]);
   const ys = all.map((p) => p[1]);
   const minX = Math.min(...xs) - m;
@@ -288,12 +289,12 @@ export function ShapeSim({
           ))}
           {/* masking tape start mark: a strip under the robot's back edge and an arrow strip forward */}
           <g transform={`translate(${sx(0)} ${sy(0)})`}>
-            <rect x={-size / 2 - 3} y={-size / 2 - 4} width={6} height={size + 8} className="shapeSim__tape" />
-            <rect x={-size / 2} y={-2.5} width={size * 0.9} height={5} className="shapeSim__tape" />
+            <rect x={NANO_BACK * size - 3} y={-size / 2 - 4} width={6} height={size + 8} className="shapeSim__tape" />
+            <rect x={NANO_BACK * size} y={-2.5} width={size * 0.9} height={5} className="shapeSim__tape" />
           </g>
           <polyline points={run.trail.map(([x, y]) => `${sx(x)},${sy(y)}`).join(' ')} className="shapeSim__path" />
           <g transform={`translate(${sx(rx)} ${sy(ry)}) rotate(${-rh})`}>
-            <NanoTop size={size} />
+            <XrpNanoTop size={size} />
           </g>
           {run.phase === 'idle' && (
             <text x={VIEW.w / 2} y={VIEW.pad + 4} className="sim__label" textAnchor="middle">Press Run, or pick a program below</text>
