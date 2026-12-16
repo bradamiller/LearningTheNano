@@ -553,21 +553,21 @@ export function StraightSim() {
 
 /* ---------- <SpeedSim />: holding a speed by counting pulses each second ---------- */
 
-const SP = {robotX: 210, base: 186, period: 720, hill: 55, pxcm: 5, vmax: 40, grav: 80, target: 20};
+const SP = {robotX: 210, base: 186, period: 1100, hill: 60, pxcm: 5, vmax: 40, grav: 140, target: 20};
 const R_WHEEL = 13;
 
 function hillHeight(x) {
   const {period: P, hill: H} = SP;
   const u = ((x % P) + P) % P;
-  if (u < 200) return 0;
-  if (u < 330) return (H * (u - 200)) / 130;
-  if (u < 430) return H;
-  if (u < 560) return H * (1 - (u - 430) / 130);
+  if (u < 250) return 0;
+  if (u < 510) return (H * (u - 250)) / 260;
+  if (u < 620) return H;
+  if (u < 880) return H * (1 - (u - 620) / 260);
   return 0;
 }
 
 function SpeedChart({series, max = 40, target, width = 220, height = 70}) {
-  const n = 240;
+  const n = 600;
   const toY = (v) => height - 4 - (clamp(v, 0, max) / max) * (height - 8);
   const pts = series.slice(-n).map((v, i, arr) => `${(width * (i + n - arr.length)) / (n - 1)},${toY(v)}`);
   return (
@@ -605,7 +605,7 @@ export function SpeedSim() {
       m.s += m.v * SP.pxcm * h;
     }
     m.hist.push(m.v);
-    if (m.hist.length > 400) m.hist.splice(0, m.hist.length - 400);
+    if (m.hist.length > 700) m.hist.splice(0, m.hist.length - 700);
     redraw((x) => x + 1);
   });
 
@@ -660,6 +660,11 @@ export function SpeedSim() {
           <rect x="20" y="34" width="160" height="16" rx="4" fill="#ffffff" stroke="#9aa3ab" />
           <rect x="20" y="34" width={160 * m.effort} height="16" rx="4" fill="#d1182c" />
           <text x="188" y="47" className="sim__small">{m.effort.toFixed(2)}</text>
+          {mode === 'speed' && Math.abs(m.effort - 0.5) > 0.05 && (
+            <text x="236" y="47" className="sim__small" style={{fill: m.effort > 0.5 ? '#b91c1c' : '#1d4ed8'}}>
+              {m.effort > 0.5 ? 'more effort, to keep the pulses up' : 'less effort, to hold the pulses down'}
+            </text>
+          )}
 
           <text x={SP.robotX} y={groundY(SP.robotX) - 60} className="sim__small" textAnchor="middle">{where}</text>
         </svg>
