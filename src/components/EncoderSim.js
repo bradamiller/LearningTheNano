@@ -1,0 +1,289 @@
+import React from 'react';
+
+/**
+ * <EncoderSim />: how an optical wheel encoder works, for Lesson 2-2.
+ *
+ * A wheel spins with a slotted disk on its axle. A light shines through the
+ * slots onto a light sensor; each slot that passes sends one pulse down a wire
+ * to the Nano's brain, which counts them. An inset shows the sensor from the
+ * side (light, disk edge, light sensor). Pure React + SVG, no images.
+ *
+ * Simplified on purpose: the drawing has 12 slots on the wheel's own axle.
+ * On the real robot the encoder is on the motor shaft, before the gearbox.
+ * XRPLib (encoder.py) gives the Nano 12 counts per motor turn and a 68:1
+ * gearbox, so 816 counts per wheel turn, and a 3.46 cm wheel
+ * (differential_drive.py). Not measured on a production Nano.
+ */
+
+const SLOTS = 12;
+const PITCH = (2 * Math.PI) / SLOTS;
+const WHEEL_CM = 3.46 * Math.PI; // distance around the Nano's wheel, from XRPLib
+
+const W = {cx: 140, cy: 150, tire: 92, rim: 70, diskR: 60, slotIn: 44, slotOut: 56};
+const SENSOR = {x: W.cx + 50, y: W.cy}; // sensor sits at 3 o'clock on the disk
+const WIRE = {x0: 214, x1: 540, y: 150, bump: 20, speed: 240}; // px per second (slowed way down)
+const FLOOR_Y = W.cy + W.tire;
+const INSET = {x: 262, y: 18, w: 210, h: 104};
+
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const frac = (v) => v - Math.floor(v);
+// Light gets through when a slot is in front of the sensor.
+const isOpen = (theta) => frac(theta / PITCH) < 0.5;
+
+function useVisible(ref) {
+  const [visible, setVisible] = React.useState(true);
+  React.useEffect(() => {
+    if (!ref.current || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), {threshold: 0.05});
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [ref]);
+  return visible;
+}
+
+function useFrame(on, fn) {
+  const fnRef = React.useRef(fn);
+  fnRef.current = fn;
+  React.useEffect(() => {
+    if (!on) return undefined;
+    let id;
+    let last = null;
+    const tick = (t) => {
+      const dt = last === null ? 0 : Math.min(0.05, (t - last) / 1000);
+      last = t;
+      fnRef.current(dt);
+      id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, [on]);
+}
+
+// An annular wedge (a slot window) between two angles, in world coordinates.
+function slotPath(a1, a2) {
+  const p = (r, a) => `${W.cx + r * Math.cos(a)} ${W.cy + r * Math.sin(a)}`;
+  return `M ${p(W.slotIn, a1)} L ${p(W.slotOut, a1)} A ${W.slotOut} ${W.slotOut} 0 0 1 ${p(W.slotOut, a2)} `
+    + `L ${p(W.slotIn, a2)} A ${W.slotIn} ${W.slotIn} 0 0 0 ${p(W.slotIn, a1)} Z`;
+}
+
+export default function EncoderSim() {
+  const wrap = React.useRef(null);
+  const visible = useVisible(wrap);
+  // Start with the sensor in the middle of a solid part of the disk.
+  const sim = React.useRef({
+    theta: -PITCH * 0.25, simT: 0, open: false,
+    edges: [], // {t, on}: times the sensor switched, oldest first
+    arrived: 0, count: 0, flash: 0, target: null,
+  });
+  const [, setTick] = React.useState(0);
+  const [running, setRunning] = React.useState(false);
+  const [speed, setSpeed] = React.useState(0.25); // wheel turns per second
+
+  const travel = (WIRE.x1 - WIRE.x0) / WIRE.speed; // seconds for a pulse to reach the brain
+  const s = sim.current;
+
+  useFrame(visible, (dt) => {
+    const st = sim.current;
+    const moving = running || st.target !== null;
+    st.simT += dt;
+    if (moving) {
+      const v = st.target !== null ? Math.max(speed, 0.2) : speed;
+      let next = st.theta + v * 2 * Math.PI * dt;
+      if (st.target !== null && next >= st.target) {
+        next = st.target;
+        st.target = null;
+      }
+      st.theta = next;
+      const open = isOpen(st.theta);
+      if (open !== st.open) {
+        st.open = open;
+        st.edges.push({t: st.simT, on: open});
+      }
+    }
+    // Count each pulse when its front edge reaches the brain.
+    for (const e of st.edges) {
+      if (e.on && e.t > st.arrived && e.t + travel <= st.simT) {
+        st.count += 1;
+        st.flash = 0.18;
+        st.arrived = e.t;
+      }
+    }
+    st.flash = Math.max(0, st.flash - dt);
+    // Forget edges that have left the wire, keeping the last one for the wire's state.
+    while (st.edges.length > 1 && st.edges[1].t + travel < st.simT) st.edges.shift();
+    setTick((k) => (k + 1) % 1000000);
+  });
+
+  const turnOnce = () => {
+    setRunning(false);
+    s.target = s.theta + 2 * Math.PI;
+  };
+  const reset = () => {
+    setRunning(false);
+    s.target = null;
+    s.count = 0;
+    s.arrived = s.simT;
+    s.edges = s.edges.length ? [{t: s.simT, on: s.open}] : [];
+  };
+
+  // Wire: the signal at x left the sensor (x - x0) / speed seconds ago.
+  const stateAt = (tau) => {
+    let on = false;
+    for (const e of s.edges) { if (e.t <= tau) on = e.on; else break; }
+    return on;
+  };
+  const xOf = (t) => WIRE.x0 + (s.simT - t) * WIRE.speed;
+  const pts = [];
+  let on = stateAt(s.simT - travel);
+  const hi = WIRE.y - WIRE.bump;
+  pts.push([WIRE.x1, on ? hi : WIRE.y]);
+  const inWire = s.edges.filter((e) => e.t > s.simT - travel && e.t <= s.simT);
+  for (let i = 0; i < inWire.length; i++) {
+    const e = inWire[i];
+    const x = xOf(e.t);
+    pts.push([x, on ? hi : WIRE.y]);
+    on = e.on;
+    pts.push([x, on ? hi : WIRE.y]);
+  }
+  pts.push([WIRE.x0, s.open ? hi : WIRE.y]);
+  const wave = pts.map(([x, y]) => `${x},${y}`).join(' ');
+
+  // Slots on the disk: slot n spans disk angles -(n+0.5)·pitch .. -n·pitch.
+  const slots = Array.from({length: SLOTS}, (_, n) =>
+    slotPath(-(n + 0.5) * PITCH + s.theta, -n * PITCH + s.theta));
+
+  // Inset: the disk edge moving through the sensor, seen from the side.
+  const ix = INSET.x + INSET.w / 2; // disk edge x
+  const iy = INSET.y + 58; // beam height
+  const period = 40; // px per slot in the inset
+  const phase = s.theta / PITCH;
+  const teeth = [];
+  for (let n = Math.floor(phase) - 3; n <= Math.floor(phase) + 3; n++) {
+    const y1 = iy + (n + 0.5 - phase) * period;
+    const y2 = iy + (n + 1 - phase) * period;
+    teeth.push([y1, y2]);
+  }
+
+  const turns = s.count / SLOTS;
+  const floorShift = (s.theta * W.tire) % 40;
+  const spokeAngles = [0, 1, 2, 3, 4].map((k) => s.theta + (k * 2 * Math.PI) / 5);
+
+  return (
+    <figure className="sim encoderSim" ref={wrap}>
+      <div className="sim__stage">
+        <svg viewBox="0 0 680 290" className="sim__svg" role="img"
+             aria-label="A robot wheel with a slotted disk on its axle. A light sensor sits at the edge of the disk. As the wheel turns, light shines through each slot, and the sensor sends a pulse down a wire to the robot's brain, which counts the pulses. An inset shows the sensor from the side: a light, the edge of the disk, and the light sensor.">
+          <rect x="0" y="0" width="680" height="290" className="sim__bg" />
+
+          {/* floor, moving as the wheel rolls */}
+          <rect x="0" y={FLOOR_Y} width="680" height={290 - FLOOR_Y} className="sim__floor" />
+          {Array.from({length: 19}, (_, i) => i * 40 - floorShift).map((x, i) => (
+            <line key={i} x1={x} x2={x} y1={FLOOR_Y + 6} y2={FLOOR_Y + 16} className="sim__tick" />
+          ))}
+
+          {/* wheel: tire, rim, spokes, a red mark so you can see it turn */}
+          <circle cx={W.cx} cy={W.cy} r={W.tire} fill="#2b2f33" />
+          <circle cx={W.cx} cy={W.cy} r={W.rim} fill="#5b6168" />
+          {spokeAngles.map((a, i) => (
+            <line key={i} x1={W.cx} y1={W.cy} x2={W.cx + (W.rim - 4) * Math.cos(a)} y2={W.cy + (W.rim - 4) * Math.sin(a)}
+                  stroke="#3c4247" strokeWidth="8" strokeLinecap="round" />
+          ))}
+          <circle cx={W.cx + (W.tire - 10) * Math.cos(s.theta - Math.PI / 2)}
+                  cy={W.cy + (W.tire - 10) * Math.sin(s.theta - Math.PI / 2)} r="6" fill="#d1182c" />
+
+          {/* the slotted encoder disk */}
+          <circle cx={W.cx} cy={W.cy} r={W.diskR} fill="#cfd4d8" stroke="#8a9096" strokeWidth="2" opacity="0.97" />
+          {slots.map((d, i) => <path key={i} d={d} fill="#1d2630" />)}
+          <circle cx={W.cx} cy={W.cy} r="12" fill="#8a9096" stroke="#5b6168" strokeWidth="2" />
+          <text x={W.cx} y={W.cy + 34} className="sim__tiny" textAnchor="middle">slotted disk</text>
+
+          {/* the sensor at the edge of the disk */}
+          {s.open && <circle cx={SENSOR.x} cy={SENSOR.y} r="13" fill="#fde047" opacity="0.85" />}
+          <rect x={SENSOR.x - 13} y={SENSOR.y - 15} width="26" height="30" rx="4"
+                fill="rgba(60,66,71,0.35)" stroke="#3c4247" strokeWidth="3" />
+          <text x={SENSOR.x + 6} y={SENSOR.y - 34} className="sim__small" textAnchor="middle">light sensor</text>
+          <line x1={SENSOR.x + 4} x2={SENSOR.x} y1={SENSOR.y - 30} y2={SENSOR.y - 17} className="sim__tick" />
+
+          {/* the wire and the pulses travelling along it */}
+          <line x1={WIRE.x0} x2={WIRE.x1} y1={WIRE.y} y2={WIRE.y} stroke="#9aa3ab" strokeWidth="5" strokeLinecap="round" />
+          <polyline points={wave} fill="none" stroke="#d1182c" strokeWidth="3" strokeLinejoin="round" />
+          <text x={(WIRE.x0 + WIRE.x1) / 2} y={WIRE.y + 26} className="sim__small" textAnchor="middle">wire: pulses →</text>
+
+          {/* the Nano's brain, counting */}
+          <g>
+            <rect x="540" y="92" width="126" height="116" rx="10" fill="#1f3b5c"
+                  stroke={s.flash > 0 ? '#fde047' : '#142d50'} strokeWidth={s.flash > 0 ? 5 : 2} />
+            <text x="603" y="114" textAnchor="middle" fill="#e8edf2" style={{font: '700 13px var(--ifm-font-family-base)'}}>Nano&apos;s brain</text>
+            <text x="603" y="130" textAnchor="middle" fill="#9fb0c2" style={{font: '600 11px var(--ifm-font-family-base)'}}>counts pulses</text>
+            <rect x="556" y="140" width="94" height="52" rx="6" fill="#111820" />
+            <text x="603" y="178" textAnchor="middle" fill={s.flash > 0 ? '#fde047' : '#e8edf2'}
+                  style={{font: '700 30px ui-monospace, SFMono-Regular, Menlo, monospace'}}>{s.count}</text>
+          </g>
+
+          {/* inset: the sensor from the side */}
+          <g>
+            <rect x={INSET.x} y={INSET.y} width={INSET.w} height={INSET.h} rx="8" fill="#ffffff" stroke="#9aa3ab" strokeWidth="1.5" />
+            <text x={INSET.x + 8} y={INSET.y + 15} className="sim__tiny">Inside the sensor (side view)</text>
+            <clipPath id="encoderSimInset">
+              <rect x={INSET.x} y={INSET.y + 22} width={INSET.w} height={INSET.h - 24} />
+            </clipPath>
+            {/* the light */}
+            <circle cx={INSET.x + 30} cy={iy} r="10" fill="#fde047" stroke="#b45309" strokeWidth="2" />
+            <text x={INSET.x + 30} y={iy + 26} className="sim__tiny" textAnchor="middle">light</text>
+            {/* beam: all the way when a slot is there, stopped by the disk otherwise */}
+            <line x1={INSET.x + 42} y1={iy} x2={s.open ? INSET.x + INSET.w - 42 : ix - 5} y2={iy}
+                  stroke="#facc15" strokeWidth="6" strokeLinecap="round" opacity="0.9" />
+            {/* the disk edge, teeth moving past */}
+            <g clipPath="url(#encoderSimInset)">
+              {teeth.map(([y1, y2], i) => (
+                <rect key={i} x={ix - 5} y={y1} width="10" height={y2 - y1} fill="#8a9096" stroke="#5b6168" />
+              ))}
+            </g>
+            <text x={ix} y={INSET.y + INSET.h - 4} className="sim__tiny" textAnchor="middle">disk edge</text>
+            {/* the light sensor */}
+            <rect x={INSET.x + INSET.w - 42} y={iy - 12} width="18" height="24" rx="3"
+                  fill={s.open ? '#10b981' : '#3c4247'} stroke="#1d2630" strokeWidth="2" />
+            <text x={INSET.x + INSET.w - 33} y={iy + 26} className="sim__tiny" textAnchor="middle">sensor</text>
+            <text x={INSET.x + INSET.w - 33} y={iy - 18} className="sim__tiny" textAnchor="middle"
+                  style={{fill: s.open ? '#047857' : '#5b6168'}}>{s.open ? 'ON' : 'off'}</text>
+          </g>
+        </svg>
+      </div>
+      <div className="sim__panel">
+        <div className="sim__dash">
+          <div className="sim__dashTitle">The brain&apos;s count</div>
+          <div className="sim__dashValue sim__dashValue--two">
+            <span className="sim__dashKey">Pulses</span>
+            <span className="sim__dashNum">{s.count}</span>
+            <span className="sim__dashKey">Wheel turns</span>
+            <span className="sim__dashNum">{turns.toFixed(2)}</span>
+          </div>
+          <div className="sim__stat">
+            {SLOTS} slots, so {SLOTS} pulses = 1 wheel turn.<br />
+            1 Nano wheel turn rolls about {WHEEL_CM.toFixed(0)} cm, so far: about {(turns * WHEEL_CM).toFixed(1)} cm.
+          </div>
+        </div>
+        <div className="sim__controls">
+          <div className="sim__buttons">
+            <button type="button" className={`sim__btn${running ? ' is-active' : ''}`}
+                    onClick={() => { s.target = null; setRunning((r) => !r); }}>
+              {running ? 'Stop the wheel' : 'Spin the wheel'}
+            </button>
+            <button type="button" className="sim__btn" onClick={turnOnce} disabled={s.target !== null}>Turn once</button>
+            <button type="button" className="sim__btn sim__btn--quiet" onClick={reset}>Reset count</button>
+          </div>
+          <label className="sim__slider">
+            Wheel speed
+            <input type="range" min="0.05" max="0.6" step="0.05" value={speed}
+                   onChange={(e) => setSpeed(Number(e.target.value))} />
+          </label>
+          <p className="sim__note">
+            Slot in front of the light: the sensor sees light and turns <b>on</b>. Solid disk: light blocked,
+            <b> off</b>. Each slot sends one pulse. Faster wheel, pulses closer together.
+            (Slowed way down: a real encoder sends hundreds of pulses a second.)
+          </p>
+        </div>
+      </div>
+    </figure>
+  );
+}

@@ -72,6 +72,10 @@ Use `<Callout>` for boxes: Docusaurus `:::` admonitions do not render on these s
   the Lesson 1-4 animation: the Nano drives a shape from a tape start mark,
   with a running total of degrees turned and whether the shape closed. Turns
   are drawn to the left (positive = counterclockwise); flip if a Nano differs.
+- `src/components/EncoderSim.js`: `<EncoderSim />`, the Lesson 2-2 animation: a
+  wheel with a 12-slot disk, a light sensor, pulses running down a wire to a
+  counter, and a side-view inset of the light and sensor. 12 slots is for
+  counting along; the real Nano has 816 counts per wheel turn (XRPLib).
 - `src/components/XrpNano.js`: `<XrpNanoTop size={px} />`, the detailed top view
   of the Nano (teal frame, caster pods, wheels, cover, wire loops, rangefinder),
   drawn about the axle. ShapeSim uses it; the 3-1 and 4-1 sims still use the

@@ -11,6 +11,7 @@ import {
   SensorRoamSim,
 } from '@site/src/components/SensorSims';
 import ShapeSim from '@site/src/components/ShapeSims';
+import EncoderSim from '@site/src/components/EncoderSim';
 import Callout from '@site/src/components/Callout';
 import OptionalExtension, {SideBySide} from '@site/src/components/OptionalExtension';
 import {
@@ -43,6 +44,7 @@ export default {
   LineSensorDashboardSim,
   SensorRoamSim,
   ShapeSim,
+  EncoderSim,
   Reveal,
   Callout,
   OptionalExtension,

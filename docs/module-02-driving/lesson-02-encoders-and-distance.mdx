@@ -7,7 +7,7 @@ sidebar_position: 2
 <LessonHeader
   eyebrow="Module 2 · Driving"
   title="Lesson 2-2 · Encoders and Distance"
-  meta={['Blockly first, Python optional', 'Placeholder']}
+  meta={['Blockly first, Python optional', 'In progress']}
 />
 
 <TeacherBanner>
@@ -15,11 +15,75 @@ Teacher mode is on. Gray boxes and this banner are visible only to you. Flip the
 switch (bottom-right) to preview the student view.
 </TeacherBanner>
 
-<Callout kind="note" title="Coming soon">
+<Callout kind="note" title="Still being written">
 
-This lesson hasn't been written yet. Below is its plan from the course concept.
+The encoder explanation is ready. The rest of this lesson is its plan from the
+course concept.
 
 </Callout>
+
+## How an encoder works
+
+An **encoder** counts how far a wheel has turned. Count the turns, and you know
+how far the robot drove.
+
+Inside it, a **disk with slots** spins with the wheel. A small **light** shines
+at the disk, and a **light sensor** sits on the other side.
+
+- A slot passes the light: light gets through, the sensor turns **on**.
+- The solid disk passes: the light is blocked, the sensor turns **off**.
+
+So each slot sends one quick on-off, a **pulse**, down a wire to the robot's
+brain, which counts them.
+
+<EncoderSim />
+
+**Try it:** press **Reset count**, then **Turn once**. How many pulses does one
+full turn of the wheel send?
+
+<Reveal title="Check your answer">
+
+12, one for each slot. Two turns send 24, half a turn sends 6.
+
+</Reveal>
+
+<CardGrid>
+  <InfoCard tag="How many" title="Count the pulses">
+    More pulses, more turning.
+  </InfoCard>
+  <InfoCard tag="How fast" title="Time the pulses">
+    Pulses closer together, a faster wheel.
+  </InfoCard>
+  <InfoCard tag="How far" title="Turns to distance">
+    Each wheel turn rolls the robot once around its tire.
+  </InfoCard>
+</CardGrid>
+
+<KnowledgeCheck
+  question="The disk has 12 slots. The brain counted 36 pulses. How many times did the wheel turn?"
+  options={[
+    {text: '1 time'},
+    {text: '3 times', correct: true},
+    {text: '12 times'},
+    {text: '36 times'},
+  ]}
+  explanation="12 pulses make one turn, so 36 pulses is 3 turns."
+/>
+
+<TeacherNote title="The real Nano encoder">
+
+The animation is simplified so students can count along: 12 slots on the wheel's
+own axle. On the robot, the encoder sits on the **motor** shaft, before the
+gearbox. XRPLib's numbers for the Nano: 12 counts per motor turn and a 68:1
+gearbox, so **816 counts per wheel turn**, and a 3.46 cm wheel, so one wheel turn
+rolls about 11 cm. These come from the library, not from measuring a production
+Nano; check them with a ruler in the hands-on.
+
+The real encoder may sense a spinning magnet instead of light; the idea is the
+same, pulses that get counted. It also uses two sensors side by side, which is
+how it tells forward from backward.
+
+</TeacherNote>
 
 ## Big idea
 
