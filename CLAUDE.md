@@ -93,8 +93,8 @@ each file in place, keeping its name, so the lesson needs no edits:
   the `src` in `docs/module-02-driving/lesson-01-motors-and-effort.mdx` and use
   `<Figure>` instead.
 - Lesson 1-1, `static/img/lesson-1-1/`: build photos of the beta Nano from Jacob
-  Williams's Learn NanoXRP lessons (github.com/saintsampo/LearnNanoXRP, credited
-  on the page). `parts-plastic.jpg` and `parts-electronics.jpg` have numbered
+  Williams's build guide (credited on the page; at his request, the page does
+  not link to or name his prototype app). `parts-plastic.jpg` and `parts-electronics.jpg` have numbered
   badges added that match the lists under them; keep the numbers if replaced.
 - Lesson 1-3, `static/img/lesson-1-3/`: XRPCode screenshots from the XRP User Guide.
 - Lesson 1-4, `static/img/lesson-1-4/`: two XRPCode screenshots from LearningPython
