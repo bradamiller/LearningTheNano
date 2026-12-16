@@ -1,4 +1,5 @@
 import React from 'react';
+import {XrpNanoTop} from './XrpNano';
 
 /**
  * Interactive sensor animations for Lessons 3-1 (rangefinder) and 4-1 (line
@@ -245,7 +246,12 @@ const LS = {
   spot: 0.35, // cm: how wide a patch each sensor sees
   white: 0.12,
   black: 0.88,
-  gapCm: 2.4, // between left and right sensor (not checked on a Nano)
+  // From the bottom-plate photo in Lesson 1-1: the sensors look down through
+  // holes about 0.18 of the robot's width ahead of the axle, left and right
+  // about 0.28 of its width apart. Not measured on a production Nano.
+  robotCm: 11.2,
+  aheadOfAxle: 0.18,
+  gapCm: 0.28 * 11.2,
 };
 
 function lineValue(distCm, halfWidthCm) {
@@ -288,7 +294,9 @@ export function LineSensorDashboardSim() {
     const r = svg.current.getBoundingClientRect();
     return clamp(((clientX - r.left) / r.width) * 680, 120, 560);
   };
-  const size = 11.2 * LS.scale * 0.9; // robot drawn a touch smaller so the line shows
+  const size = LS.robotCm * LS.scale;
+  const axleY = 130 + size * 0.22; // keeps the robot's body centred on the stage
+  const sy = axleY - size * LS.aheadOfAxle; // where the sensors look down
 
   return (
     <figure className="sim" ref={wrap}>
@@ -302,17 +310,17 @@ export function LineSensorDashboardSim() {
           <rect x={LS.tapeX - half * LS.scale} y="0" width={LS.tapeCm * LS.scale} height="260" fill="#151515" />
           <text x={LS.tapeX + 16} y="248" className="sim__small">black tape</text>
           <text x="20" y="248" className="sim__small">white</text>
-          <g transform={`translate(${x} 130) rotate(-90)`} style={{cursor: 'grab'}}
+          <g transform={`translate(${x} ${axleY}) rotate(-90)`} style={{cursor: 'grab'}}
              onPointerDown={(e) => { drag.current = toX(e.clientX) - x; e.currentTarget.ownerSVGElement.setPointerCapture?.(e.pointerId); }}>
-            <g opacity="0.55">
-              <NanoTop size={size} />
+            <g opacity="0.6">
+              <XrpNanoTop size={size} />
             </g>
           </g>
-          {/* sensors drawn on top so they stay visible over the tape */}
-          <rect x={lx - 6} y={130 - size * 0.38 - 6} width="12" height="12" rx="2" fill="#8b5cf6" stroke="#fff" strokeWidth="2" />
-          <rect x={rx - 6} y={130 - size * 0.38 - 6} width="12" height="12" rx="2" fill="#06b6d4" stroke="#fff" strokeWidth="2" />
-          <text x={lx - 10} y={130 - size * 0.38 - 12} className="sim__small" textAnchor="end">L</text>
-          <text x={rx + 10} y={130 - size * 0.38 - 12} className="sim__small">R</text>
+          {/* the sensors are under the robot; drawn on top so they stay visible over the tape */}
+          <rect x={lx - 6} y={sy - 6} width="12" height="12" rx="2" fill="#8b5cf6" stroke="#fff" strokeWidth="2" />
+          <rect x={rx - 6} y={sy - 6} width="12" height="12" rx="2" fill="#06b6d4" stroke="#fff" strokeWidth="2" />
+          <text x={lx - 10} y={sy + 4} className="sim__small" textAnchor="end">L</text>
+          <text x={rx + 10} y={sy + 4} className="sim__small">R</text>
           <text x={x} y={130 + size * 0.5 + 22} className="sim__small" textAnchor="middle">drag the robot</text>
         </svg>
       </div>
@@ -410,8 +418,11 @@ const SETUPS = {
     cell: 16,
     ring: {x: 340, y: 210, rCm: 22.9, tapeCm: 1.9}, // an 18 in circle
     inside: (x, y) => Math.hypot(x - 340, y - 210) < 22.9 * 6 - 6,
-    sensorAhead: 0.32,
-    sensorSide: 1.2, // cm left of centre (not checked on a Nano)
+    // The robot is drawn as the XRP Nano and its position is the middle of
+    // the axle, so it turns about the axle. The left sensor sits ahead of the
+    // axle and to the left, as in LS (from the 1-1 bottom-plate photo).
+    sensorAhead: LS.aheadOfAxle,
+    sensorSide: LS.gapCm / 2, // cm left of the middle
   },
 };
 
@@ -571,8 +582,16 @@ export function SensorRoamSim({sensor = 'range'}) {
             </g>
           )}
           <g transform={`translate(${w.x} ${w.y}) rotate(${deg})`}>
-            <NanoTop size={size} eyes={isRange}
-                     sensors={isRange ? null : [{x: size * S.sensorAhead, y: -S.sensorSide * S.scale, color: '#8b5cf6'}]} />
+            {isRange ? (
+              <NanoTop size={size} eyes />
+            ) : (
+              <g>
+                <XrpNanoTop size={size} />
+                {/* the left line sensor, under the robot, drawn on top so it shows */}
+                <rect x={size * S.sensorAhead - 5} y={-S.sensorSide * S.scale - 5} width="10" height="10" rx="2"
+                      fill="#8b5cf6" stroke="#fff" strokeWidth="2" />
+              </g>
+            )}
           </g>
           {w.phase === 'idle' && (
             <text x="340" y={isRange ? 300 : 120} className="sim__label" textAnchor="middle">Pick a program below to run it</text>

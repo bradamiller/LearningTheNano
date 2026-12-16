@@ -91,8 +91,11 @@ Use `<Callout>` for boxes: Docusaurus `:::` admonitions do not render on these s
   drift switch is exaggerated (`DRIFT_DEG_S`).
 - `src/components/XrpNano.js`: `<XrpNanoTop size={px} />`, the detailed top view
   of the Nano (teal frame, caster pods, wheels, cover, wire loops, rangefinder),
-  drawn about the axle. ShapeSim uses it; the 3-1 and 4-1 sims still use the
-  simpler `NanoTop` in `SensorSims.js`, which places sensors from the body centre.
+  drawn about the axle. ShapeSim, GyroSims, EncoderSim and the 4-1 line sensor
+  sims use it. The line sensors sit `LS.aheadOfAxle` (0.18 of the width) ahead of
+  the axle, `LS.gapCm` apart, from the 1-1 bottom-plate photo. The 3-1
+  rangefinder sims still use the simpler `NanoTop` in `SensorSims.js`, which
+  places sensors from the body centre.
 - `<BlocklyView>` programs can hold a function definition and a main program
   (`programs(vars, ...stacks)` in `blockPrograms.js`); BlocklyView stacks them
   in a column in the order given.
