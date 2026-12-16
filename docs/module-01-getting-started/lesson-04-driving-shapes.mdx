@@ -28,7 +28,7 @@ By the end of this lesson you will be able to:
 - Build a program one step at a time, running it after each change
 - Use **Straight** and **Turn** blocks to drive a shape
 - Use a **Repeat** block so you write the same steps only once
-- Work out the turn for any shape: **360° ÷ the number of sides**
+- Work out the turn that makes any shape close
 
 In the optional second part you will also:
 
@@ -123,11 +123,15 @@ press** above it.
 Press **RUN**, unplug the cable, set the robot on the start mark, and press the
 robot's button. Did it go 20 cm? Which way is it facing now?
 
+<TeacherNote title="Step 1 answer">
+
 <BlocklyView
   program="shape-straight"
   alt="Two blocks: Wait for button press, then Straight cm 20 Effort 0.5."
   caption="Step 1: wait for the button, then drive 20 cm."
 />
+
+</TeacherNote>
 
 ### Step 2 · Add a turn
 
@@ -181,19 +185,25 @@ You already know everything you need. Try something, run it, look, fix it, run
 it again. A first try that comes out as an L or an open box is fine: it tells
 you what to change.
 
-**You've succeeded when** the robot drives four sides, turns four corners, and
-stops on its start mark facing the way it began.
+**You've succeeded when** the robot stops on its start mark, **facing the same
+way it started**.
+
+Want to test an idea before you run the robot? Here are some programs other
+students tried. **Predict** where each one stops and which way it faces, then
+press it and watch.
 
 <ShapeSim
   variant="free"
   unrolled
   sliders={false}
-  start={{repeat: 3, side: 20, turn: 90}}
+  start={{repeat: 2, side: 20, turn: 90}}
   presets={[
-    {label: 'First try: 3 sides', repeat: 3, side: 20, turn: 90},
-    {label: 'The fix: 4 sides', repeat: 4, side: 20, turn: 90},
+    {label: 'Program A', repeat: 2, side: 20, turn: 90},
+    {label: 'Program B', repeat: 3, side: 20, turn: 90},
+    {label: 'Program C', repeat: 4, side: 20, turn: 45},
+    {label: 'Program D', repeat: 4, side: 20, turn: 180},
   ]}
-  label="Two tries at a square, seen from above. With three sides and three turns, the Nano drives an open box and stops one side short of its start mark. With four of each, it ends on its start mark facing the way it began. A dial fills as it turns: 270 degrees for the first try, 360 for the fix."
+  label="Four programs other students tried, seen from above. Each is a list of Straight and Turn blocks, shown beside the picture. Press one to watch where the Nano stops and which way it faces. A dial shows how far it has turned in all."
 />
 
 <TeacherNote title="Let them build the long version">
@@ -203,8 +213,9 @@ Straight, Turn, Straight, Turn**: eight blocks. That is the right answer for thi
 step. Don't mention Repeat. If someone finds it on their own, ask them to save it
 for the next part.
 
-Common slips: three sides instead of four, or a 45° or 180° turn. The robot
-shows them the problem. Once a square works, ask: *How many blocks did it take?
+Common slips: three sides instead of four, or a 45° or 180° turn. The four
+programs on the animation are exactly those slips; none of them closes. The
+robot shows them the problem. Once a square works, ask: *How many blocks did it take?
 Point to anything that repeats.*
 
 </TeacherNote>
@@ -214,7 +225,7 @@ Once your square works, look at your program:
 1. How many blocks did it take?
 2. Is anything in it the same, over and over?
 
-<Reveal title="Compare with a working square" hint="after yours runs">
+<TeacherNote title="A working square (the long way)">
 
 <BlocklyView
   program="shape-square-long"
@@ -222,7 +233,7 @@ Once your square works, look at your program:
   caption="A working square: the same two blocks, four times."
 />
 
-</Reveal>
+</TeacherNote>
 
 <KnowledgeCheck
   question="In the eight-block square, what repeats, and how many times?"
@@ -239,12 +250,25 @@ Once your square works, look at your program:
 
 You wrote the same two blocks four times. A shape with 12 sides would take 24
 blocks. There's a better way: one block **repeats whatever you put inside it**.
-Go find it.
+Go find it, and use it to make your square with as few blocks as you can. Run it.
+Does the robot still drive a square?
 
-Set it to run **4** times, and move **one** Straight and **one** Turn inside it.
-Delete the other six. Run it. Does the robot still drive a square?
+<Reveal title="Hint 1: where is it?" hint="search the groups first">
 
-<Reveal title="Found it? Check how the blocks fit together" hint="search the groups first">
+Look in the **Loops** group. A loop is a block that runs other blocks over and
+over.
+
+</Reveal>
+
+<Reveal title="Hint 2: it drives one side and stops" hint="if that happens">
+
+Only the blocks **inside** the loop's mouth are repeated. Blocks stacked under
+it run once, after the loop is done. And check the number on the loop: how many
+times does your square need it to go?
+
+</Reveal>
+
+<TeacherNote title="The square with Repeat">
 
 <BlocklyView
   program="shape-square-repeat"
@@ -253,10 +277,9 @@ Delete the other six. Run it. Does the robot still drive a square?
 />
 
 It's the **Repeat** block <Block name="repeat" /> in the **Loops** group. A new
-one starts at 10, so change it to 4. The blocks must sit **inside** its mouth,
-not stacked under it.
+one starts at 10, so students have to change it to 4.
 
-</Reveal>
+</TeacherNote>
 
 That's a **loop**: you write the steps once, and Repeat runs them as many times
 as you say. It's one of the biggest ideas in programming, and you found it by
@@ -301,40 +324,41 @@ turned all the way around.
   variant="free"
   start={{repeat: 3, side: 20, turn: 90}}
   presets={[
-    {label: 'Turn 90', repeat: 3, side: 20, turn: 90},
     {label: 'Turn 60', repeat: 3, side: 20, turn: 60},
+    {label: 'Turn 90', repeat: 3, side: 20, turn: 90},
     {label: 'Turn 120', repeat: 3, side: 20, turn: 120},
+    {label: 'Turn 150', repeat: 3, side: 20, turn: 150},
   ]}
-  label="A Repeat 3 program to try with different turns, seen from above. With Turn 90 the Nano drives three sides of a square and has turned 270 degrees. With Turn 60 it drives a wide open zigzag and has turned only 180 degrees. With Turn 120 it ends back on its start mark, having turned 360 degrees. Sliders change the repeat count, the side length and the turn."
+  label="A Repeat 3 program to try with different turns, seen from above. Press a turn, or set your own with the sliders, and watch where the Nano stops and how far the dial has filled. Only a turn that brings it back on its start mark, facing the way it began, makes a triangle."
 />
 
 </Reveal>
 
-<Reveal title="Work out the turn" hint="open this once you've walked it">
+<Reveal title="Hint: think about the square" hint="open this once you've walked it">
 
-To end up facing the way it started, the robot has to turn **all the way
-around** over the whole shape: one full circle, 360°. The corners share that
-turn equally.
+Your square ended **facing the same way it started**. Add up its four turns.
+How far did it turn in all? That's one full ring on the dial.
 
-<Callout kind="tip" title="The turn rule">
-
-**Turn = 360° ÷ the number of sides**
-
-Square: 360 ÷ 4 = **90°**. Triangle: 360 ÷ 3 = **120°**, not 60°.
-
-</Callout>
-
-The robot turns through the **outside** of each corner. A triangle's corners
-are 60° on the inside, but the robot has to swing 120° to point along the next
-side.
+A triangle has to end facing the same way too, so its turns must add up to the
+same total. How many corners share that total?
 
 </Reveal>
+
+<TeacherNote title="The turn rule and the triangle program">
+
+**Turn = 360° ÷ the number of sides.** Square: 360 ÷ 4 = 90°. Triangle:
+360 ÷ 3 = 120°, not 60°. The robot turns through the **outside** of each
+corner: a triangle's corners are 60° on the inside, but the robot has to swing
+120° to point along the next side. Let students state the rule in their own
+words before you name it.
 
 <BlocklyView
   program="shape-triangle-repeat"
   alt="Wait for button press, then Repeat 3 times: Straight cm 20, Turn Deg 120."
   caption="A triangle that closes: three sides, three turns of 120°."
 />
+
+</TeacherNote>
 
 <KnowledgeCheck
   question="A classmate's triangle doesn't close. They used Turn 60. What should it be?"
@@ -344,7 +368,7 @@ side.
     {text: '30'},
     {text: '45'},
   ]}
-  explanation="3 sides: 360 ÷ 3 = 120. The robot turns the outside of the corner, not the 60° inside."
+  explanation="Three turns have to add up to one full ring, 360°, so each turn is 120. The robot turns the outside of the corner, not the 60° inside."
 />
 
 <TeacherNote title="The triangle: let the wrong angle happen">
@@ -354,7 +378,8 @@ because they remember a triangle's corners are 60°. The robot then drives an
 open zigzag. Both mistakes are the point. Ask: *Did it close? Which way is it
 facing? How far did it turn in all?* Then have a student **walk** the triangle
 at the front of the room, turning at each corner, and notice they turned all
-the way around. Three corners sharing 360° is 120° each. Only now give the rule.
+the way around. Three corners sharing 360° is 120° each. Let them find the
+rule from the square and the triangle before you say it.
 
 </TeacherNote>
 
@@ -371,17 +396,14 @@ Work out each turn on paper first, then fill in the table:
 | Octagon | 8 | 8 | ____ |
 
 Now drive them. Only two numbers change: the **Repeat** count and the **Turn**.
-Predict each shape, then run it. Try it on the animation first if you like.
+Predict each shape, then run it. You can test your table on the animation first:
+set the sliders to your numbers and press Run.
 
 <ShapeSim
   variant="free"
-  start={{repeat: 5, side: 15, turn: 72}}
-  presets={[
-    {label: 'Pentagon', repeat: 5, side: 15, turn: 72},
-    {label: 'Hexagon', repeat: 6, side: 15, turn: 60},
-    {label: 'Octagon', repeat: 8, side: 15, turn: 45},
-  ]}
-  label="Shapes with more sides, seen from above. Sliders set the repeat count, the side length and the turn. The pentagon, hexagon and octagon buttons each close on the start mark after turning 360 degrees in all."
+  start={{repeat: 5, side: 15, turn: 90}}
+  presets={[]}
+  label="Try your own shapes, seen from above. Sliders set the repeat count, the side length and the turn. Press Run to watch where the Nano stops, how far it turned in all, and whether the shape closes."
 />
 
 1. **Pentagon:** Repeat 5 and the turn from your table. Shorten the sides to
@@ -400,7 +422,7 @@ If a shape doesn't close, the Repeat count and the Turn don't agree.
     {text: '120'},
     {text: '45'},
   ]}
-  explanation="360 ÷ 6 = 60. One full turn, shared by six corners."
+  explanation="Six turns have to add up to one full ring, 360°, so each is 60."
 />
 
 <TeacherNote title="Completed table, space and support">
@@ -431,12 +453,14 @@ to 0.3 in both blocks.
 
 ## Wrap-up
 
-- Why does the Repeat version work just like the eight-block square? (Same steps,
-  written once and run four times.)
-- What's the rule for the turn? (360 ÷ the number of sides.)
-- A shape doesn't close. What do you check first? (Do the turns add up to 360?)
+- Why does the Repeat version work just like the eight-block square?
+- What's the rule for the turn, for any number of sides?
+- A shape doesn't close. What do you check first?
 
-<TeacherNote title="Exit ticket">
+<TeacherNote title="Wrap-up answers and exit ticket">
+
+Wrap-up: same steps, written once and run four times; 360 ÷ the number of
+sides; whether the turns add up to 360.
 
 "Octagon: what goes in the Repeat, and what's the turn?" (8, and 360 ÷ 8 = 45.)
 
@@ -466,44 +490,60 @@ game programs much easier to read and change.
 
 ### Why copying blocks is a problem
 
-Here are three triangles without your own block: the same loop, copied three
+Here are three squares without your own block: the same loop, copied three
 times.
 
 <BlocklyView
-  program="shape-three-triangles-copied"
-  alt="Wait for button press, then three identical Repeat 3 loops, each with Straight cm 20 and Turn Deg 120."
+  program="shape-three-squares-copied"
+  alt="Wait for button press, then three identical Repeat 4 loops, each with Straight cm 20 and Turn Deg 90."
   caption="Three copies of the same loop. Copying like this is a sign you want your own block."
 />
 
-Now suppose you want bigger triangles. You have to change 20 in **three**
-places and hope you don't miss one. Your own block fixes that.
+Now suppose you want bigger squares. You have to change 20 in **three** places
+and hope you don't miss one. Your own block fixes that.
 
 ### Your own block: a function
 
 A block you make yourself is called a **function**. It has two parts:
 
 - **Define it:** write what it does, once. In the **Functions** group, drag out
-  the **to do something** block, rename it `triangle`, and put your Repeat loop
+  the **to do something** block, rename it, and put the blocks it should run
   inside it.
-- **Call it:** use it. A new **triangle** block appears in the Functions group.
-  Drag it into your program wherever you want a triangle.
+- **Call it:** use it. A new block with your function's name appears in the
+  Functions group. Drag it into your program wherever you want it to run.
+
+Here is the square as a function:
 
 <BlocklyView
-  program="shape-triangle-function"
-  alt="Two stacks. First, a purple block 'to triangle' holding Repeat 3 times: Straight cm 20, Turn Deg 120. Second, the program: Wait for button press, then three triangle blocks."
-  caption="Top: the definition, written once. Bottom: the program calls triangle three times."
+  program="shape-square-function"
+  alt="Two stacks. First, a purple block 'to square' holding Repeat 4 times: Straight cm 20, Turn Deg 90. Second, the program: Wait for button press, then three square blocks."
+  caption="Top: the definition, written once. Bottom: the program calls square three times."
 />
+
+**Your turn:** make a `triangle` function the same way, and a program that calls
+it three times. Before you run it, predict: where does the robot end up?
 
 <Callout kind="warn" title="Two function blocks look alike. Take the first one.">
 
 The Functions group has two definition blocks. Use the one that says only **to
 do something**. The other has a **return** slot at the bottom. If your
-`triangle` block comes out rounded and won't snap into your program, you picked
-the return one. Delete it and start again with the plain one.
+call block comes out rounded and won't snap into your program, you picked the
+return one. Delete it and start again with the plain one.
 
 </Callout>
 
-Change 20 to 30 **inside the definition**, and all three triangles grow.
+Now change 20 to 30 **inside the definition** and run it again. What happens to
+all three triangles?
+
+<TeacherNote title="The triangle function">
+
+<BlocklyView
+  program="shape-triangle-function"
+  alt="Two stacks. First, a purple block 'to triangle' holding Repeat 3 times: Straight cm 20, Turn Deg 120. Second, the program: Wait for button press, then three triangle blocks."
+  caption="The definition, written once, and a program that calls triangle three times. All three triangles land on top of each other."
+/>
+
+</TeacherNote>
 
 <KnowledgeCheck
   question="What's the difference between defining a function and calling it?"
@@ -548,8 +588,8 @@ It takes two moves, in two different places. First **add** the parameter, then
 />
 
 **2 · Use it.** Open the **Variables** group. A `side_length` block is waiting
-there; adding the parameter made it. Drag it into the **cm** slot of the
-Straight block inside the definition.
+there; adding the parameter made it. Where in your definition should it go, so
+that the triangle's sides come out that long? Put it there.
 
 <Figure
   src="/img/lesson-1-4/variables-palette.jpg"
@@ -558,7 +598,17 @@ Straight block inside the definition.
 />
 
 **3 · Fill in the blank.** Your `triangle` call block now has a `side_length`
-slot. Call it three times with 20, 30 and 40.
+slot. Write a program that drives three triangles: 20, 30 and 40 cm on a side.
+Predict how they'll look on the floor, then run it. The animation shows what to
+expect.
+
+<ShapeSim
+  variant="triangle"
+  hideProgram
+  label="Triangles called with different side lengths, seen from above. Each one starts from the same start mark and ends back on it. Earlier paths stay on the floor in gray, so the sizes can be compared. A slider sets side_length."
+/>
+
+<TeacherNote title="The triangle with side_length">
 
 <BlocklyView
   program="shape-triangle-side-length"
@@ -566,10 +616,7 @@ slot. Call it three times with 20, 30 and 40.
   caption="One block, three sizes. Only the number in each call changes."
 />
 
-<ShapeSim
-  variant="triangle"
-  label="The triangle block, called with different side lengths, seen from above. Each call starts from the same start mark and ends back on it. Earlier paths stay on the floor in gray, so the sizes can be compared. A slider sets side_length."
-/>
+</TeacherNote>
 
 The number you put in a call (30) is called an **argument**. The name in the
 definition (`side_length`) is the **parameter**: the blank the argument fills.
@@ -596,6 +643,10 @@ Two more snags: (1) they add `side_length` but never visit Variables, so every
 triangle is the same size; (2) they drag `side_length` into the main program,
 where it has no value. It only works inside the definition.
 
+**Example first, then theirs:** the page shows the square as a function and
+leaves the triangle to students. The worked programs for `triangle`,
+`side_length` and `polygon` are in these gray boxes only.
+
 **Name choice:** use `side_length` (underscore, no spaces), the name the Python
 course uses, so the same function reads the same way when students move to
 Python.
@@ -604,16 +655,31 @@ Python.
 
 ### One block for every shape: polygon
 
-A square, a triangle, a hexagon: each is *Repeat (sides): drive a side, turn
-360 ÷ sides*. Only two things change, so make both of them parameters, and let
-the block work out its own turn.
+Your square and triangle programs are almost the same. Only a few numbers
+differ between them. Can one block drive **any** shape?
 
-1. Make a new function named `polygon` with **two** parameters: `sides`, then
-   `side_length`. (Open the gear and stack a second input under the first. The
-   order in the bubble is the order in the call.)
-2. Put a Repeat inside it, and drop `sides` into its count.
-3. Inside the Repeat: Straight with `side_length`, and Turn with a **÷** block
-   from the **Math** group: `360 ÷ sides`.
+Make a new function named `polygon` with **two** parameters: `sides`, then
+`side_length`. (Open the gear and stack a second input under the first. The
+order in the bubble is the order in the call.) Then fill in its definition so
+that `polygon` with 4 sides drives a square, with 3 drives a triangle, and so
+on.
+
+<Reveal title="Hint 1: which numbers change?" hint="if you're stuck">
+
+Look at your square and your triangle side by side. Which numbers are
+different? Each one that changes with the shape should come from a parameter,
+not be typed in.
+
+</Reveal>
+
+<Reveal title="Hint 2: working out the turn" hint="if the turn is the problem">
+
+You worked out the turn for each shape in your table. The block can do that
+same math for you. The **Math** group has a block for dividing.
+
+</Reveal>
+
+<TeacherNote title="The polygon function">
 
 <BlocklyView
   program="shape-polygon-function"
@@ -621,15 +687,18 @@ the block work out its own turn.
   caption="sides does two jobs: how many times to repeat, and how far to turn."
 />
 
+</TeacherNote>
+
 ### Activity · Test it like an engineer
 
-Engineers test one block with many inputs. Call `polygon` four times, as above.
-**Write down what you expect each call to drive before you press RUN.** Then
-check it on the animation and on the robot.
+Engineers test one block with many inputs. Call `polygon` four times: (4, 30),
+(3, 30), (6, 20) and (8, 15). **Write down what you expect each call to drive
+before you press RUN.** Then check it on the animation and on the robot.
 
 <ShapeSim
   variant="polygon"
-  label="The polygon block, called four ways, seen from above: polygon (4, 30) a square, (3, 30) a triangle, (6, 20) a hexagon and (8, 15) an octagon. The panel shows the turn the block works out: 90, 120, 60 and 45 degrees. Every shape ends on the start mark. Sliders set sides and side_length."
+  hideProgram
+  label="What a working polygon block should drive, seen from above, for the calls (4, 30), (3, 30), (6, 20) and (8, 15). Every shape ends on the start mark. Sliders set sides and side_length."
 />
 
 <KnowledgeCheck
@@ -640,7 +709,7 @@ check it on the animation and on the robot.
     {text: '36'},
     {text: '90'},
   ]}
-  explanation="The block does the math for you: 360 ÷ 12 = 30."
+  explanation="Twelve turns have to add up to 360°, so each is 30. Your block should work that out by itself."
 />
 
 <KnowledgeCheck

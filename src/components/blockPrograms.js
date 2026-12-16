@@ -84,6 +84,17 @@ const PROGRAMS = {
     repeat(3, [straight(20), turn(120, 0.5)]),
     repeat(3, [straight(20), turn(120, 0.5)]),
   ),
+  'shape-three-squares-copied': program(
+    waitButton(),
+    repeat(4, [straight(20), turn(90, 0.5)]),
+    repeat(4, [straight(20), turn(90, 0.5)]),
+    repeat(4, [straight(20), turn(90, 0.5)]),
+  ),
+  'shape-square-function': programs(
+    [],
+    [define('square', [], [repeat(4, [straight(20), turn(90, 0.5)])])],
+    [waitButton(), call('square'), call('square'), call('square')],
+  ),
   'shape-triangle-function': programs(
     [],
     [define('triangle', [], [repeat(3, [straight(20), turn(120, 0.5)])])],

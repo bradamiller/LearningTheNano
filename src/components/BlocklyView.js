@@ -50,8 +50,29 @@ export default function BlocklyView({program, caption, alt}) {
   const xml = PROGRAMS[program];
   const altText = alt || (xml ? `Block program: ${program}` : `Missing block program ${program}`);
 
+  // Blockly measures text as it draws, so it can't draw inside something
+  // hidden (a TeacherNote while teacher mode is off). Wait until the picture
+  // is laid out and near the screen, then draw it once.
+  const [visible, setVisible] = React.useState(false);
   React.useEffect(() => {
-    if (!xml || !host.current) return undefined;
+    const el = host.current;
+    if (!el || visible) return undefined;
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting && el.getClientRects().length > 0)) {
+        setVisible(true);
+        io.disconnect();
+      }
+    }, {rootMargin: '400px 0px'});
+    io.observe(el);
+    return () => io.disconnect();
+  }, [visible]);
+
+  React.useEffect(() => {
+    if (!xml || !host.current || !visible) return undefined;
     let ws = null;
     let cancelled = false;
     ensureBlockly(base)
@@ -105,7 +126,7 @@ export default function BlocklyView({program, caption, alt}) {
       cancelled = true;
       if (ws) ws.dispose();
     };
-  }, [xml, base, program]);
+  }, [xml, base, program, visible]);
 
   return (
     <figure className="blockProgram blocklyView">

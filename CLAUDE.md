@@ -75,6 +75,10 @@ Use `<Callout>` for boxes: Docusaurus `:::` admonitions do not render on these s
 - `<BlocklyView>` programs can hold a function definition and a main program
   (`programs(vars, ...stacks)` in `blockPrograms.js`); BlocklyView stacks them
   in a column in the order given.
+- `<BlocklyView>` waits until it is on screen before drawing, so it works inside a
+  `<TeacherNote>`. Put finished answer programs there (teacher mode only), not on
+  the student page: Brad wants students to work programs out. Students get hints
+  in `<Reveal>` and "program options" on the animations, not the final program.
 
 ## Pictures waiting for Nano versions
 
