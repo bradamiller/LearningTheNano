@@ -30,6 +30,7 @@ const CX = 300;
 const CY = 185;
 const ROBOT_PX = 120;
 const LINE_PX = 160;
+const ARC_PX = 100; // outside the robot, which reaches about 0.72 of its width ahead of the axle
 const TICK_S = 0.05; // 20 checks a second in the picture
 const HISTORY = 120; // ticks kept for the graphs (6 s)
 const CHIPS = 8;
@@ -190,7 +191,9 @@ export function GyroHeadingSim({drift: offerDrift = true, label}) {
   const [zx, zy] = at(s.start, LINE_PX + 18);
   const laps = Math.floor(Math.abs(s.heading) / 360);
   const midArc = s.start + Math.max(-359, Math.min(359, s.heading)) / 2;
-  const [lx, ly] = at(midArc, 72);
+  const [lx, ly] = at(midArc, ARC_PX + 30);
+  const [ax, ay] = at(gyroDir, ARC_PX - 8);
+  const headMax = Math.max(90, ...s.headings.map(Math.abs)) * 1.15;
   const driftGap = Math.abs(s.heading - (s.angle - s.start));
 
   // compass in the corner: N is always up, whatever the heading says
@@ -223,9 +226,9 @@ export function GyroHeadingSim({drift: offerDrift = true, label}) {
 
           {/* full laps as rings, then the arc for the rest */}
           {Array.from({length: Math.min(laps, 3)}, (_, k) => (
-            <circle key={k} cx={CX} cy={CY} r={46 + 9 * (k + 1)} className="gyroSim__lap" />
+            <circle key={k} cx={CX} cy={CY} r={ARC_PX + 9 * (k + 1)} className="gyroSim__lap" />
           ))}
-          <path d={arcPath(s.start, s.heading - Math.sign(s.heading) * laps * 360, 46)}
+          <path d={arcPath(s.start, s.heading - Math.sign(s.heading) * laps * 360, ARC_PX)}
                 className={s.heading >= 0 ? 'gyroSim__arc' : 'gyroSim__arc gyroSim__arc--right'} />
 
           <g transform={`translate(${CX} ${CY}) rotate(${-s.angle})`}>
@@ -233,7 +236,7 @@ export function GyroHeadingSim({drift: offerDrift = true, label}) {
           </g>
 
           {/* where the gyro says it points */}
-          <line x1={CX} y1={CY} x2={hx} y2={hy} className="gyroSim__headLine" markerEnd="url(#gyroArrow)" />
+          <line x1={ax} y1={ay} x2={hx} y2={hy} className="gyroSim__headLine" markerEnd="url(#gyroArrow)" />
           <defs>
             <marker id="gyroArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
               <path d="M 0 0 L 10 5 L 0 10 z" fill="#d1182c" />
@@ -279,7 +282,7 @@ export function GyroHeadingSim({drift: offerDrift = true, label}) {
             <span className="sim__dashNum">{fmt(s.heading)}</span>
             <span className="sim__dashUnit">° since the start</span>
           </div>
-          <Spark values={s.headings} lo={-400} hi={400} kind="line" />
+          <Spark values={s.headings} lo={-headMax} hi={headMax} kind="line" />
         </div>
         <div className="sim__controls">
           <div className="sim__buttons">
