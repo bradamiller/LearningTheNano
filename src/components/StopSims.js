@@ -174,7 +174,7 @@ export function ProportionalStopSim({gains = [0.01, 0.05, 0.5], startGain = 0.05
           {[0, 20, 40, 60, 80, 100].map((c) => (
             <g key={c}>
               <line x1={xOf(c)} x2={xOf(c)} y1="226" y2="234" stroke="#9aa5b1" strokeWidth="1.5" />
-              <text x={xOf(c)} y="252" textAnchor="middle" className="sim__small">{c}</text>
+              {c < 100 && <text x={xOf(c)} y="252" textAnchor="middle" className="sim__small">{c}</text>}
             </g>
           ))}
           <text x="24" y="252" className="sim__small">cm from the wall</text>
