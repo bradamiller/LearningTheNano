@@ -279,6 +279,9 @@ setpoint to measure, and it rides the middle of the line.
 - **Gains and speeds.** The animation's robot model (top speed about 40 cm/s at
   effort 1, a short motor lag) is an estimate. The gains 0.2, 1 and 4 show the
   idea; the best gain for Straight 0.3 needs testing on a Nano.
+- **Reading range.** The blocks say "(%)", but these lessons use readings from
+  0 to 1, as in 4-1. If a Nano reports 0 to 100, the setpoint becomes 50 and
+  every gain shrinks a hundred times (1 becomes 0.01).
 - **Arcade's direction.** Plus Turn curves left on the full-size XRP (XRPLib's
   arcade). Check on a Nano.
 

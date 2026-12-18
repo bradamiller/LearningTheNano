@@ -132,7 +132,7 @@ export function LineErrorSim({sensors = 1}) {
           {!two && (
             <g>
               <line x1={tapeX - half * ZOOM} x2={tapeX - half * ZOOM} y1="0" y2="320" stroke="#fbbf24" strokeWidth="3" strokeDasharray="8 6" />
-              <text x={tapeX - half * ZOOM - 8} y="310" className="sim__small" textAnchor="end">the edge</text>
+              <text x={tapeX - half * ZOOM - 8} y="20" className="sim__small" textAnchor="end">the edge</text>
             </g>
           )}
           <g transform={`translate(${x} ${axleY}) rotate(-90)`} style={{cursor: 'grab'}}
@@ -244,7 +244,12 @@ export function LineFollowSim({sensors = 1, compare = false, gains, startGain, s
   if (!world.current) world.current = fresh();
 
   const reset = (m = mode) => { world.current = fresh(m); setRunning(false); force(); };
-  const pickMode = (m) => { setMode(m); reset(m); };
+  const pickMode = (m) => { setMode(m); setGain(m === 'two' ? 2 : 1); reset(m); };
+  // A new gain or speed starts the robot over from the start, so each run
+  // shows one setting from start to finish. It keeps running if it was.
+  const restart = () => { world.current = fresh(); force(); };
+  const changeGain = (g) => { setGain(g); restart(); };
+  const changeStraight = (v) => { setStraight(v); restart(); };
 
   useFrame(visible && running, (dt) => {
     const w = world.current;
@@ -352,17 +357,17 @@ export function LineFollowSim({sensors = 1, compare = false, gains, startGain, s
           </ul>
           <label className="sim__slider">
             Gain: {gainText(gain)}
-            <input type="range" min="0" max="100" value={toSlider(gain)} onChange={(e) => setGain(toGain(Number(e.target.value)))} />
+            <input type="range" min="0" max="100" value={toSlider(gain)} onChange={(e) => changeGain(toGain(Number(e.target.value)))} />
           </label>
           <div className="sim__buttons">
             {presets.map((g) => (
               <button key={g} type="button" className={'sim__btn sim__btn--quiet' + (Math.abs(g - gain) < 1e-6 ? ' is-active' : '')}
-                      onClick={() => setGain(g)}>Gain {gainText(g)}</button>
+                      onClick={() => changeGain(g)}>Gain {gainText(g)}</button>
             ))}
           </div>
           <label className="sim__slider">
             Straight: {straight.toFixed(2)}
-            <input type="range" min="0.15" max="0.7" step="0.05" value={straight} onChange={(e) => setStraight(Number(e.target.value))} />
+            <input type="range" min="0.15" max="0.7" step="0.05" value={straight} onChange={(e) => changeStraight(Number(e.target.value))} />
           </label>
           <div className="sim__buttons">
             <button type="button" className={'sim__btn' + (running ? ' is-active' : '')} disabled={w.lost}
