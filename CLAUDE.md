@@ -101,10 +101,17 @@ Use `<Callout>` for boxes: Docusaurus `:::` admonitions do not render on these s
   `lineValue`, which `SensorSims.js` imports. The left sensor rides the line's
   left edge so that error = Left − 0.5 goes straight into Arcade Turn (plus
   Turn curves left) with no minus sign.
+- `src/components/StopSims.js`: `<ProportionalStopSim />`, Lesson 3-2's robot
+  driving at a wall with effort = (Distance − 28) × gain, a shrinking error
+  arrow and effort arrow, distance, error and effort bars, a distance graph, a
+  gain slider and presets (0.01 stops short, 0.05 stops smoothly, 0.5 rocks).
+  Its model (top speed 40 cm/s, motor lag 0.15 s, reading 0.1 s old, efforts
+  under 0.12 don't move the robot) is an estimate; tune it once a Nano is
+  measured.
 - `src/components/XrpNano.js`: `<XrpNanoTop size={px} />`, the detailed top view
   of the Nano (teal frame, caster pods, wheels, cover, wire loops, rangefinder),
-  drawn about the axle. ShapeSim, GyroSims, EncoderSim and the 4-1 line sensor
-  sims use it. The line sensors sit `LS.aheadOfAxle` (0.18 of the width) ahead of
+  drawn about the axle. ShapeSim, GyroSims, EncoderSim, StopSims and the 4-1 line
+  sensor sims use it. The line sensors sit `LS.aheadOfAxle` (0.18 of the width) ahead of
   the axle, `LS.gapCm` apart, from the 1-1 bottom-plate photo. The 3-1
   rangefinder sims still use the simpler `NanoTop` in `SensorSims.js`, which
   places sensors from the body centre.

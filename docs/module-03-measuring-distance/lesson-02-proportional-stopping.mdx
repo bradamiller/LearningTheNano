@@ -1,0 +1,282 @@
+---
+title: "Lesson 3-2 · Proportional Stopping"
+sidebar_label: "3-2 · Proportional Stopping"
+sidebar_position: 2
+---
+
+<LessonHeader
+  eyebrow="Module 3 · Measuring Distance"
+  title="Lesson 3-2 · Proportional Stopping"
+  meta={['About 50 min', 'Blockly', 'Field: a wall or a box, and the paper sheet from 3-1']}
+/>
+
+<TeacherBanner>
+Teacher mode is on. Gray boxes and this banner are visible only to you. Flip the
+switch (bottom-right) to preview the student view.
+</TeacherBanner>
+
+In Lesson 3-1 the robot drove at one speed, then slammed on the brakes. Fast
+robots skid past the mark. Today your robot **slows down as it gets close**,
+and stops right on the mark.
+
+<Objectives>
+
+By the end of this lesson you will be able to:
+
+- Work out the **error**: how far the robot still has to go
+- Set the robot's effort to **error × gain**
+- Tell a gain that's too low, too high, and about right by watching the robot
+
+</Objectives>
+
+<TeacherNote title="Pacing (about 50 min)">
+
+- **Teach (10 min):** the error and the gain, with the animation. Run all three
+  gains on the board.
+- **Hands-on (15 min):** Activity 1, build the stopper.
+- **Hands-on (15 min):** Activity 2, tune the gain.
+- **Wrap (10 min):** what each gain did, and why the robot rocks.
+
+This lesson is **optional**. Lesson 4-2 teaches proportional control from the
+start, with the line sensor, so classes that skip 3-2 lose nothing they need.
+Classes that do 3-2 will find the first half of 4-2 is review: setpoint, error
+and gain mean the same thing there.
+
+</TeacherNote>
+
+## Distance to go
+
+The robot wants to stop **28 cm** (11 in) from the wall. That's the
+**setpoint**. The **error** is how far it still has to go.
+
+<Callout kind="tip" title="Error">
+
+**error = Distance − 28**
+
+</Callout>
+
+<CardGrid>
+  <InfoCard tag="plus" title="Far away">
+    Distance 100. Error **+72**. Drive **forward**, fast.
+  </InfoCard>
+  <InfoCard tag="zero" title="On the mark">
+    Distance 28. Error **zero**. **Stop.**
+  </InfoCard>
+  <InfoCard tag="minus" title="Too close">
+    Distance 20. Error **−8**. Back **up**.
+  </InfoCard>
+</CardGrid>
+
+<KnowledgeCheck
+  question="The rangefinder reads 40 cm. The setpoint is 28 cm. What is the error, and which way should the robot drive?"
+  options={[
+    {text: '−12, backward'},
+    {text: '+12, forward', correct: true},
+    {text: '40, forward'},
+    {text: '0, stop'},
+  ]}
+  explanation="40 − 28 = +12. Plus means it still has 12 cm to go, so drive forward."
+/>
+
+## Effort by the error
+
+Far away, the error is big. Near the mark, it's small. So use the error as the
+effort: the robot drives fast when it's far and slows down as it gets close.
+
+<Callout kind="tip" title="Effort">
+
+**effort = error × gain**
+
+The **gain** is how much effort the robot uses for each centimeter of error.
+
+</Callout>
+
+The error, built from blocks:
+
+<BlocklyView
+  program="range-error"
+  alt="A math block: Sonar distance (cm) minus 28."
+  caption="error = Sonar distance (cm) − 28"
+/>
+
+Pick a gain and press **Run**. Watch the blue error arrow and the green effort
+arrow shrink as the robot gets close. Try all three.
+
+<ProportionalStopSim />
+
+<Reveal title="What did each gain do?" hint="run all three first">
+
+- **Too low (0.01):** the effort shrinks too early. Below about 0.12 the motors
+  can't move the robot, so it **stops short** of the mark.
+- **About right (0.05):** fast when far, slower and slower, then it stops on the
+  mark.
+- **Too high (0.5):** full effort until it's nearly there, so it **rushes past**
+  the mark. Now the error is minus, so it backs up, too far again. It **rocks
+  back and forth**.
+
+</Reveal>
+
+## Activity 1 · Build the stopper
+
+Build a program that sets the effort from the error, forever, using these
+pieces:
+
+- **Repeat while true** <Block name="repeat_while" />, from Lesson 3-1
+- **Set effort** <Block name="set_effort" />, the same number in Left and Right
+- The **error** block above, and a gain of **0.05**
+
+Lay the paper sheet from 3-1 against the wall, as before. Start the robot about
+1 m (3 ft) back, facing the wall.
+
+<Reveal title="Hint: where does the gain go?" hint="if you're stuck">
+
+Use a **×** block from Math <Block name="arithmetic_op" />. Put the error block in
+its left side and the gain in its right side. Then put that into **Left**, and a
+copy into **Right**.
+
+</Reveal>
+
+<Reveal title="Hint: it drives backward right away" hint="if it does">
+
+Is it **Distance − 28**, not 28 − Distance? Far from the wall, the error should
+be plus.
+
+</Reveal>
+
+**You've succeeded when** the robot slows down and stops at the edge of the
+paper, without touching the wall.
+
+<TeacherNote title="Answer: the proportional stopper">
+
+<BlocklyView
+  program="range-pstop"
+  alt="Wait for button press. Repeat while true: Set effort, Left: open bracket Sonar distance (cm) minus 28 close bracket times 0.05, Right: the same."
+  caption="One block inside the loop. The sign of the error picks forward or backward, so there's no if/else."
+/>
+
+In Python:
+
+```python
+from XRPLib.defaults import *
+
+board.wait_for_button()
+while True:
+    error = rangefinder.distance() - 28
+    effort = error * 0.05
+    drivetrain.set_effort(effort, effort)
+```
+
+</TeacherNote>
+
+## Activity 2 · Tune the gain
+
+Run your stopper with a gain of **0.01**, then **0.05**, then **0.5**. Watch
+where it stops each time.
+
+**You've succeeded when:**
+
+- [ ] You saw a gain that's too low (stops short) and one that's too high (rocks)
+- [ ] You found the gain that stops closest to the paper's edge, smoothly
+- [ ] You wrote it down
+
+<KnowledgeCheck
+  question="Your robot rushes past the paper's edge, backs up, rushes past again, and rocks back and forth. What should you change?"
+  options={[
+    {text: 'Make the gain smaller', correct: true},
+    {text: 'Make the gain bigger'},
+    {text: 'Change the setpoint to 50'},
+    {text: 'Use a Sleep block'},
+  ]}
+  explanation="Rocking means the robot is still going too fast when it reaches the mark. A smaller gain slows it down sooner."
+/>
+
+<KnowledgeCheck
+  question="Your robot stops smoothly, but 10 cm before the paper's edge. What should you try?"
+  options={[
+    {text: 'Make the gain smaller'},
+    {text: 'Make the gain bigger', correct: true},
+    {text: 'Take out the Repeat block'},
+    {text: 'Start closer to the wall'},
+  ]}
+  explanation="Near the mark the effort got too small to move the robot. More gain keeps the effort big enough until it's closer."
+/>
+
+### Climb further
+
+- **Follow me.** Run your stopper, then slowly move a box toward the robot,
+  then away. What does the robot do? Why?
+- **A new mark.** Stop at 15 cm instead. What two numbers might you change?
+- **Speed limit.** With a big gain, the robot drives at full effort until it's
+  close. Use **constrain** <Block name="constrain" /> from Math to keep it between
+  −0.5 and 0.5. Can you now use a bigger gain without rocking?
+
+<TeacherNote title="Climb further answers">
+
+- **Follow me:** the robot keeps the box 28 cm away: it backs away as the box
+  comes closer and follows as it moves off. The same program, with no new
+  blocks.
+- **A new mark:** change 28 to 15. The gain may need to go up a little, since
+  the robot now has to creep closer before it stops.
+- **Speed limit:** constrain the effort, then put it in both wheels. A lower top
+  speed leaves less to brake from, so a bigger gain stops faster without
+  rocking, up to a point.
+
+</TeacherNote>
+
+<TeacherNote title="Snags">
+
+- **Drives backward at the start:** the subtraction is the wrong way round
+  (28 − Distance).
+- **Doesn't move at all:** gain too small, or the robot started closer than
+  28 cm. Check the dashboard reading.
+- **Rocks back and forth:** gain too high. Halve it.
+- **Stops short:** gain too low; the effort got too small to move the robot.
+- **Shoots off at full speed:** the rangefinder may be reading 65535, which
+  means no echo (see 3-1). The error is then huge. Point it at a flat, hard
+  wall or box.
+- **More support:** give out the error block already built; students only add
+  the × block, Set effort and the loop. **More challenge:** the climb-further
+  rungs.
+
+</TeacherNote>
+
+<TeacherNote title="Setting up">
+
+- **Space:** the same as 3-1: a flat wall or a big box, and about 1 m (3 ft) of
+  clear floor in front of it per pair.
+- **Paper:** the 8.5 x 11 in sheet from 3-1 marks the 28 cm spot.
+- **The final game:** robots stop at and line up on things on the field. A
+  proportional stop is how they do it neatly.
+
+</TeacherNote>
+
+## Wrap-up
+
+- What is the error? (How far the robot still has to go: Distance − 28.)
+- Why does the robot slow down near the wall? (The error gets smaller, so the
+  effort does too.)
+- Why does a big gain make it rock? (It reaches the mark too fast, goes past,
+  and the minus error sends it back, too fast again.)
+- Why does a small gain stop short? (The effort gets too small to move the robot
+  before it reaches the mark.)
+
+<TeacherNote title="Not yet checked on a Nano">
+
+- **Units and range.** The lesson assumes the Nano's rangefinder reads
+  centimeters, as on the full-size XRP, and reads well from about 10 cm to past
+  1 m.
+- **Smallest effort that moves the robot.** The animation guesses 0.12. The
+  real number sets how short a small gain stops.
+- **Gains.** The animation's robot model (top speed about 40 cm/s at effort 1, a
+  short motor lag, a rangefinder reading about 0.1 s old) is an estimate. The
+  gains 0.01, 0.05 and 0.5 show the idea; the best gain on a Nano needs
+  testing.
+- **Backing up.** Whether the rangefinder keeps up when the robot reverses
+  quickly, and how the robot copes on a smooth floor.
+
+</TeacherNote>
+
+## Resources
+
+- [XRPCode](https://xrpcode.wpi.edu)
+- [XRP User Guide](https://xrpusersguide.readthedocs.io/)

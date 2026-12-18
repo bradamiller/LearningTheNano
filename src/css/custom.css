@@ -1586,3 +1586,6 @@ html[data-todos='on'] .navbar__item--todos { display: inline-block; }
 .lfSim__tag text { font: 700 15px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #fff; }
 .lfSim .sim__btn--quiet.is-active { color: #fff; border-color: transparent; }
 .lfSim .sim__btn:disabled { opacity: 0.5; cursor: default; }
+
+/* Lesson 3-2: proportional stopping */
+.stopSim__tag { font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; }

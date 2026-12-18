@@ -70,6 +70,9 @@ const arcade = (straightEffort, turnBlock) =>
   `<block type="xrp_arcade">${val('STRAIGHT', num(straightEffort))}${val('TURN', typeof turnBlock === 'number' ? num(turnBlock) : turnBlock)}</block>`;
 
 const DIST = sensor('xrp_getsonardist');
+// Set effort with the same block in both wheels (the second is a copy).
+const effortBoth = (block) =>
+  `<block type="xrp_seteffort">${val('LEFT', block)}${val('RIGHT', block)}</block>`;
 const LEFT = sensor('xrp_l_refl');
 const RIGHT = sensor('xrp_r_refl');
 const nearWall = compare('LT', DIST, 28);
@@ -150,6 +153,14 @@ const PROGRAMS = {
   'line-random': program(
     waitButton(),
     forever([ifElse(onLine, [turn(randomInt(135, 225), 0.5)], [setEffort(0.5, 0.5)])]),
+  ),
+
+  // Lesson 3-2: stop at a setpoint. error = Distance - 28, effort = error x gain
+  'range-error': program(arith('MINUS', DIST, 28)),
+  'range-effort': program(arith('MULTIPLY', arith('MINUS', DIST, 28), 0.05)),
+  'range-pstop': program(
+    waitButton(),
+    forever([effortBoth(arith('MULTIPLY', arith('MINUS', DIST, 28), 0.05))]),
   ),
 
   // Lesson 4-2: one sensor on the line's edge. error = Left reflectance - setpoint

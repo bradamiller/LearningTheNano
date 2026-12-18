@@ -55,7 +55,8 @@ Which parts are required is a draft. [draft]
 | 2-2 Encoders and Distance | drive a set distance; park in a zone | none |
 | 2-3 Turning with the IMU | turn by degrees; drive a square | the maze |
 | 2-4 Loops and Reusable Blocks | none | the whole lesson; route planning comes back in 7-1 |
-| 3-1 The Rangefinder | watch live distances on the dashboard; stop at 11 in; turn around at a wall; random turns | proportional stopping |
+| 3-1 The Rangefinder | watch live distances on the dashboard; stop at 11 in; turn around at a wall; random turns | none |
+| 3-2 Proportional Stopping | none for now [draft] | the whole lesson: stop at a setpoint with effort = error × gain |
 | 4-1 The Line Sensor | watch live values on the dashboard; stop at the edge; turn around; random turns | robot sumo |
 | 4-2 Line Following with One Sensor | ride the line's edge with proportional steering; tune the gain | faster; own setpoint; the other edge |
 | 4-3 Line Following with Two Sensors | none for now [draft] | the whole lesson: steer by left minus right |
@@ -161,24 +162,33 @@ About 4 class periods [draft], one per lesson. The maze may need a fifth.
 
 ## Module 3: Measuring distance
 
-About 1 to 2 class periods [draft]. Comes before the line sensor because
-proportional control is easier to see here. [decided]
+About 1 class period required [draft]. Lesson 3-2, proportional stopping, is an
+optional second. Comes before the line sensor because proportional control is
+easier to see here. [decided]
 
 ### 3-1 The Rangefinder
 
-- **Teaches:** the rangefinder measures distance to a surface; XRPCode's dashboard, used here for the first time, shows a sensor's live values; if/else decisions; random numbers; proportional control (slow down as you get close). [decided]
+- **Teaches:** the rangefinder measures distance to a surface; XRPCode's dashboard, used here for the first time, shows a sensor's live values; if/else decisions; random numbers. [decided]
 - **Activities:** [decided]
   1. See how the rangefinder works: run a program that starts the dashboard, then watch live distances on XRPCode's dashboard while moving a hand or a box in front of the robot.
   2. Drive until 11 in from a flat surface. A sheet of 8.5 x 11 in paper is the measuring stick.
   3. Drive to a wall and turn around 180°, so the robot never gets stuck or hits anything on the floor or in a walled space.
   4. Turn 180° plus or minus a random 0 to 45°, so it doesn't get stuck going back and forth in a hallway.
-  5. Stretch: proportional stopping, trying different gains and speeds.
-- **Required:** steps 1 to 4, about 50 minutes. Step 5 is optional. [draft]
+  5. Stretch: proportional stopping, trying different gains and speeds. Now Lesson 3-2.
+- **Required:** steps 1 to 4, about 50 minutes. [draft]
 - **Graphics:** animations in the style of the Python course: the robot drives toward a wall with its distance reading changing, stops at 11 in, turns around, then makes random turns. Model them on the Python course's Bounce Driving (Lesson 2-3) and Obstacle Detection rangefinder animations. [decided]
 - **Supplies:** a sheet of 8.5 x 11 in paper per pair; boxes or blocks as obstacles. [draft]
 - **Field:** the floor, a hallway, or the field with walls on. [draft]
 - **Teacher prep:** a clear stretch of floor or hallway; check that the robot sees the low walls and pedestals at these distances. [draft]
 - **Open:** does the rangefinder see the low field walls reliably? Needs a test on the prototype field.
+
+### 3-2 Proportional Stopping
+
+- **Teaches:** proportional control: slow down as you get close. Setpoint 28 cm; error = distance minus setpoint; Set effort = error × gain in both wheels. [decided]
+- **Activities:** see the error and effort shrink in an animation with a gain slider; build the stopper (one Set effort block in a loop); tune the gain (too low stops short, too high rocks back and forth). Stretch: follow me, a new mark, a speed limit. [draft]
+- **Required:** optional for now, since 4-2 teaches proportional control from the start. If proportional control should be introduced here as required, this adds a lesson, or 4-2 could shrink to a review of setpoint, error and gain. [open]
+- **Graphics:** the robot driving at a wall with a shrinking error arrow and effort arrow, live error and effort bars, and a distance graph. [decided]
+- **Supplies:** the paper sheet from 3-1; a flat wall or a big box. [draft]
 
 ## Module 4: Line following
 About 2 class periods required [draft], one per lesson. Lesson 4-3 is an optional third.
