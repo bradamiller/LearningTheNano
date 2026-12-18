@@ -57,7 +57,8 @@ Which parts are required is a draft. [draft]
 | 2-4 Loops and Reusable Blocks | none | the whole lesson; route planning comes back in 7-1 |
 | 3-1 The Rangefinder | watch live distances on the dashboard; stop at 11 in; turn around at a wall; random turns | proportional stopping |
 | 4-1 The Line Sensor | watch live values on the dashboard; stop at the edge; turn around; random turns | robot sumo |
-| 4-2 Line Following | one and two sensor on/off following | proportional following |
+| 4-2 Line Following with One Sensor | ride the line's edge with proportional steering; tune the gain | faster; own setpoint; the other edge |
+| 4-3 Line Following with Two Sensors | none for now [draft] | the whole lesson: steer by left minus right |
 | 5-1 Servos and Mechanisms | set positions; score with the kit's device | none |
 | 6-1 to 6-3 Teleop | none | all three, for the game's optional teleop part |
 | 7-1 Competition Strategy | plan, test and run an autonomous routine | add teleop; a tournament |
@@ -180,7 +181,7 @@ proportional control is easier to see here. [decided]
 - **Open:** does the rangefinder see the low field walls reliably? Needs a test on the prototype field.
 
 ## Module 4: Line following
-
+About 2 class periods required [draft], one per lesson. Lesson 4-3 is an optional third.
 About 2 class periods [draft], one per lesson.
 
 ### 4-1 The Line Sensor
@@ -199,14 +200,23 @@ About 2 class periods [draft], one per lesson.
 - **Teacher prep:** make the circles; check sensor readings on the actual surface. [draft]
 - **Open:** does the line track side of the tiles include a circle, or must teachers make one?
 
-### 4-2 Line Following
+### 4-2 Line Following with One Sensor
 
-- **Teaches:** small corrections keep the robot on track; proportional control for steering. [decided]
-- **Activities:** one sensor on/off on the circle; two sensors (straight when both are on, left when the right one is off, right when the left one is off); one-sensor proportional (the setpoint is the edge reading, error = value minus setpoint, steer with arcade drive); two-sensor proportional (error = left minus right). [decided]
-- **Supplies:** robots, computers. [draft]
+- **Teaches:** small corrections keep the robot on track; proportional control for steering. The left sensor rides the line's left edge, where it reads about halfway (the setpoint); error = reading minus setpoint; Arcade Turn = error × gain. [decided]
+- **Activities:** see the setpoint, error and steering direction in an animation; build the follower (one Arcade block in a loop); tune the gain (too low drifts off, too high wiggles). Stretch: faster, own setpoint, the other edge. [draft]
+- **Graphics:** a slide-the-robot animation of the reading, error and steering arrow; a loop animation with a gain slider. [decided]
+- **Supplies:** a loop of black tape per pair, about 60 by 90 cm. [draft]
 - **Field:** the line track side of the tiles. [decided]
-- **Teacher prep:** flip the tiles; find the line's light and dark readings on the print for students. [draft]
-- **Open:** the proportional rungs are stretch; core stops at two-sensor on/off. [draft]
+- **Teacher prep:** make the loops; find the line's light and dark readings on the print for students. [draft]
+- **Changed:** the on/off rungs were dropped; the lesson starts with proportional following, building on the 4-1 animation of in-between readings. [draft]
+
+### 4-3 Line Following with Two Sensors
+
+- **Teaches:** with the line between the sensors, error = left minus right, so the setpoint is zero; the same Arcade program with one block changed. [decided]
+- **Activities:** see left minus right in an animation; change the 4-2 follower; compare one sensor and two on the same loop. Stretch: faster, finding a lost line, line width. [draft]
+- **Required:** optional for now, to keep the required path at 12 lessons. [open]
+- **Supplies and field:** the same loops as 4-2. [draft]
+- **Open:** tape width against the sensor gap on a production Nano. [open]
 
 ## Module 5: Manipulation
 

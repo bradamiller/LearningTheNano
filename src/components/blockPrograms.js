@@ -62,8 +62,16 @@ const compare = (op, left, right) =>
 const randomInt = (from, to) =>
   `<block type="math_random_int">${val('FROM', num(from))}${val('TO', num(to))}</block>`;
 
+// Math: a op b, where a and b are blocks (or numbers, drawn as number shadows).
+const arith = (op, a, b) =>
+  `<block type="math_arithmetic"><field name="OP">${op}</field>${val('A', typeof a === 'number' ? num(a) : a)}${
+    val('B', typeof b === 'number' ? num(b) : b)}</block>`;
+const arcade = (straightEffort, turnBlock) =>
+  `<block type="xrp_arcade">${val('STRAIGHT', num(straightEffort))}${val('TURN', typeof turnBlock === 'number' ? num(turnBlock) : turnBlock)}</block>`;
+
 const DIST = sensor('xrp_getsonardist');
 const LEFT = sensor('xrp_l_refl');
+const RIGHT = sensor('xrp_r_refl');
 const nearWall = compare('LT', DIST, 28);
 const onLine = compare('GT', LEFT, 0.5);
 
@@ -142,6 +150,21 @@ const PROGRAMS = {
   'line-random': program(
     waitButton(),
     forever([ifElse(onLine, [turn(randomInt(135, 225), 0.5)], [setEffort(0.5, 0.5)])]),
+  ),
+
+  // Lesson 4-2: one sensor on the line's edge. error = Left reflectance - setpoint
+  'line-error-one': program(arith('MINUS', LEFT, 0.5)),
+  'line-turn-one': program(arith('MULTIPLY', arith('MINUS', LEFT, 0.5), 1)),
+  'line-follow-one': program(
+    waitButton(),
+    forever([arcade(0.3, arith('MULTIPLY', arith('MINUS', LEFT, 0.5), 1))]),
+  ),
+
+  // Lesson 4-3: two sensors. error = Left reflectance - Right reflectance
+  'line-error-two': program(arith('MINUS', LEFT, RIGHT)),
+  'line-follow-two': program(
+    waitButton(),
+    forever([arcade(0.3, arith('MULTIPLY', arith('MINUS', LEFT, RIGHT), 2))]),
   ),
 };
 

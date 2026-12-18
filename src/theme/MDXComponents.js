@@ -13,6 +13,7 @@ import {
 import ShapeSim from '@site/src/components/ShapeSims';
 import EncoderSim, {WheelRollSim, StraightSim, SpeedSim} from '@site/src/components/EncoderSim';
 import GyroHeadingSim from '@site/src/components/GyroSims';
+import {LineErrorSim, LineFollowSim} from '@site/src/components/LineFollowSims';
 import Callout from '@site/src/components/Callout';
 import OptionalExtension, {SideBySide} from '@site/src/components/OptionalExtension';
 import {
@@ -50,6 +51,8 @@ export default {
   StraightSim,
   SpeedSim,
   GyroHeadingSim,
+  LineErrorSim,
+  LineFollowSim,
   Reveal,
   Callout,
   OptionalExtension,

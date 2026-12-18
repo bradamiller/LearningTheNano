@@ -1,0 +1,233 @@
+---
+title: "Lesson 4-3 · Line Following with Two Sensors"
+sidebar_label: "4-3 · Line Following with Two Sensors"
+sidebar_position: 3
+---
+
+<LessonHeader
+  eyebrow="Module 4 · Line Following"
+  title="Lesson 4-3 · Line Following with Two Sensors"
+  meta={['About 50 min', 'Blockly', 'Field: the loops from Lesson 4-2']}
+/>
+
+<TeacherBanner>
+Teacher mode is on. Gray boxes and this banner are visible only to you. Flip the
+switch (bottom-right) to preview the student view.
+</TeacherBanner>
+
+In Lesson 4-2 one sensor rode one edge. The Nano has **two** line sensors. Now
+the line goes **between** them, and the robot compares them.
+
+<Objectives>
+
+By the end of this lesson you will be able to:
+
+- Work out the error as **Left − Right**
+- Explain why the setpoint is now **zero**
+- Change your one-sensor follower into a two-sensor follower
+- Compare the two followers on the same loop
+
+</Objectives>
+
+<TeacherNote title="Pacing (about 50 min)">
+
+- **Teach (10 min):** the two-sensor animation: left minus right, which way to
+  steer.
+- **Hands-on (15 min):** Activity 1, change the 4-2 follower.
+- **Hands-on (15 min):** Activity 2, one sensor or two, side by side.
+- **Wrap (10 min):** which follower each pair would use in the game, and why.
+
+Activities 1 and 2 are the required lesson. Climb further is optional.
+
+</TeacherNote>
+
+## Left minus right
+
+Put the line **between** the sensors. Slide the robot and watch both readings.
+
+<LineErrorSim sensors={2} />
+
+<Callout kind="tip" title="Error">
+
+**error = Left − Right**
+
+When both sensors read the same, the error is zero. So the setpoint is **0**.
+
+</Callout>
+
+<CardGrid>
+  <InfoCard tag="plus" title="Line under left">
+    Left big, Right small. Error **plus**. Steer **left**.
+  </InfoCard>
+  <InfoCard tag="zero" title="Line in the middle">
+    Both the same. Error **zero**. Drive **straight**.
+  </InfoCard>
+  <InfoCard tag="minus" title="Line under right">
+    Left small, Right big. Error **minus**. Steer **right**.
+  </InfoCard>
+</CardGrid>
+
+<KnowledgeCheck
+  question="Left reads 0.85. Right reads 0.12. What is the error, and which way should the robot steer?"
+  options={[
+    {text: '+0.73, steer left', correct: true},
+    {text: '−0.73, steer right'},
+    {text: '0.97, steer left'},
+    {text: '0, drive straight'},
+  ]}
+  explanation="0.85 − 0.12 = +0.73. The line is under the left sensor, so steer left to bring it back to the middle."
+/>
+
+Plus means left, minus means right: the same as in 4-2. So the error goes into
+Arcade's Turn the same way.
+
+<BlocklyView
+  program="line-error-two"
+  alt="A math block: Left reflectance minus Right reflectance."
+  caption="error = Left reflectance − Right reflectance"
+/>
+
+Press **Run**. Then switch between **One sensor** and **Two sensors** and run
+each one.
+
+<LineFollowSim sensors={2} compare />
+
+<Reveal title="What's different with two sensors?" hint="run both first">
+
+- **Where it drives:** one sensor rides the **edge** of the line. Two sensors
+  ride the **middle**.
+- **No 0.5 to measure:** left minus right is zero whenever both sensors see the
+  same thing, whatever the tape or the board.
+- **Gains:** both follow the loop over a range of gains. Too low still drifts
+  off; too high still wiggles.
+
+</Reveal>
+
+## Activity 1 · Two-sensor follower
+
+Change your follower from Lesson 4-2. Only **one** block changes.
+
+Start with the line **between** the two sensors, facing along it.
+
+<Reveal title="Hint: which block?" hint="if you're stuck">
+
+In the error, swap the **0.5** for the **Right reflectance** block
+<Block name="reflectance" />.
+
+</Reveal>
+
+<Reveal title="Hint: it spins or drives off right away" hint="if it does">
+
+- Is it **Left − Right**, not Right − Left?
+- Did it start with the line between the sensors?
+
+</Reveal>
+
+**You've succeeded when** your robot follows the loop all the way around, twice.
+
+<TeacherNote title="Answer: the two-sensor follower">
+
+<BlocklyView
+  program="line-follow-two"
+  alt="Wait for button press. Repeat while true: Arcade, Straight 0.3, Turn: open bracket Left reflectance minus Right reflectance close bracket times 2."
+  caption="The same program as 4-2, with Right reflectance in place of 0.5."
+/>
+
+In Python:
+
+```python
+from XRPLib.defaults import *
+
+board.wait_for_button()
+while True:
+    error = reflectance.get_left() - reflectance.get_right()
+    drivetrain.arcade(0.3, error * 2)
+```
+
+Gain 2 is the animation's choice. In the animation, gains from about 0.2 to 8
+follow the loop at Straight 0.3; 16 wiggles.
+
+</TeacherNote>
+
+## Activity 2 · One sensor or two?
+
+Run your one-sensor follower and your two-sensor follower on the same loop.
+Try the same Straight on both.
+
+**You've succeeded when:**
+
+- [ ] You found a gain that follows smoothly with two sensors
+- [ ] You saw where each robot drives: on the edge, or in the middle
+- [ ] You picked the follower you'd use in the game, and can say why
+
+<KnowledgeCheck
+  question="Both sensors read 0.12, on white. What does the two-sensor follower do?"
+  options={[
+    {text: 'Steers left'},
+    {text: 'Steers right'},
+    {text: 'Drives straight', correct: true},
+  ]}
+  explanation="0.12 − 0.12 = 0, so Turn is zero. Off the line, the robot can't tell which way the line went, so it just drives straight."
+/>
+
+### Climb further
+
+- **Faster.** Raise Straight to 0.5. What gain works now?
+- **Lost and found.** When both sensors read white, the robot can't tell where
+  the line went. What could it do instead of driving straight? (Think back to
+  4-1.)
+- **A wider line.** What happens when the line is wider than the gap between
+  the sensors? Try it in your head, then with wide tape.
+
+<TeacherNote title="Climb further answers">
+
+- **Faster:** in the animation, Straight 0.5 needs a gain of about 2 or more.
+- **Lost and found:** remember which sensor saw the line last, and turn that
+  way until it's found again. That needs a variable and an if, so it's a good
+  stretch for older students.
+- **A wider line:** with tape wider than the sensor gap, both sensors sit on
+  black in the middle and the error is still zero, so it still follows. If the
+  tape is much narrower than the gap, both sensors see white in the middle and
+  the robot drifts until one sees the line: a little side-to-side weave.
+
+</TeacherNote>
+
+<TeacherNote title="Snags">
+
+- **Spins in a circle:** Right − Left instead of Left − Right.
+- **Drives straight off at the start:** the line wasn't between the sensors, so
+  both read white and the error stayed zero.
+- **Weaves a little on straights:** the line is narrower than the gap between
+  the sensors, so both read white in the middle. A lower gain or wider tape
+  helps.
+- **Leaves on the tight curve:** gain too low or too fast, as in 4-2.
+- **More support:** pairs keep their 4-2 program and change only the 0.5.
+  **More challenge:** the climb-further rungs.
+
+</TeacherNote>
+
+## Wrap-up
+
+- What's the error with two sensors? (Left − Right.)
+- Why is the setpoint zero? (When the line is in the middle, both read the
+  same, and the difference is zero.)
+- One block changed from 4-2. Which one? (0.5 became Right reflectance.)
+- Where does each follower drive? (One sensor: the edge. Two: the middle.)
+
+<TeacherNote title="Not yet checked on a Nano">
+
+- **Sensor gap and tape width.** The animation uses sensors about 3 cm apart
+  and tape about 2 cm wide, so both sensors read white when the line is right in
+  the middle. Check the gap on a production Nano, and which tape width follows
+  best.
+- **Gains and speeds.** The robot model is an estimate, as in 4-2. The gain of 2
+  needs testing on a Nano.
+- **Left and right.** Check that the left sensor in XRPCode is the one on the
+  robot's left.
+
+</TeacherNote>
+
+## Resources
+
+- [XRPCode](https://xrpcode.wpi.edu)
+- [XRP User Guide](https://xrpusersguide.readthedocs.io/)

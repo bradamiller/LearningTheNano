@@ -1573,3 +1573,16 @@ html[data-todos='on'] .navbar__item--todos { display: inline-block; }
 .gyroSim__chipNone { font-size: 0.8rem; color: #9fb0c2; }
 .gyroSim__check { font-size: 0.9rem; }
 .gyroSim .sim__btn { touch-action: none; -webkit-user-select: none; user-select: none; }
+
+/* Line following sims (Lessons 4-2 and 4-3): src/components/LineFollowSims.js */
+.lfSim .sim__dash { flex-basis: 260px; }
+.lfSim__rows { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.25rem 0.5rem; margin: 0.35rem 0 0.45rem; }
+.lfSim__bar { display: block; width: 100%; height: 14px; }
+.lfSim__num { font: 700 1.05rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; text-align: right; }
+.lfSim__eq { font: 600 0.9rem ui-monospace, SFMono-Regular, Menlo, monospace; color: #c8d3de; }
+.lfSim__error { font: 700 2rem/1.15 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.lfSim__word { font-weight: 800; font-size: 1.1rem; }
+.lfSim__key { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-weight: 700; font-size: 0.9rem; }
+.lfSim__tag text { font: 700 15px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #fff; }
+.lfSim .sim__btn--quiet.is-active { color: #fff; border-color: transparent; }
+.lfSim .sim__btn:disabled { opacity: 0.5; cursor: default; }

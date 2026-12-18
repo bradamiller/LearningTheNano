@@ -51,6 +51,7 @@ const sidebars = {
         'module-04-line-following/lesson-00-overview',
         'module-04-line-following/lesson-01-the-line-sensor',
         'module-04-line-following/lesson-02-line-following',
+        'module-04-line-following/lesson-03-two-sensor-line-following',
       ],
     },
     {

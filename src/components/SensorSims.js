@@ -1,5 +1,6 @@
 import React from 'react';
 import {XrpNanoTop} from './XrpNano';
+import {LS, lineValue} from './lineFollowCore';
 
 /**
  * Interactive sensor animations for Lessons 3-1 (rangefinder) and 4-1 (line
@@ -21,7 +22,7 @@ const rad = (d) => (d * Math.PI) / 180;
 
 /* ---------- shared pieces ---------- */
 
-function useVisible(ref) {
+export function useVisible(ref) {
   const [visible, setVisible] = React.useState(true);
   React.useEffect(() => {
     if (!ref.current || typeof IntersectionObserver === 'undefined') return undefined;
@@ -33,7 +34,7 @@ function useVisible(ref) {
 }
 
 // Calls fn(dtSeconds) every animation frame while `on` is true.
-function useFrame(on, fn) {
+export function useFrame(on, fn) {
   const fnRef = React.useRef(fn);
   fnRef.current = fn;
   React.useEffect(() => {
@@ -52,7 +53,7 @@ function useFrame(on, fn) {
 }
 
 // A small line graph of recent readings, like the dashboard's Graph view.
-function Sparkline({series, min, max, threshold, colors, width = 220, height = 70}) {
+export function Sparkline({series, min, max, threshold, colors, width = 220, height = 70}) {
   const n = 120;
   const toY = (v) => height - 4 - ((clamp(v, min, max) - min) / (max - min)) * (height - 8);
   return (
@@ -238,27 +239,6 @@ export function RangefinderDashboardSim() {
 }
 
 /* ---------- Line sensor: slide across the tape ---------- */
-
-const LS = {
-  scale: 10, // px per cm
-  tapeX: 340,
-  tapeCm: 1.9,
-  spot: 0.35, // cm: how wide a patch each sensor sees
-  white: 0.12,
-  black: 0.88,
-  // From the bottom-plate photo in Lesson 1-1: the sensors look down through
-  // holes about 0.18 of the robot's width ahead of the axle, left and right
-  // about 0.28 of its width apart. Not measured on a production Nano.
-  robotCm: 11.2,
-  aheadOfAxle: 0.18,
-  gapCm: 0.28 * 11.2,
-};
-
-function lineValue(distCm, halfWidthCm) {
-  // How much of the sensor's patch is over the tape, softened at the edges.
-  const cover = clamp((halfWidthCm + LS.spot - Math.abs(distCm)) / (2 * LS.spot), 0, 1);
-  return LS.white + (LS.black - LS.white) * cover;
-}
 
 export function LineSensorDashboardSim() {
   const wrap = React.useRef(null);

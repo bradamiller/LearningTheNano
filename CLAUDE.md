@@ -89,6 +89,18 @@ Use `<Callout>` for boxes: Docusaurus `:::` admonitions do not render on these s
   adds at each check, and the running heading, with a dashed 0° line where the
   robot started. Left (counterclockwise) counts up; flip if a Nano differs. The
   drift switch is exaggerated (`DRIFT_DEG_S`).
+- `src/components/LineFollowSims.js`: `<LineErrorSim sensors={1|2} />`, a
+  zoomed slide-the-robot view of the line sensor readings, the error (reading −
+  0.5, or Left − Right) and a steering arrow; and `<LineFollowSim sensors={1|2}
+  compare />`, the robot driving a closed tape loop with a gain slider, a
+  Straight slider, an error graph and a verdict (lost, wiggling, smooth), for
+  Lessons 4-2 and 4-3. The robot model (`step` in
+  `src/components/lineFollowCore.js`: 50 Hz program, motor lag, top speed 40
+  cm/s, XRPLib arcade) is an estimate; tune it once a Nano is measured.
+  `lineFollowCore.js` also holds the shared sensor constants `LS` and
+  `lineValue`, which `SensorSims.js` imports. The left sensor rides the line's
+  left edge so that error = Left − 0.5 goes straight into Arcade Turn (plus
+  Turn curves left) with no minus sign.
 - `src/components/XrpNano.js`: `<XrpNanoTop size={px} />`, the detailed top view
   of the Nano (teal frame, caster pods, wheels, cover, wire loops, rangefinder),
   drawn about the axle. ShapeSim, GyroSims, EncoderSim and the 4-1 line sensor
