@@ -21,7 +21,7 @@ The course has 7 modules and 16 lessons. Each lesson is about 50 minutes, to mat
 class lengths, and anything longer is optional. [decided] The aim is about 10
 required lessons before a class plays the final game, and teachers who want more
 can extend a module with optional content. [decided] The draft required path below
-has 12 lessons, because merging lessons to reach 10 would make them too long for
+has 13 lessons, because merging lessons to reach 10 would make them too long for
 one class. Going a little over 10 is open for discussion. [open]
 
 **Style for every lesson:** students range widely in age and experience, so each lesson is very graphical, with screenshots and diagrams wherever they help explain a concept. [decided]
@@ -56,7 +56,7 @@ Which parts are required is a draft. [draft]
 | 2-3 Turning with the IMU | turn by degrees; drive a square | the maze |
 | 2-4 Loops and Reusable Blocks | none | the whole lesson; route planning comes back in 7-1 |
 | 3-1 The Rangefinder | watch live distances on the dashboard; stop at 11 in; turn around at a wall; random turns | none |
-| 3-2 Proportional Stopping | none for now [draft] | the whole lesson: stop at a setpoint with effort = error × gain |
+| 3-2 Proportional Stopping | stop at a setpoint with effort = error × gain; tune the gain | follow me; a new mark; a speed limit |
 | 4-1 The Line Sensor | watch live values on the dashboard; stop at the edge; turn around; random turns | robot sumo |
 | 4-2 Line Following with One Sensor | ride the line's edge with proportional steering; tune the gain | faster; own setpoint; the other edge |
 | 4-3 Line Following with Two Sensors | none for now [draft] | the whole lesson: steer by left minus right |
@@ -64,9 +64,9 @@ Which parts are required is a draft. [draft]
 | 6-1 to 6-3 Teleop | none | all three, for the game's optional teleop part |
 | 7-1 Competition Strategy | plan, test and run an autonomous routine | add teleop; a tournament |
 
-That is 12 required lessons. Merging 1-1 with 1-2 would put the build and the parts
+That is 13 required lessons. Merging 1-1 with 1-2 would put the build and the parts
 tour in one class, and merging 4-1 with 4-2 would put about 8 activities in one
-class, so both merges would run well past 50 minutes. The draft keeps all 12.
+class, so both merges would run well past 50 minutes. The draft keeps all 13.
 Which lessons the game truly needs depends on its rules. [open]
 
 ## Module 1: Getting started
@@ -162,8 +162,7 @@ About 4 class periods [draft], one per lesson. The maze may need a fifth.
 
 ## Module 3: Measuring distance
 
-About 1 class period required [draft]. Lesson 3-2, proportional stopping, is an
-optional second. Comes before the line sensor because proportional control is
+About 2 class periods required [decided], one per lesson. Comes before the line sensor because proportional control is
 easier to see here. [decided]
 
 ### 3-1 The Rangefinder
@@ -186,7 +185,7 @@ easier to see here. [decided]
 
 - **Teaches:** proportional control: slow down as you get close. Setpoint 28 cm; error = distance minus setpoint; Set effort = error × gain in both wheels. [decided]
 - **Activities:** see the error and effort shrink in an animation with a gain slider; build the stopper (one Set effort block in a loop); tune the gain (too low stops short, too high rocks back and forth). Stretch: follow me, a new mark, a speed limit. [draft]
-- **Required:** optional for now, since 4-2 teaches proportional control from the start. If proportional control should be introduced here as required, this adds a lesson, or 4-2 could shrink to a review of setpoint, error and gain. [open]
+- **Required:** the animation, building the stopper and tuning the gain, about 50 minutes; the stretch rungs are optional. Proportional control starts here, and 4-2 builds on it with the line sensor. [decided]
 - **Graphics:** the robot driving at a wall with a shrinking error arrow and effort arrow, live error and effort bars, and a distance graph. [decided]
 - **Supplies:** the paper sheet from 3-1; a flat wall or a big box. [draft]
 
@@ -224,7 +223,7 @@ About 2 class periods [draft], one per lesson.
 
 - **Teaches:** with the line between the sensors, error = left minus right, so the setpoint is zero; the same Arcade program with one block changed. [decided]
 - **Activities:** see left minus right in an animation; change the 4-2 follower; compare one sensor and two on the same loop. Stretch: faster, finding a lost line, line width. [draft]
-- **Required:** optional for now, to keep the required path at 12 lessons. [open]
+- **Required:** optional, to keep the required path at 13 lessons. [decided]
 - **Supplies and field:** the same loops as 4-2. [draft]
 - **Open:** tape width against the sensor gap on a production Nano. [open]
 
@@ -310,5 +309,5 @@ tournament.
 | Gamepads in the kit or sold separately | 6-1 to 6-3 |
 | Gamepad and XRPCode connected at once | 6-1 to 6-3 |
 | Final mechanisms and ball count | 5-1, 7-1 |
-| Required path: 12 lessons vs about 10 | All |
+| Required path: 13 lessons vs about 10 | All |
 | Also support the current XRP | All |
