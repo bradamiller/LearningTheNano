@@ -41,6 +41,7 @@ const sidebars = {
       items: [
         'module-03-measuring-distance/lesson-00-overview',
         'module-03-measuring-distance/lesson-01-the-rangefinder',
+        'module-03-measuring-distance/lesson-02-proportional-stopping',
       ],
     },
     {
