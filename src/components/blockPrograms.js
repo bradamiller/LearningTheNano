@@ -30,6 +30,7 @@ const dashboardStart = () => '<block type="xrp_dashboard_start_all"></block>';
 const waitButton = () => '<block type="xrp_wait_for_button_press"></block>';
 const stopMotors = () => '<block type="xrp_stop_motors"></block>';
 const setEffort = (l, r) => `<block type="xrp_seteffort">${val('LEFT', num(l))}${val('RIGHT', num(r))}</block>`;
+const sleep = (seconds) => `<block type="xrp_sleep">${val('TIME', num(seconds))}</block>`;
 const turn = (degrees, effort) =>
   `<block type="xrp_turn_effort">${val('degrees', typeof degrees === 'string' ? degrees : num(degrees))}${val('effort', num(effort))}</block>`;
 const straight = (cm, effort = 0.5) =>
@@ -129,6 +130,11 @@ const PROGRAMS = {
       call('polygon', {sides: 8, side_length: 15}),
     ],
   ),
+
+  // Lesson 2-1: motors and effort
+  'effort-forward': program(waitButton(), setEffort(0.5, 0.5), sleep(2)),
+  'effort-out-and-back': program(waitButton(), setEffort(0.5, 0.5), sleep(2), setEffort(-0.5, -0.5), sleep(2)),
+  'arcade-curve-left': program(waitButton(), arcade(0.5, 0.3), sleep(3)),
 
   // Lessons 3-1 and 4-1: stream the sensors to the dashboard until the button is pressed
   'sensor-dashboard': program(dashboardStart(), waitButton()),

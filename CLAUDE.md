@@ -86,7 +86,9 @@ Use `<Callout>` for boxes: Docusaurus `:::` admonitions do not render on these s
   in 2-2 under "How Set speed works"; 2-1 owns effort vs speed.
 - `src/components/DriveSims.js`: `<DriveSim />`, Lesson 2-1's wheel sliders with
   a trail and a list of six moves to find; `<DriveSim arcade />`, the same with
-  Straight and Turn; `<StopAtWallSim />`, Lesson 3-1's stop program from the side
+  Straight and Turn; `<CircleSim />`, the same wheel sliders with three target
+  circles, a view that fits the whole circle and a list of the circles made so
+  far (targets are `CIRCLES` in `driveCore.js`); `<StopAtWallSim />`, Lesson 3-1's stop program from the side
   at three efforts, marking how far past the 28 cm line each run stops. The
   model is in `src/components/driveCore.js` and is an estimate; tune it once a
   Nano is measured.

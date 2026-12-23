@@ -2,7 +2,7 @@ import React from 'react';
 import {XrpNanoTop, NANO_FRONT} from './XrpNano';
 import {useVisible, useFrame} from './SensorSims';
 import {LS} from './lineFollowCore';
-import {newDrive, drive, moveName, MOVES, arcade, clamp, WALL, newWallRun, wallStep} from './driveCore';
+import {newDrive, drive, moveName, MOVES, arcade, clamp, WALL, newWallRun, wallStep, circleAcross, CIRCLES, circleMatch} from './driveCore';
 
 /**
  * Driving animations. The model is in driveCore.js.
@@ -12,6 +12,10 @@ import {newDrive, drive, moveName, MOVES, arcade, clamp, WALL, newWallRun, wallS
  *                          fills in as students make each one.
  *   <DriveSim arcade />    the same with Arcade's Straight and Turn, showing how the
  *                          two numbers become the two wheel efforts.
+ *   <CircleSim />          Lesson 2-1: the same two wheel sliders, but the Nano starts
+ *                          each try from the same spot and the view fits the whole
+ *                          circle. Three dashed circles to match, and a list of the
+ *                          circles made so far, biggest first.
  *   <StopAtWallSim />      Lesson 3-1: the same stop program at different efforts.
  *                          Each run leaves a mark, so students can compare where the
  *                          robot saw the wall and where it ended up.
@@ -25,7 +29,7 @@ const SIZE = LS.robotCm * K;
 const W = 680;
 const H = 280;
 
-const sign = (v) => (Math.abs(v) < 0.005 ? '0' : (v < 0 ? '−' : '') + Math.abs(v).toFixed(2).replace(/0$/, ''));
+const sign = (v) => (Math.abs(v) < 0.005 ? '0' : (v < 0 ? '−' : '') + Math.abs(v).toFixed(2).replace(/\.?0+$/, ''));
 
 // The wheel's push: an arrow along the robot's x, from the axle.
 function WheelArrow({y, effort}) {
@@ -180,6 +184,152 @@ export function DriveSim({arcade: isArcade = false}) {
             })}
           </div>
         )}
+      </div>
+    </figure>
+  );
+}
+
+/* ---------- Lesson 2-1: drive a circle ---------- */
+
+const CH = 320; // height of the drawing
+const PAD = 18; // cm of floor around the biggest circle: room for the robot
+const BIG = CIRCLES[CIRCLES.length - 1].across;
+// px per cm that fits a circle this far across, on one side of the start
+const fit = (across) => Math.min(CH / (across + PAD), (W / 2) / (across + PAD * 0.6));
+const cm = (d) => (d < 0.5 ? '0 cm' : `${d.toFixed(0)} cm`);
+
+export function CircleSim() {
+  const wrap = React.useRef(null);
+  const visible = useVisible(wrap);
+  const [left, setL] = React.useState(0);
+  const [right, setR] = React.useState(0);
+  const [tries, setTries] = React.useState([]);
+  const [matched, setMatched] = React.useState([false, false, false]);
+  const [, force] = React.useReducer((n) => n + 1, 0);
+  const fresh = (k = fit(BIG)) => ({r: newDrive(0, 0, Math.PI / 2), trail: [[0, 0]], k, half: false, lap: false});
+  const world = React.useRef(null);
+  if (!world.current) world.current = fresh();
+  const w = world.current;
+
+  const move = moveName(left, right);
+  const across = circleAcross(left, right);
+  const circling = move !== 'stopped' && Number.isFinite(across);
+  const straight = move === 'forward' || move === 'backward';
+  // which side of the start the circle is on
+  const side = circling && Math.sign(left + right) * Math.sign(right - left) < 0 ? 1 : -1;
+
+  // Every new pair of numbers starts again from the same spot.
+  const set = (l, r) => { world.current = fresh(world.current.k); setL(l); setR(r); };
+  const startOver = () => { world.current = fresh(); setL(0); setR(0); setTries([]); setMatched([false, false, false]); };
+
+  const wantK = Math.min(fit(BIG), circling ? fit(across) : Infinity);
+  const zooming = Math.abs(w.k - wantK) > 0.005;
+
+  useFrame(visible && (move !== 'stopped' || zooming), (dt) => {
+    const m = world.current;
+    m.k += (wantK - m.k) * Math.min(1, dt * 5);
+    if (move !== 'stopped') {
+      const n = Math.max(1, Math.ceil(dt * 250));
+      for (let i = 0; i < n; i++) drive(m.r, dt / n, left, right);
+      const last = m.trail[m.trail.length - 1];
+      if (!m.lap && Math.hypot(m.r.x - last[0], m.r.y - last[1]) > 0.6) m.trail.push([m.r.x, m.r.y]);
+      const turned = Math.abs(m.r.h - Math.PI / 2);
+      if (turned >= Math.PI && !m.half) m.half = true;
+      // A lap counts once the numbers have been left alone for a moment.
+      if (turned >= 2 * Math.PI && m.r.t > 1.5 && !m.lap && circling) {
+        m.lap = true;
+        setTries((t) => [...t.filter((x) => x.left !== left || x.right !== right).slice(-5), {left, right, across}]);
+        const hit = circleMatch(across);
+        if (hit >= 0) setMatched((d) => d.map((v, i) => v || i === hit));
+      }
+      // Straight ahead never comes back: once it's off the floor, go again.
+      if (straight && Math.abs(m.r.y) * m.k > CH / 2 + 30) world.current = fresh(m.k);
+    }
+    force();
+  });
+
+  const X = (x) => W / 2 + x * w.k;
+  const Y = (y) => CH / 2 + y * w.k;
+  const deg = (-w.r.h * 180) / Math.PI;
+  const grid = 10 * w.k; // a line every 10 cm
+  const lines = (len) => {
+    const n = Math.ceil(len / 2 / grid);
+    return Array.from({length: 2 * n + 1}, (_, i) => len / 2 + (i - n) * grid);
+  };
+  const size = LS.robotCm * w.k;
+  const textX = side < 0 ? W / 2 + 60 : 24;
+  const sized = circling && w.half;
+  const now = sized && w.lap ? circleMatch(across) : -1;
+  const say = move === 'stopped' ? 'Move a slider to drive'
+    : straight ? 'Straight: it never comes around'
+      : across < 0.5 ? 'Spinning in place' : 'Driving a circle';
+
+  return (
+    <figure className="sim driveSim circleSim" ref={wrap}>
+      <div className="sim__stage">
+        <svg viewBox={`0 0 ${W} ${CH}`} className="sim__svg" role="img"
+             aria-label="The Nano seen from above on a grid floor, with three dashed circles to match: 20, 34 and 76 centimeters across. All three pass through the robot's starting spot. Two sliders set the effort of each wheel. The robot drives the circle that those efforts make, and a line shows how far across it is. The closer the two efforts are to each other, the bigger the circle.">
+          <rect x="0" y="0" width={W} height={CH} fill="#fbfbf8" />
+          <g className="shapeSim__grid">
+            {lines(W).map((x) => <line key={`x${x.toFixed(2)}`} x1={x} x2={x} y1="0" y2={CH} />)}
+            {lines(CH).map((y) => <line key={`y${y.toFixed(2)}`} y1={y} y2={y} x1="0" x2={W} />)}
+          </g>
+          {CIRCLES.map((c, i) => (
+            <g key={c.name} className={'circleSim__target' + (matched[i] ? ' is-matched' : '')}>
+              <circle cx={X((side * c.across) / 2)} cy={Y(0)} r={(c.across / 2) * w.k} />
+              {(i === 2 || w.k > 2.6) && <text x={X((side * c.across) / 2)} y={Y(c.across / 2) - 8} textAnchor="middle">{c.name}</text>}
+            </g>
+          ))}
+          {w.trail.length > 1 && (
+            <polyline points={w.trail.concat(w.lap ? [w.trail[0]] : [[w.r.x, w.r.y]]).map((p) => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ')} className={'circleSim__trail' + (now >= 0 ? ' is-match' : '')} />
+          )}
+          {sized && across > 0.5 && (
+            <g className="circleSim__across">
+              <line x1={X(0)} x2={X(side * across)} y1={Y(0)} y2={Y(0)} />
+              <circle cx={X(0)} cy={Y(0)} r="4" />
+              <circle cx={X(side * across)} cy={Y(0)} r="4" />
+            </g>
+          )}
+          <g transform={`translate(${X(w.r.x).toFixed(2)} ${Y(w.r.y).toFixed(2)}) rotate(${deg.toFixed(2)}) scale(${(size / SIZE).toFixed(4)})`}>
+            <XrpNanoTop size={SIZE} />
+            <WheelArrow y={-SIZE * 0.72} effort={left} />
+            <WheelArrow y={SIZE * 0.72} effort={right} />
+          </g>
+          <text x={textX} y="40" className="sim__label">{say}</text>
+          {sized && <text x={textX} y="84" className="circleSim__big">{cm(across)}</text>}
+          {sized && <text x={textX} y="106" className="sim__small">across</text>}
+          {now >= 0 && <text x={textX} y="136" className="circleSim__hit">✓ Matches {CIRCLES[now].name.toLowerCase()}</text>}
+        </svg>
+      </div>
+      <div className="sim__panel">
+        <div className="sim__dash">
+          <div className="sim__dashTitle">Your circles, biggest first</div>
+          <table className="circleSim__tries">
+            <thead><tr><th scope="col">Left</th><th scope="col">Right</th><th scope="col">Across</th></tr></thead>
+            <tbody>
+              {tries.length === 0 && <tr><td colSpan="3" className="is-empty">Drive all the way around to add one.</td></tr>}
+              {[...tries].sort((p, q) => q.across - p.across).map((t) => (
+                <tr key={`${t.left}/${t.right}`} className={t.left === left && t.right === right ? 'is-now' : ''}>
+                  <td>{sign(t.left)}</td><td>{sign(t.right)}</td><td>{cm(t.across)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="sim__controls">
+          <Slider label="Left wheel" ends={['−1 back', 'forward 1']} value={left} onChange={(v) => set(v, right)} />
+          <Slider label="Right wheel" ends={['−1 back', 'forward 1']} value={right} onChange={(v) => set(left, v)} />
+          <div className="sim__buttons">
+            <button type="button" className="sim__btn" onClick={() => set(0, 0)}>■ Stop</button>
+            <button type="button" className="sim__btn sim__btn--quiet" onClick={startOver}>Start over</button>
+          </div>
+        </div>
+        <div className="driveSim__goals" aria-live="polite">
+          <strong>Match all three:</strong>
+          {CIRCLES.map((c, i) => (
+            <span key={c.name} className={'driveSim__goal' + (matched[i] ? ' is-found' : '')}>{matched[i] ? '✓' : '○'} {c.name}, {c.across} cm</span>
+          ))}
+        </div>
       </div>
     </figure>
   );

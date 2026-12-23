@@ -1607,6 +1607,22 @@ html[data-todos='on'] .navbar__item--todos { display: inline-block; }
 .driveSim__goals { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; font-size: 0.92rem; }
 .driveSim__goal { padding: 0.15rem 0.7rem; border-radius: 999px; border: 1px solid var(--ifm-color-emphasis-300); color: var(--ifm-color-emphasis-800); }
 .driveSim__goal.is-found { background: #10b981; border-color: #10b981; color: #06281d; font-weight: 700; }
+/* Drive a circle (CircleSim, Lesson 2-1) */
+.circleSim__target circle { fill: none; stroke: #7a8591; stroke-width: 2.5; stroke-dasharray: 7 6; }
+.circleSim__target text { font: 700 13px var(--ifm-font-family-base); fill: #4b5560; paint-order: stroke; stroke: #fbfbf8; stroke-width: 4px; }
+.circleSim__target.is-matched circle { stroke: #0b8f63; stroke-width: 3.5; stroke-dasharray: none; }
+.circleSim__target.is-matched text { fill: #08704d; }
+.circleSim__trail { fill: none; stroke: #d1182c; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; opacity: 0.75; }
+.circleSim__trail.is-match { stroke: #0b8f63; opacity: 1; }
+.circleSim__across line { stroke: #1f5f99; stroke-width: 2.5; }
+.circleSim__across circle { fill: #1f5f99; }
+.circleSim__big { font: 800 40px var(--ifm-font-family-base); fill: #1f5f99; }
+.circleSim__hit { font: 700 17px var(--ifm-font-family-base); fill: #08704d; }
+.circleSim__tries { display: table; width: 100%; margin: 0.35rem 0 0; border-collapse: collapse; font: 600 0.95rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.circleSim__tries tr, .circleSim__tries th, .circleSim__tries td { background: transparent; border: 0; padding: 0.05rem 0.4rem; color: inherit; text-align: right; }
+.circleSim__tries th { font: 600 0.85rem var(--ifm-font-family-base); color: #9fb0c2; }
+.circleSim__tries .is-empty { font: 600 0.88rem/1.4 var(--ifm-font-family-base); color: #9fb0c2; text-align: left; }
+.circleSim__tries .is-now td { background: #2b3745; }
 
 /* Where your files live (FilesSim, Lesson 1-3) */
 .filesSim__list { list-style: none; margin: 0.4rem 0 0; padding: 0; min-height: 4.2rem; font-weight: 600; }

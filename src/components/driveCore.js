@@ -54,6 +54,25 @@ export const MOVES = {
   'turn-right': 'Turning right very tightly',
 };
 
+/* ---------- Drive a circle: steady efforts make a circle ---------- */
+
+// How far across the circle is (cm), measured from the middle of the robot.
+// 0 = spinning in place, Infinity = straight. Only the ratio of the two efforts
+// matters: 0.3 and 0.5 make the same circle as 0.6 and 1.
+export function circleAcross(left, right) {
+  if (Math.abs(right - left) < 0.005) return Infinity;
+  return Math.abs((DRIVE.trackCm * (left + right)) / (right - left));
+}
+
+// The three circles to match in Lesson 2-1 (cm across). Each can be made with
+// the sliders' steps of 0.1. A try within 10% counts.
+export const CIRCLES = [
+  {name: 'Small', across: 20},
+  {name: 'Medium', across: 34},
+  {name: 'Large', across: 76},
+];
+export const circleMatch = (across) => CIRCLES.findIndex((c) => Math.abs(across - c.across) <= 0.1 * c.across);
+
 /* ---------- Stop at a wall: Repeat until Distance < limit, then Stop motors ---------- */
 
 export const WALL = {

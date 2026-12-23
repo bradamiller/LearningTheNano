@@ -16,7 +16,7 @@ switch (bottom-right) to preview the student view.
 </TeacherBanner>
 
 Your robot has two motors, one for each wheel, and no steering wheel. Today you
-drive those two motors yourself: forward, backward, spinning and curving.
+drive those two motors yourself: forward, backward, spinning and in circles.
 
 <Objectives>
 
@@ -24,6 +24,7 @@ By the end of this lesson you will be able to:
 
 - Predict how the robot moves from what each wheel is doing
 - Use **Set effort** to run the motors, from `-1` (full backward) to `1` (full forward)
+- Drive circles of different sizes
 - Explain why **effort** is not the same as **speed**
 - Steer with **Arcade**
 - Drive from a start zone and stop inside a target zone
@@ -32,11 +33,14 @@ By the end of this lesson you will be able to:
 
 <TeacherNote title="Pacing (about 50 min)">
 
-- **Teach (10 min):** predict the four clips, then the wheel sliders; the Set
-  effort block.
-- **Hands-on (15 min):** forward and back, spin in place, curve.
-- **Teach (10 min):** effort vs. speed; Arcade.
-- **Hands-on (15 min):** race to a zone, then the climb-further rungs.
+- **Teach (8 min):** predict the four clips; the Set effort block.
+- **Hands-on (7 min):** the wheel sliders, then match the three circles.
+- **Hands-on (15 min):** forward and back, spin in place, circle an object.
+- **Teach (8 min):** effort vs. speed; Arcade.
+- **Hands-on (12 min):** race to a zone, then the climb-further rungs.
+
+Short on time? Do the circles on screen only, or save circling an object for the
+end.
 
 </TeacherNote>
 
@@ -110,17 +114,56 @@ Now you're the driver. Move the sliders and watch the trail.
 
 <DriveSim />
 
+### Drive a circle
+
+If the wheels go forward at different efforts, the robot drives in a circle.
+
+**Predict:** the right wheel is at `0.5`. To make a **bigger** circle, should the
+left wheel be closer to `0.5`, or further from it?
+
+**Try it:** set both wheels and watch one lap. Can you match all three circles?
+
+<CircleSim />
+
+<Reveal title="What sets the size?" hint="match all three first">
+
+The **closer** the two wheels are to each other, the **bigger** the circle. When
+they match, the robot never turns, so it drives straight.
+
+Now try this: can you drive the medium circle **faster** without changing its
+size?
+
+</Reveal>
+
+<TeacherNote title="Circle numbers">
+
+| Circle | Left | Right | Faster |
+|---|---|---|---|
+| Small, 20 cm | 0.2 | 0.5 | 0.4 and 1 |
+| Medium, 34 cm | 0.3 | 0.5 | 0.6 and 1 |
+| Large, 76 cm | 0.4 | 0.5 | 0.8 and 1 |
+
+- Swap left and right to circle the other way. A few other pairs also match.
+- **Same size, faster:** double both numbers. The size depends on how the two
+  efforts **compare** (0.3 is to 0.5 as 0.6 is to 1), not on how far apart they
+  are. `0.1` and `0.2` make a much smaller circle than `0.9` and `1`.
+- **A real Nano's circles will be different sizes.** The animation uses an
+  estimated wheel spacing and wheels that go exactly as fast as their effort. A
+  real motor has friction, so low efforts are the furthest off. "Closer means
+  bigger" still holds.
+
+</TeacherNote>
+
+### Now with blocks
+
 Set effort **starts** the motors and goes straight on to the next block. The
 motors keep running until something stops them, so a **Sleep** lets them run for a
 while:
 
-<BlockProgram
-  blocks={[
-    {name: 'wait_for_button_press', note: 'wait until you press the robot\'s button'},
-    {name: 'set_effort', note: 'left 0.5, right 0.5: both wheels forward'},
-    {name: 'sleep', note: '2 seconds: the motors run the whole time'},
-  ]}
-  caption="Drive forward for 2 seconds. The motors stop when the program ends."
+<BlocklyView
+  program="effort-forward"
+  alt="Three blocks: Wait for button press; Set effort, Left 0.5, Right 0.5; Sleep 2."
+  caption="Press the button, and the robot drives forward for 2 seconds. The motors stop when the program ends."
 />
 
 Three things stop the motors:
@@ -155,14 +198,10 @@ make both wheels turn backward? Try them on the sliders first.
 
 <TeacherNote title="Answer: out and back">
 
-<BlockProgram
-  blocks={[
-    {name: 'wait_for_button_press'},
-    {name: 'set_effort', note: 'left 0.5, right 0.5: forward'},
-    {name: 'sleep', note: '2 seconds'},
-    {name: 'set_effort', note: 'left -0.5, right -0.5: backward'},
-    {name: 'sleep', note: '2 seconds'},
-  ]}
+<BlocklyView
+  program="effort-out-and-back"
+  alt="Five blocks: Wait for button press; Set effort, Left 0.5, Right 0.5; Sleep 2; Set effort, Left -0.5, Right -0.5; Sleep 2."
+  caption="Forward for 2 seconds, then backward for 2 seconds."
 />
 
 </TeacherNote>
@@ -170,14 +209,15 @@ make both wheels turn backward? Try them on the sliders first.
 **2. Spin in place.** Make the wheels go in opposite directions. Can you make it
 spin the other way? Can you find the Sleep that makes exactly one full turn?
 
-**3. Curve.** Keep both wheels going forward, but give one wheel more effort than
-the other. Which way does it curve? What makes the curve tighter?
+**3. Circle an object.** Put a cup on the floor and drive all the way around it
+without touching it. Then try something bigger, like a book or a box. Start with
+your numbers from the animation. Do they work on the real floor?
 
 **You've succeeded when:**
 
 - [ ] Your robot drove out and back
 - [ ] It spun in place both ways
-- [ ] It curved left and right, and you can say which wheel was faster each time
+- [ ] It drove around two objects of different sizes without touching them
 
 <TeacherNote title="Snags">
 
@@ -185,6 +225,10 @@ the other. Which way does it curve? What makes the curve tighter?
   has a Sleep. Without it, the program ends straight away and the motors stop.
 - **Out-and-back doesn't land on the start:** expected. Timed driving is never
   exact. This sets up the next section and Lesson 2-2.
+- **It bumps the object:** the circle is measured from the middle of the robot,
+  so it has to be wider than the object plus the robot. Start with the object
+  beside the slower wheel, not in front.
+- **Not quite all the way around, or too far:** change the Sleep, not the efforts.
 - **Very low efforts may not move the robot at all.** The motor needs a little
   push to get going.
 
@@ -260,13 +304,10 @@ the sliders and watch what it gives each wheel.
 
 <DriveSim arcade />
 
-<BlockProgram
-  blocks={[
-    {name: 'wait_for_button_press'},
-    {name: 'arcade', note: 'Straight 0.5, Turn 0.3: forward, curving left'},
-    {name: 'sleep', note: '3 seconds'},
-  ]}
-  caption="Forward, curving left, for 3 seconds."
+<BlocklyView
+  program="arcade-curve-left"
+  alt="Three blocks: Wait for button press; Arcade, Straight 0.5, Turn 0.3; Sleep 3."
+  caption="Straight 0.5 and Turn 0.3: forward, curving left, for 3 seconds."
 />
 
 <KnowledgeCheck
@@ -338,6 +379,7 @@ it, or which one broke it.
 ## Wrap-up
 
 - How does a two-wheeled robot turn?
+- How do you make the robot's circle bigger?
 - What effort makes a wheel go full backward?
 - What's the difference between effort and speed?
 - Why is stopping after a set time not exact?
@@ -346,6 +388,8 @@ it, or which one broke it.
 
 - **How does a two-wheeled robot turn?** By running its wheels at different
   speeds or in different directions.
+- **How do you make the robot's circle bigger?** Bring the two wheel efforts
+  closer together.
 - **What effort makes a wheel go full backward?** `-1`.
 - **What's the difference between effort and speed?** Effort is how hard the
   motor pushes; speed is how fast it actually goes.
@@ -358,7 +402,8 @@ it, or which one broke it.
 
 - The animations show the full-size XRP. Nano versions go in
   `static/img/lesson-2-1/` with the same file names.
-- Not yet checked on a real Nano: the lowest effort that still moves it, which
+- Not yet checked on a real Nano: the size of its circles, whether two objects fit
+  in the time, the lowest effort that still moves it, which
   way positive Turn bends in Arcade, and the speed range for Set speed.
 
 </TeacherNote>
