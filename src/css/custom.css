@@ -501,6 +501,12 @@ html[data-teacher='on'] .teacherToggle--teacher .teacherToggle__thumb { transfor
   font-weight: 600;
   white-space: nowrap;
 }
+/* On a phone a note goes under its block, so the page never scrolls sideways. */
+@media (max-width: 700px) {
+  .blockProgram__row { flex-wrap: wrap; }
+  .blockProgram__row, .blockProgram__block { max-width: 100%; }
+  .blockProgram__note { white-space: normal; padding: 0.1rem 0 0.6rem; }
+}
 
 /* ---------- Real-world / choice cards ---------- */
 .cardGrid {
@@ -1437,7 +1443,9 @@ html[data-todos='on'] .navbar__item--todos { display: inline-block; }
 
 /* ---------- Real Blockly programs (BlocklyView) ---------- */
 .blocklyView__card { padding: 0.2rem; }
-.blocklyView__scroll { overflow-x: auto; max-width: 100%; }
+/* overflow-y has to be set too: left alone, "auto" sideways turns it to auto,
+   and browsers with fixed scrollbars then draw one beside the blocks. */
+.blocklyView__scroll { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
 .blocklyView__host { display: block; }
 .blocklyView__host .blocklySvg { background: transparent !important; }
 .blocklyView__host .blocklyMainBackground { fill: #ffffff !important; stroke: none !important; }
