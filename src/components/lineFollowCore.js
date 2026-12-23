@@ -155,11 +155,16 @@ export function startPose(mode, track = TRACK, tapeCm = LS.tapeCm) {
 
 export function newRobot(mode, track = TRACK, tapeCm = LS.tapeCm) {
   const p = startPose(mode, track, tapeCm);
-  return {
+  const w = {
     ...p, vl: 0, vr: 0, el: 0, er: 0, t: 0, nextLoop: 0,
     error: 0, turn: 0, reading: {left: LS.white, right: LS.white},
     whiteTime: 0, lost: false, dist: 0,
   };
+  // Show what the sensors read where the robot starts, before it runs.
+  const r = readSensors(w, track, tapeCm, LS);
+  w.reading = {left: r.left, right: r.right};
+  w.error = controller(mode, w.reading, 1).error;
+  return w;
 }
 
 // Move the robot dt seconds. The program runs at DRIVE.loopHz; between runs

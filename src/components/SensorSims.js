@@ -52,6 +52,13 @@ export function useFrame(on, fn) {
   }, [on]);
 }
 
+// Where a pointer is in the drawing's own units. Uses the SVG's real transform,
+// so it stays right when the drawing is letterboxed to fit a short screen.
+export function svgX(svg, clientX) {
+  const m = svg.getScreenCTM();
+  return m ? (clientX - m.e) / m.a : 0;
+}
+
 // A small line graph of recent readings, like the dashboard's Graph view.
 export function Sparkline({series, min, max, threshold, colors, width = 220, height = 70}) {
   const n = 120;
@@ -138,8 +145,7 @@ export function RangefinderDashboardSim() {
 
   const boxX = RF.sensorX + cm * RF.scale;
   const toCm = (clientX) => {
-    const r = svg.current.getBoundingClientRect();
-    const x = ((clientX - r.left) / r.width) * 680;
+    const x = svgX(svg.current, clientX);
     return clamp(Math.round((x - RF.sensorX) / RF.scale), RF.min, RF.max);
   };
 
@@ -271,8 +277,7 @@ export function LineSensorDashboardSim() {
   });
 
   const toX = (clientX) => {
-    const r = svg.current.getBoundingClientRect();
-    return clamp(((clientX - r.left) / r.width) * 680, 120, 560);
+    return clamp(svgX(svg.current, clientX), 120, 560);
   };
   const size = LS.robotCm * LS.scale;
   const axleY = 130 + size * 0.22; // keeps the robot's body centred on the stage
@@ -523,12 +528,13 @@ export function SensorRoamSim({sensor = 'range'}) {
 
   const isRange = sensor === 'range';
   const valueText = isRange ? `${r.value.toFixed(1)}` : r.value.toFixed(4);
-  const untilText = isRange ? 'until Sonar distance < 28' : 'until Left reflectance > 0.5';
-  const ifText = isRange ? 'Sonar distance < 28' : 'Left reflectance > 0.5';
-  const lastStep = w.mode === 'random'
-    ? `turn a random 135° to 225°${w.lastTurn ? ` (this time: ${w.lastTurn}°)` : ''}`
-    : 'turn 180°';
-  const step = w.phase === 'drive' ? 1 : w.phase === 'turn' || w.phase === 'stopped' ? 2 : -1;
+  // What the robot is asking itself right now, and what it does about it. This
+  // is the idea of the program, not its blocks: students build those.
+  const question = isRange ? 'Closer than 28 cm?' : 'Darker than 0.5?';
+  const seen = w.phase === 'turn' || w.phase === 'stopped';
+  const doing = w.phase === 'idle' ? 'Waiting to start'
+    : w.phase === 'drive' ? 'Keep driving'
+      : w.phase === 'stopped' ? 'Stop' : `Turn ${w.lastTurn}°`;
   const deg = (-w.h * 180) / Math.PI;
 
   return (
@@ -563,7 +569,7 @@ export function SensorRoamSim({sensor = 'range'}) {
           )}
           <g transform={`translate(${w.x} ${w.y}) rotate(${deg})`}>
             {isRange ? (
-              <NanoTop size={size} eyes />
+              <g transform={`translate(${-size * 0.22} 0)`}><XrpNanoTop size={size} /></g>
             ) : (
               <g>
                 <XrpNanoTop size={size} />
@@ -574,7 +580,7 @@ export function SensorRoamSim({sensor = 'range'}) {
             )}
           </g>
           {w.phase === 'idle' && (
-            <text x="340" y={isRange ? 300 : 120} className="sim__label" textAnchor="middle">Pick a program below to run it</text>
+            <text x="340" y={isRange ? 215 : 120} className="sim__label" textAnchor="middle">Pick a program below to run it</text>
           )}
         </svg>
       </div>
@@ -591,19 +597,6 @@ export function SensorRoamSim({sensor = 'range'}) {
           <div className="sim__stat">Floor covered: <strong>{covered}%</strong>{w.turns ? ` · turns: ${w.turns}` : ''}</div>
         </div>
         <div className="sim__controls">
-          {w.mode === 'stop' || w.mode === null ? (
-            <ol className="sim__steps">
-              <li className={step === 1 ? 'is-on' : ''}>Drive forward</li>
-              <li className={step === 1 ? 'is-on' : ''}>Repeat {untilText}</li>
-              <li className={step === 2 ? 'is-on' : ''}>Stop motors</li>
-            </ol>
-          ) : (
-            <ul className="sim__steps sim__steps--loop">
-              <li>Repeat forever:</li>
-              <li className={step === 2 ? 'is-on' : ''}>if {ifText} → {lastStep}</li>
-              <li className={step === 1 ? 'is-on' : ''}>else → drive forward</li>
-            </ul>
-          )}
           <div className="sim__buttons">
             {Object.entries(MODES).map(([m, {label}]) => (
               <button key={m} type="button" className={'sim__btn' + (w.mode === m ? ' is-active' : '')} onClick={() => start(m)}>
@@ -616,6 +609,12 @@ export function SensorRoamSim({sensor = 'range'}) {
               {fast ? 'Normal speed' : 'Fast forward ×4'}
             </button>
             <button type="button" className="sim__btn sim__btn--quiet" onClick={reset}>Reset</button>
+          </div>
+          <div className="simAsk">
+            <span className="simAsk__q">{question}</span>
+            <span className={'simAsk__a' + (w.phase === 'drive' ? ' is-on' : '')}>No</span>
+            <span className={'simAsk__a simAsk__a--yes' + (seen ? ' is-on' : '')}>Yes</span>
+            <span className="simAsk__do">➜ {doing}</span>
           </div>
         </div>
       </div>

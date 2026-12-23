@@ -82,8 +82,16 @@ Use `<Callout>` for boxes: Docusaurus `:::` admonitions do not render on these s
   while one box per pulse lights up; distance and effort buttons show that
   effort changes the time, not where it stops. `<SpeedSim />` (same file): a
   side-view Nano drives over hills with Set effort 0.5 or Set speed 20 cm/s,
-  with an effort bar, pulses a second and a speed graph. Speeds are made up. Not on any page now:
-  Lesson 2-1 owns effort vs speed, and 2-2 only says how Set speed uses pulses.
+  with an effort bar, pulses a second and a speed graph. Speeds are made up. It is
+  in 2-2 under "How Set speed works"; 2-1 owns effort vs speed.
+- `src/components/DriveSims.js`: `<DriveSim />`, Lesson 2-1's wheel sliders with
+  a trail and a list of six moves to find; `<DriveSim arcade />`, the same with
+  Straight and Turn; `<StopAtWallSim />`, Lesson 3-1's stop program from the side
+  at three efforts, marking how far past the 28 cm line each run stops. The
+  model is in `src/components/driveCore.js` and is an estimate; tune it once a
+  Nano is measured.
+- `src/components/FilesSim.js`: `<FilesSim />`, Lesson 1-3's switches for signed
+  in or out and which robot, showing which files XRPCode lists.
 - `src/components/GyroSims.js`: `<GyroHeadingSim />`, the Lesson 2-3 animation of
   the gyro giving relative heading: the gyro's turn rate, the "+n°" amounts it
   adds at each check, and the running heading, with a dashed 0° line where the
@@ -107,13 +115,14 @@ Use `<Callout>` for boxes: Docusaurus `:::` admonitions do not render on these s
   gain slider and presets (0.01 stops short, 0.05 stops smoothly, 0.5 rocks).
   Its model (top speed 40 cm/s, motor lag 0.15 s, reading 0.1 s old, efforts
   under 0.12 don't move the robot) is an estimate; tune it once a Nano is
-  measured.
+  measured. `<DeadBandSim />` (same file): one wheel and an effort slider, to show
+  why a small gain stops short.
 - `src/components/XrpNano.js`: `<XrpNanoTop size={px} />`, the detailed top view
   of the Nano (teal frame, caster pods, wheels, cover, wire loops, rangefinder),
   drawn about the axle. ShapeSim, GyroSims, EncoderSim, StopSims and the 4-1 line
   sensor sims use it. The line sensors sit `LS.aheadOfAxle` (0.18 of the width) ahead of
-  the axle, `LS.gapCm` apart, from the 1-1 bottom-plate photo. The 3-1
-  rangefinder sims still use the simpler `NanoTop` in `SensorSims.js`, which
+  the axle, `LS.gapCm` apart, from the 1-1 bottom-plate photo. The
+  dashboard sims still use the simpler `NanoTop` in `SensorSims.js`, which
   places sensors from the body centre.
 - `<BlocklyView>` programs can hold a function definition and a main program
   (`programs(vars, ...stacks)` in `blockPrograms.js`); BlocklyView stacks them

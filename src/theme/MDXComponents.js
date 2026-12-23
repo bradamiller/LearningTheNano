@@ -14,7 +14,9 @@ import ShapeSim from '@site/src/components/ShapeSims';
 import EncoderSim, {WheelRollSim, StraightSim, SpeedSim} from '@site/src/components/EncoderSim';
 import GyroHeadingSim from '@site/src/components/GyroSims';
 import {LineErrorSim, LineFollowSim} from '@site/src/components/LineFollowSims';
-import ProportionalStopSim from '@site/src/components/StopSims';
+import ProportionalStopSim, {DeadBandSim} from '@site/src/components/StopSims';
+import {DriveSim, StopAtWallSim} from '@site/src/components/DriveSims';
+import FilesSim from '@site/src/components/FilesSim';
 import Callout from '@site/src/components/Callout';
 import OptionalExtension, {SideBySide} from '@site/src/components/OptionalExtension';
 import {
@@ -55,6 +57,10 @@ export default {
   LineErrorSim,
   LineFollowSim,
   ProportionalStopSim,
+  DeadBandSim,
+  DriveSim,
+  StopAtWallSim,
+  FilesSim,
   Reveal,
   Callout,
   OptionalExtension,

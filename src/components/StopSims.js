@@ -11,6 +11,9 @@ import {clamp, LS} from './lineFollowCore';
  *                             presets: too low stops short, about right stops
  *                             smoothly, too high overshoots and rocks back and forth.
  *
+ *   <DeadBandSim />           why a tiny effort doesn't move the robot: the push
+ *                             has to beat the grip that holds the wheel still.
+ *
  * The model is a guess until a Nano is measured: top speed 40 cm/s at effort 1,
  * the motors take about 0.15 s to change speed, the rangefinder's reading is about
  * 0.1 s old, and an effort smaller than 0.12 doesn't move the robot.
@@ -216,16 +219,20 @@ export function ProportionalStopSim({gains = [0.01, 0.05, 0.5], startGain = 0.05
             <EffortBar value={asked} />
             <span className="lfSim__num" style={{color: Math.abs(asked) < DEAD ? '#9aa5b1' : asked > 0 ? GO : BACK}}>{sign(asked, 2)}</span>
           </div>
+          <div className="lfSim__eq">{sign(error)} × {gainText(gain)} = {sign(error * gain, 2)}{Math.abs(error * gain) > 1 ? `, limited to ${sign(asked, 0)}` : ''}</div>
           <Sparkline series={[w.hist]} min={0} max={START} threshold={SETPOINT} colors={['#c4b5fd']} />
           <div className="sim__stat">Distance over time · dashed line: setpoint</div>
           {verdict && <div className={'shapeSim__verdict' + (verdict.ok ? ' is-ok' : '')}>{verdict.text}</div>}
         </div>
         <div className="sim__controls">
-          <ul className="sim__steps sim__steps--loop shapeSim__code">
-            <li>Repeat forever:</li>
-            <li className="shapeSim__in1">error = Distance − {SETPOINT}</li>
-            <li className="shapeSim__in1">Set effort  Left: error × {gainText(gain)}  Right: error × {gainText(gain)}</li>
-          </ul>
+          <div className="sim__buttons">
+            <button type="button" className={'sim__btn' + (running ? ' is-active' : '')} disabled={w.done}
+                    onClick={() => setRunning((r) => !r)}>{running ? '❚❚ Pause' : '▶ Run'}</button>
+            <button type="button" className="sim__btn sim__btn--quiet" onClick={reset}>Reset</button>
+            <button type="button" className="sim__btn sim__btn--quiet" onClick={() => setFast((f) => !f)}>
+              {fast ? 'Normal speed' : 'Fast forward ×4'}
+            </button>
+          </div>
           <label className="sim__slider">
             Gain: {gainText(gain)}
             <input type="range" min="0" max="100" value={toSlider(gain)} onChange={(e) => changeGain(toGain(Number(e.target.value)))} />
@@ -236,19 +243,84 @@ export function ProportionalStopSim({gains = [0.01, 0.05, 0.5], startGain = 0.05
                       onClick={() => changeGain(g)}>Gain {gainText(g)}</button>
             ))}
           </div>
-          <div className="sim__buttons">
-            <button type="button" className={'sim__btn' + (running ? ' is-active' : '')} disabled={w.done}
-                    onClick={() => setRunning((r) => !r)}>{running ? '❚❚ Pause' : '▶ Run'}</button>
-            <button type="button" className="sim__btn sim__btn--quiet" onClick={reset}>Reset</button>
-            <button type="button" className="sim__btn sim__btn--quiet" onClick={() => setFast((f) => !f)}>
-              {fast ? 'Normal speed' : 'Fast forward ×4'}
-            </button>
-          </div>
           <div className="lfSim__key">
             <span style={{color: GO}}>■ forward</span>
             <span style={{color: BACK}}>■ backward</span>
             <span style={{color: '#9aa5b1'}}>■ too small to move</span>
           </div>
+        </div>
+      </div>
+    </figure>
+  );
+}
+
+/* ---------- Why a tiny effort doesn't move the robot ---------- */
+
+export function DeadBandSim() {
+  const wrap = React.useRef(null);
+  const visible = useVisible(wrap);
+  const [effort, setEffort] = React.useState(0.05);
+  const [, force] = React.useReducer((n) => n + 1, 0);
+  const w = React.useRef({x: 0, v: 0}).current;
+  const moves = effort >= DEAD;
+  const target = moves ? TOP * effort : 0;
+
+  useFrame(visible && (moves || w.v > 0.1), (dt) => {
+    w.v += ((target - w.v) * dt) / LAG;
+    w.x += w.v * dt;
+    force();
+  });
+
+  const R = 62;
+  const cx = 300;
+  const cy = 112;
+  const floor = cy + R;
+  const px = (v) => v * 560; // arrow length for an effort
+  const push = px(effort);
+  const grip = Math.min(push, px(DEAD));
+  const spin = ((w.x / 5.5) * 180) / Math.PI / 2;
+  const mark = 46;
+  const off = (w.x * 9) % mark;
+  const arrow = (x1, x2, y, col) => {
+    const dir = Math.sign(x2 - x1) || 1;
+    if (Math.abs(x2 - x1) < 6) return null;
+    return (
+      <g>
+        <line x1={x1} x2={x2 - dir * 9} y1={y} y2={y} stroke={col} strokeWidth="8" />
+        <path d={`M ${x2} ${y} L ${x2 - dir * 14} ${y - 11} L ${x2 - dir * 14} ${y + 11} Z`} fill={col} />
+      </g>
+    );
+  };
+
+  return (
+    <figure className="sim" ref={wrap}>
+      <div className="sim__stage">
+        <svg viewBox="0 0 680 210" className="sim__svg" role="img"
+             aria-label="One wheel of the robot, seen from the side. A green arrow shows how hard the motor pushes. A gray arrow shows the grip of the gears and floor holding the wheel back. While the push is smaller than about 0.12 effort, the two match and the wheel stays still. Once the push is bigger than the grip, the wheel rolls.">
+          <rect x="0" y="0" width="680" height="210" className="sim__bg" />
+          <rect x="0" y={floor} width="680" height={210 - floor} className="sim__floor" />
+          {Array.from({length: 17}, (_, i) => (
+            <line key={i} x1={i * mark - off} x2={i * mark - off - 12} y1={floor + 4} y2={floor + 18} className="sim__tick" />
+          ))}
+          <g transform={`translate(${cx} ${cy}) rotate(${spin.toFixed(1)})`}>
+            <circle r={R - 5} fill="#e5e8eb" stroke="#2b2f33" strokeWidth="10" />
+            {[0, 60, 120].map((a) => <line key={a} x1={-R + 12} x2={R - 12} y1="0" y2="0" stroke="#6b7480" strokeWidth="7" transform={`rotate(${a})`} />)}
+            <circle cx={R - 5} cy="0" r="6" fill={AMBER} />
+            <circle r="10" fill="#2b2f33" />
+          </g>
+          {arrow(cx + R + 8, cx + R + 8 + push, cy, GO)}
+          {arrow(cx - R - 8, cx - R - 8 - grip, cy, '#6b7480')}
+          <text x={cx + R + 10} y={cy - 22} className="sim__label" fill="#0b7a55">push {effort.toFixed(2)}</text>
+          <text x={cx - R - 10} y={cy - 22} className="sim__label" textAnchor="end">holding back</text>
+          <text x="20" y="30" className="sim__label">{moves ? 'The push wins. The wheel rolls.' : effort === 0 ? 'No push.' : 'Motor on, wheel still.'}</text>
+        </svg>
+      </div>
+      <div className="sim__panel">
+        <div className="sim__controls">
+          <label className="sim__slider">
+            <span>Effort: <strong>{effort.toFixed(2)}</strong></span>
+            <input type="range" min="0" max="40" value={Math.round(effort * 100)} onChange={(e) => setEffort(Number(e.target.value) / 100)} />
+          </label>
         </div>
       </div>
     </figure>

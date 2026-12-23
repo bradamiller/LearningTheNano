@@ -44,6 +44,7 @@ Activities 1 and 2 are the required lesson. Climb further is optional.
 ## Left minus right
 
 Put the line **between** the sensors. Slide the robot and watch both readings.
+When is the error zero?
 
 <LineErrorSim sensors={2} />
 
@@ -54,18 +55,6 @@ Put the line **between** the sensors. Slide the robot and watch both readings.
 When both sensors read the same, the error is zero. So the setpoint is **0**.
 
 </Callout>
-
-<CardGrid>
-  <InfoCard tag="plus" title="Line under left">
-    Left big, Right small. Error **plus**. Steer **left**.
-  </InfoCard>
-  <InfoCard tag="zero" title="Line in the middle">
-    Both the same. Error **zero**. Drive **straight**.
-  </InfoCard>
-  <InfoCard tag="minus" title="Line under right">
-    Left small, Right big. Error **minus**. Steer **right**.
-  </InfoCard>
-</CardGrid>
 
 <KnowledgeCheck
   question="Left reads 0.85. Right reads 0.12. What is the error, and which way should the robot steer?"
@@ -98,8 +87,6 @@ each one.
   ride the **middle**.
 - **No 0.5 to measure:** left minus right is zero whenever both sensors see the
   same thing, whatever the tape or the board.
-- **Gains:** both follow the loop over a range of gains. Too low still drifts
-  off; too high still wiggles.
 
 </Reveal>
 
@@ -208,11 +195,20 @@ Try the same Straight on both.
 
 ## Wrap-up
 
-- What's the error with two sensors? (Left − Right.)
-- Why is the setpoint zero? (When the line is in the middle, both read the
-  same, and the difference is zero.)
-- One block changed from 4-2. Which one? (0.5 became Right reflectance.)
-- Where does each follower drive? (One sensor: the edge. Two: the middle.)
+- What's the error with two sensors?
+- Why is the setpoint zero?
+- One block changed from 4-2. Which one?
+- Where does each follower drive?
+
+<TeacherNote title="Wrap-up answers">
+
+- **What's the error with two sensors?** Left − Right.
+- **Why is the setpoint zero?** When the line is in the middle, both read the
+  same, and the difference is zero.
+- **One block changed from 4-2. Which one?** 0.5 became Right reflectance.
+- **Where does each follower drive?** One sensor: the edge. Two: the middle.
+
+</TeacherNote>
 
 <TeacherNote title="Not yet checked on a Nano">
 

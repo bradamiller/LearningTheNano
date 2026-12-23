@@ -59,17 +59,7 @@ watch the reading.
 
 <RangefinderDashboardSim />
 
-<CardGrid>
-  <InfoCard tag="Close" title="Short trip">
-    The echo comes back fast. Small number.
-  </InfoCard>
-  <InfoCard tag="Far" title="Long trip">
-    The echo takes longer. Big number.
-  </InfoCard>
-  <InfoCard tag="Nothing" title="No echo">
-    Nothing to bounce off, so no echo comes back. The robot reports 65535.
-  </InfoCard>
-</CardGrid>
+With nothing in range, no echo comes back at all, and the robot reports **65535**.
 
 <KnowledgeCheck
   question="The rangefinder suddenly reads 65535. What is most likely in front of the robot?"
@@ -127,17 +117,6 @@ Keep the robot plugged in (or connected by Bluetooth) and run the program. Then:
 - [ ] You found the closest and farthest distances it can read
 - [ ] You made it show 65535
 
-<KnowledgeCheck
-  question="Why use the dashboard instead of just watching the robot?"
-  options={[
-    {text: 'It makes the robot faster'},
-    {text: 'You see exactly what the robot senses, so you know what your program will see', correct: true},
-    {text: 'The robot cannot move while the dashboard is open'},
-    {text: 'It turns the rangefinder on'},
-  ]}
-  explanation="A program can only react to what the sensor reports. The dashboard shows you those same numbers."
-/>
-
 ## Stop before the wall
 
 To stop at a wall, the robot drives forward and keeps checking the distance. As
@@ -146,10 +125,13 @@ soon as the distance is small enough, it stops.
 **How close is close enough?** Use a sheet of 8.5 x 11 in paper as a measuring
 stick. The rangefinder reads in **centimeters**, and 11 in is about **28 cm**.
 
+This piece does the checking. What does the robot need to do **before** it, and
+what does it need to do **after** it?
+
 <BlocklyView
-  program="range-stop"
-  alt="Wait for button press. Set effort left 0.5 right 0.5. Repeat until Sonar distance (cm) is less than 28. Stop motors."
-  caption="Drive forward, keep checking, stop when the wall is closer than 28 cm."
+  program="range-until"
+  alt="Repeat until Sonar distance (cm) is less than 28, with nothing inside the loop."
+  caption="Keep checking until something is closer than 28 cm."
 />
 
 Find the new blocks in the toolbox:
@@ -162,6 +144,27 @@ Find the new blocks in the toolbox:
   *Sonar* is another name for the rangefinder.
 
 ### Activity 2 · Stop at 11 inches
+
+Build your program around the Repeat until piece. Start it with **Wait for
+button**, as always.
+
+<Reveal title="Hint: it never moves, or it never stops" hint="if that happens">
+
+- **Never moves:** the motors have to be running **before** the robot starts
+  checking.
+- **Never stops:** Repeat until only waits. What block turns the motors off
+  afterward?
+
+</Reveal>
+
+<TeacherNote title="Answer: stop before the wall">
+
+<BlocklyView
+  program="range-stop"
+  alt="Wait for button press. Set effort left 0.5 right 0.5. Repeat until Sonar distance (cm) is less than 28. Stop motors."
+/>
+
+</TeacherNote>
 
 Lay the paper on the floor with its long side touching the wall, pointing out
 into the room. Start the robot about 1 m (3 ft) back, facing the wall.
@@ -178,6 +181,17 @@ partner. We'll come back to this problem soon.
 
 </Callout>
 
+Tried it on the robot? Now watch the same thing from the side, at three efforts.
+
+<StopAtWallSim />
+
+<Reveal title="Why does a faster robot stop closer to the wall?" hint="talk it over first">
+
+Checking the distance and stopping the motors both take a moment, and the robot
+keeps rolling. A faster robot covers more floor in that moment.
+
+</Reveal>
+
 <KnowledgeCheck
   question="Your robot stops 40 cm from the wall instead of 28 cm. What should you change?"
   options={[
@@ -191,23 +205,19 @@ partner. We'll come back to this problem soon.
 
 ## Turn around and keep going
 
-Stopping is safe, but a bit dull. Now the robot keeps driving, and **every
-time** it gets close to a wall, it turns around. The program checks over and
-over, forever, and makes a choice each time:
+Now the robot keeps driving, and **every time** it gets close to a wall, it turns
+around. It asks one question over and over: *is the wall close?* Press **Turn
+around** and watch the question and the answer change.
 
-<CardGrid>
-  <InfoCard tag="If" title="Wall close?">
-    Turn around 180°.
-  </InfoCard>
-  <InfoCard tag="Else" title="Path clear?">
-    Keep driving forward.
-  </InfoCard>
-</CardGrid>
+<SensorRoamSim sensor="range" />
+
+An **if / else** block makes that choice. One slot is for *yes*, the other for
+*no*.
 
 <BlocklyView
-  program="range-turn-around"
-  alt="Wait for button press. Repeat while true: if Sonar distance (cm) is less than 28, Turn 180 degrees with effort 0.5; else Set effort left 0.5 right 0.5."
-  caption="Repeat forever. If the wall is close, turn around. Else, drive."
+  program="range-choose"
+  alt="An if / else block. The if condition is Sonar distance (cm) is less than 28. The do slot and the else slot are both empty."
+  caption="What goes in each slot?"
 />
 
 The **if** block <Block name="if_do" /> is in **Logic**. Press its gear to add an
@@ -215,15 +225,28 @@ The **if** block <Block name="if_do" /> is in **Logic**. Press its gear to add a
 
 ### Activity 3 · Bounce between walls
 
-Run it in a hallway, between two boxes, or on the field with its walls on.
+Fill in the two slots and put the whole thing inside **Repeat while true**. Run it
+in a hallway, between two boxes, or on the field with its walls on.
+
+<Reveal title="Hint: it turns once, or never drives off" hint="if that happens">
+
+- **Yes slot:** a **Turn** of 180°.
+- **No slot:** the block that starts both motors going forward.
+- **Turns only once:** is the if block **inside** the loop?
+
+</Reveal>
+
+<TeacherNote title="Answer: turn around and keep going">
+
+<BlocklyView
+  program="range-turn-around"
+  alt="Wait for button press. Repeat while true: if Sonar distance (cm) is less than 28, Turn 180 degrees with effort 0.5; else Set effort left 0.5 right 0.5."
+/>
+
+</TeacherNote>
 
 **You've succeeded when** your robot turns around at three walls in a row
 without touching any.
-
-Now press **Turn around** below and watch the trail it leaves. Then try **Random
-turns** and compare how much of the floor each one covers.
-
-<SensorRoamSim sensor="range" />
 
 <KnowledgeCheck
   question="With an exact 180° turn, the robot drives back and forth on the same line forever. Why?"
@@ -238,19 +261,31 @@ turns** and compare how much of the floor each one covers.
 
 ## Random turns: explore the room
 
-To explore, the robot turns **about** 180°, but a different amount each time:
-anywhere from 135° to 225°. That's 180°, give or take 45°.
+To explore, the robot turns **about** 180°, but a different amount each time: 180°,
+give or take 45°. In the animation above, press **Random turns** and compare how
+much of the floor each one covers.
+
+The **random integer** block <Block name="random" /> is in **Math**. It picks a
+new number, between the two you give it, every time the loop comes round.
+
+### Activity 4 · Let it roam
+
+Change one thing in your program: the number of degrees in **Turn**.
+
+<Reveal title="Hint: which two numbers?" hint="if you're stuck">
+
+What is 45 less than 180? What is 45 more?
+
+</Reveal>
+
+<TeacherNote title="Answer: random turns">
 
 <BlocklyView
   program="range-random"
-  alt="The same program, but the Turn block's degrees is a random integer from 135 to 225."
-  caption="The only change: turn a random integer from 135 to 225 degrees."
+  alt="The turn-around program, but the Turn block's degrees is a random integer from 135 to 225."
 />
 
-The **random integer** block <Block name="random" /> is in **Math**. It picks a
-new number every time the loop comes round.
-
-### Activity 4 · Let it roam
+</TeacherNote>
 
 Run it in a hallway or on the walled field. Watch where it goes in one minute,
 then compare with the exact 180° program.
@@ -272,10 +307,8 @@ then compare with the exact 180° program.
 
 <Callout kind="note" title="Coming next · Stop smoothly with proportional control">
 
-Real robots don't slam on the brakes. They slow down as they get close: far from
-the wall, fast; near the wall, slow; at the mark, stopped. That's called
-**proportional control**. In Lesson 3-2 you'll try different **gains** and see
-which one stops best.
+What if the robot slowed down by itself as the wall got close? That's
+**proportional control**, in Lesson 3-2.
 
 </Callout>
 
@@ -307,12 +340,24 @@ which one stops best.
 
 ## Wrap-up
 
-- How does the rangefinder measure distance? (It times a sound echo.)
-- What does 65535 mean? (No echo came back.)
-- Why is 11 in written as 28 in the program? (The rangefinder reads centimeters.)
-- What does if / else let the robot do? (Choose: turn around when the wall is
-  close, else keep driving.)
-- Why add a random turn? (So the robot explores instead of repeating one path.)
+- How does the rangefinder measure distance?
+- What does 65535 mean?
+- Why is 11 in written as 28 in the program?
+- What does if / else let the robot do?
+- Why add a random turn?
+
+<TeacherNote title="Wrap-up answers">
+
+- **How does the rangefinder measure distance?** It times a sound echo.
+- **What does 65535 mean?** No echo came back.
+- **Why is 11 in written as 28 in the program?** The rangefinder reads
+  centimeters.
+- **What does if / else let the robot do?** Choose: turn around when the wall is
+  close, else keep driving.
+- **Why add a random turn?** So the robot explores instead of repeating one
+  path.
+
+</TeacherNote>
 
 <TeacherNote title="Not yet checked on a Nano">
 

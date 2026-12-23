@@ -134,6 +134,9 @@ const PROGRAMS = {
   'sensor-dashboard': program(dashboardStart(), waitButton()),
 
   // Lesson 3-1: the rangefinder ladder
+  // Pieces students build from; the finished programs below are for teachers.
+  'range-until': program(repeatUntil(nearWall)),
+  'range-choose': program(ifElse(nearWall, [], [])),
   'range-stop': program(waitButton(), setEffort(0.5, 0.5), repeatUntil(nearWall), stopMotors()),
   'range-turn-around': program(
     waitButton(),

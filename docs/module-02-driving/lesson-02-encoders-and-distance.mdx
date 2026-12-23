@@ -7,7 +7,7 @@ sidebar_position: 2
 <LessonHeader
   eyebrow="Module 2 · Driving"
   title="Lesson 2-2 · Encoders and Distance"
-  meta={['Blockly first, Python optional', 'In progress']}
+  meta={['About 50 min', 'Blockly first, Python optional', 'Field: a clear floor, a ruler and a taped box']}
 />
 
 <TeacherBanner>
@@ -15,33 +15,40 @@ Teacher mode is on. Gray boxes and this banner are visible only to you. Flip the
 switch (bottom-right) to preview the student view.
 </TeacherBanner>
 
-<Callout kind="note" title="Still being written">
+In Lesson 2-1 the robot drove for a set **time**, so it went a different distance on
+carpet or with a tired battery. It had no way to tell how far it had gone. Today
+it measures for itself, by counting its wheel turns.
 
-How encoders work, driving a set distance and how Set speed works are ready. The rest
-of this lesson is its plan from the course concept.
+<Objectives>
 
-</Callout>
+By the end of this lesson you will be able to:
 
-In Lesson 2-1 the robot drove for a set time, so it went a different distance on
-carpet or with a tired battery. It had no way to tell how far it had gone.
-**Encoders** fix that. They watch the wheels and measure:
+- Explain how an **encoder** counts wheel turns
+- Turn wheel turns into distance
+- Drive an exact distance with the **Straight** block, and check it with a ruler
+- Say how the robot holds a steady speed
 
-- **How far** each wheel has turned, so the robot knows the **distance it drove**.
-- **How fast** each wheel is turning, so the robot knows **its own speed**.
+</Objectives>
+
+<TeacherNote title="Pacing (about 50 min)">
+
+- **Teach (10 min):** the encoder animation; turns to distance.
+- **Hands-on (5 min):** Activity 1, measure a wheel.
+- **Teach (5 min):** the Straight animation at two efforts.
+- **Hands-on (20 min):** Activities 2 and 3, hit the mark, then park in the box.
+- **Teach (5 min):** the hill animation for Set speed.
+- **Wrap-up (5 min):** questions; put robots away.
+
+This plan has not yet been timed with a class.
+
+</TeacherNote>
 
 ## How an encoder works
 
-An **encoder** counts how far a wheel has turned. Count the turns, and you know
-how far the robot drove.
-
-Inside it, a **disk with slots** spins with the wheel. A small **light** shines
-at the disk, and a **light sensor** sits on the other side.
-
-- A slot passes the light: light gets through, the sensor turns **on**.
-- The solid disk passes: the light is blocked, the sensor turns **off**.
-
-So each slot sends one quick on-off, a **pulse**, down a wire to the robot's
-brain, which counts them.
+A **disk with slots** spins with the wheel. A small **light** shines at the disk,
+and a **light sensor** sits on the other side. Each slot that passes lets the
+light through for a moment. That quick on-off is a **pulse**, and the robot's
+brain counts them.
 
 <EncoderSim />
 
@@ -50,28 +57,14 @@ full turn of the wheel send?
 
 <Reveal title="Check your answer">
 
-12, one for each slot. Two turns send 24, half a turn sends 6.
+12, one for each slot.
 
 </Reveal>
 
-<CardGrid>
-  <InfoCard tag="How many" title="Count the pulses">
-    More pulses, more turning.
-  </InfoCard>
-  <InfoCard tag="How fast" title="Time the pulses">
-    Pulses closer together, a faster wheel.
-  </InfoCard>
-  <InfoCard tag="How far" title="Turns to distance">
-    Each wheel turn rolls the robot one wheel circumference.
-  </InfoCard>
-</CardGrid>
-
 ### Turns to distance
 
-A wheel's **circumference** is the distance around its tire.
-
-In one turn, the wheel lays its whole tire flat along the floor. So **one turn
-moves the robot one circumference**.
+A wheel's **circumference** is the distance around its tire. Roll the wheel one
+turn and watch the tire lay itself out along the floor.
 
 <WheelRollSim />
 
@@ -79,12 +72,15 @@ moves the robot one circumference**.
 
 **distance = wheel turns × circumference**
 
-The Nano's wheel is about 11 cm around, so 3 turns is about 33 cm.
-
 </Callout>
 
-**Measure it yourself:** wrap a strip of paper around a wheel, mark where it
-overlaps, then unroll it and measure. That length is the circumference.
+### Activity 1 · Measure your wheel
+
+Wrap a strip of paper around a wheel, mark where it overlaps, then unroll it and
+measure. That length is the circumference.
+
+**You've succeeded when** you can say how far your robot goes in one turn of its
+wheels, and in ten.
 
 <KnowledgeCheck
   question="The disk has 12 slots. The brain counted 36 pulses. How many times did the wheel turn?"
@@ -130,17 +126,8 @@ stop.
 
 <Block name="straight_cm30" />
 
-<CardGrid>
-  <InfoCard tag="1" title="cm to pulses">
-    30 cm is about 2.7 wheel turns. The robot works out how many pulses that is.
-  </InfoCard>
-  <InfoCard tag="2" title="Drive and count">
-    The motors run. The brain counts every pulse.
-  </InfoCard>
-  <InfoCard tag="3" title="Stop at the count">
-    Enough pulses? The robot slows and stops.
-  </InfoCard>
-</CardGrid>
+It works out how many pulses that distance is, drives while it counts them, and
+stops at the count.
 
 <StraightSim />
 
@@ -154,12 +141,6 @@ because the robot counts the same number of pulses.
 
 </Reveal>
 
-<Callout kind="tip" title="Two numbers, two jobs">
-
-**cm** says how far. **Effort** says how hard the motors push.
-
-</Callout>
-
 <KnowledgeCheck
   question="You change Effort from 0.5 to 0.8 and keep cm at 30. What happens?"
   options={[
@@ -171,14 +152,78 @@ because the robot counts the same number of pulses.
   explanation="Effort changes how fast. The robot still counts pulses until it reaches 30 cm."
 />
 
+### Activity 2 · Hit the mark
+
+1. **Guess.** Put a strip of tape somewhere on the floor ahead of the robot. No
+   ruler yet. Choose the cm for one **Straight** block, run it, and change the
+   number until the robot's front stops on the tape. Count your tries.
+2. **Measure.** Move the tape. This time measure the distance first, then type
+   it in. How many tries now?
+3. **Check.** Drive 50 cm three times and measure each run with a ruler. Is it
+   always the same? How far off is it?
+
+**You've succeeded when:**
+
+- [ ] Your robot stopped on the tape by guessing, and again by measuring
+- [ ] You wrote down how far off your three 50 cm runs were
+
+### Activity 3 · Park in the box
+
+Tape a box on the floor a little bigger than your robot, about 60 cm away. Park
+with the whole robot inside it. This is what parking in a scoring zone takes in
+the game.
+
+<Reveal title="Hint: how far is it, really?" hint="if you stop short or go past">
+
+Measure from the robot's **front** to where you want its front to end up, not to
+the near edge of the box.
+
+</Reveal>
+
+**You've succeeded when** the whole robot is inside the box, three runs in a row.
+
+### Climb further
+
+- **Race it.** Raise the effort. How high can you go and still park inside?
+- **Out again.** Park, wait 2 seconds, then back out to where you started.
+- **Around the corner.** Put the box where the robot has to turn to reach it.
+
+<TeacherNote title="Running the activities">
+
+- **What they should notice:** guessing takes several tries, measuring takes one
+  or two. That's the point of a robot that measures distance.
+- **Runs are a little off:** expected. Wheels slip, and the circumference in the
+  library may not match your wheel exactly. If every run is off by the same
+  amount, compare the group's paper-strip length with 11 cm.
+- **Always too short or too long:** check that students start from the same spot
+  and measure front to front.
+- **Out again:** a Straight block with a minus number of cm drives backward.
+- **More support:** start with a tape strip 30 cm away. **More challenge:** the
+  climb-further rungs.
+
+</TeacherNote>
+
 ## How Set speed works
 
 In [Lesson 2-1](./lesson-01-motors-and-effort#effort-is-not-speed) the
-**Set speed** block <Block name="set_speed" /> held a speed, even up a hill.
-Encoders are how: the brain counts the pulses **each second**, over and over.
+**Set speed** block <Block name="set_speed" /> held a speed, even up a hill. Now you
+can see how: the brain counts the pulses **each second**, over and over.
 
-- **Too few pulses:** more effort.
-- **Too many pulses:** less effort.
+Run **Set effort** over the hill first, then **Set speed**. Watch the red effort
+bar and the pulses.
+
+<SpeedSim />
+
+<KnowledgeCheck
+  question="The robot is holding 20 cm a second and starts up a hill. The pulses each second begin to drop. What does the brain do?"
+  options={[
+    {text: 'Nothing, the pulses always drop on a hill'},
+    {text: 'Gives the motors more effort until the pulses are back up', correct: true},
+    {text: 'Gives the motors less effort'},
+    {text: 'Stops and starts counting again'},
+  ]}
+  explanation="Fewer pulses each second means a slower wheel, so it pushes harder. Going down, it does the opposite."
+/>
 
 <TeacherNote title="What the blocks do inside">
 
@@ -198,16 +243,34 @@ on a real robot before giving students a number.
 
 </TeacherNote>
 
-## Big idea
+## Wrap-up
 
-Encoders count wheel turns, so the robot can measure distance and speed.
+- What does an encoder count?
+- How does the robot turn that into distance?
+- Why does Straight stop at the same place at any effort?
+- How does Set speed notice a hill?
 
-## Hands-on ladder
+<TeacherNote title="Wrap-up answers">
 
-Every class does the first rung, and each group climbs as far as it can.
+- **What does an encoder count?** Pulses, one for each slot that passes, so it
+  knows how far the wheel has turned.
+- **How does the robot turn that into distance?** Wheel turns × circumference.
+- **Why does Straight stop at the same place at any effort?** It counts the same
+  number of pulses each time.
+- **How does Set speed notice a hill?** The pulses each second drop, so it
+  pushes harder.
 
-1. Drive and adjust by trial.
-2. Drive a set distance and check it with a ruler.
-3. Park inside a box on the mat.
+</TeacherNote>
 
-**Game mission it unlocks:** Park in a scoring zone
+<TeacherNote title="Not yet checked on a Nano">
+
+- How close a production Nano gets to 50 cm, and how much three runs differ.
+- That a minus number in Straight drives backward on the Nano.
+- Whether a 60 cm run and the box fit your floor or field tiles.
+
+</TeacherNote>
+
+## Resources
+
+- [XRPCode](https://xrpcode.wpi.edu)
+- [XRP User Guide](https://xrpusersguide.readthedocs.io/)

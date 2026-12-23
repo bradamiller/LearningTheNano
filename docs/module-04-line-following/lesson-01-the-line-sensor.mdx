@@ -112,74 +112,72 @@ halfway number. That's the reason for writing both down.
 
 ## Stop at the line
 
-This is the stop program from Lesson 3-1 with one change: instead of checking
-the distance, the robot checks the **left line sensor**, and it stops when the
-reading is **more than** 0.5, meaning dark.
+Your stop program from Lesson 3-1 repeats until **Sonar distance &lt; 28**. Keep the
+program, and change only that condition. Use the **Left reflectance** block
+<Block name="reflectance" />, which is with the rangefinder block in the robot's
+sensor blocks.
 
-<BlocklyView
-  program="line-stop"
-  alt="Wait for button press. Set effort left 0.5 right 0.5. Repeat until Left reflectance is greater than 0.5. Stop motors."
-  caption="Drive forward until the left sensor sees the dark line, then stop."
+<KnowledgeCheck
+  question="Near a wall, the distance gets smaller. What does the reading do when the sensor reaches the tape, and so which condition stops the robot there?"
+  options={[
+    {text: 'It gets smaller: Left reflectance < 0.5'},
+    {text: 'It gets bigger: Left reflectance > 0.5', correct: true},
+    {text: 'It stays the same: Left reflectance = 0.5'},
+  ]}
+  explanation="Dark tape gives a big number. So the robot keeps going until the reading is more than halfway, 0.5."
 />
-
-<CardGrid>
-  <InfoCard tag="3-1" title="Rangefinder">
-    Repeat until distance **&lt;** 28
-  </InfoCard>
-  <InfoCard tag="4-1" title="Line sensor">
-    Repeat until left reflectance **&gt;** 0.5
-  </InfoCard>
-</CardGrid>
-
-The **Left reflectance** block <Block name="reflectance" /> is with the
-rangefinder block in the robot's sensor blocks.
 
 ### Activity 2 · Stop at the line
 
 Put the robot inside your circle of tape, facing the edge, and run it.
 
+<TeacherNote title="Answer: stop at the line">
+
+<BlocklyView
+  program="line-stop"
+  alt="Wait for button press. Set effort left 0.5 right 0.5. Repeat until Left reflectance is greater than 0.5. Stop motors."
+/>
+
+</TeacherNote>
+
 **You've succeeded when** the robot stops with its front just over the tape,
 three runs in a row, from different starting spots.
 
-<KnowledgeCheck
-  question="Why does the line program use greater than (>) when the rangefinder program used less than (<)?"
-  options={[
-    {text: 'It doesn\'t matter which you use'},
-    {text: 'The wall gets closer (smaller number), but the line gets darker (bigger number)', correct: true},
-    {text: 'The line sensor counts backward'},
-    {text: 'Greater than is faster'},
-  ]}
-  explanation="Ask what the number does when the robot arrives. Distance drops as it nears the wall; darkness rises as it reaches the tape."
-/>
-
 ## Stay inside the circle
 
-Now copy your turn-around program from Lesson 3-1 and swap in the line sensor.
-The robot drives across the circle, sees the edge, and turns around. Then make
-the turn random, 135° to 225°, so it wanders the whole circle.
-
-<BlocklyView
-  program="line-turn-around"
-  alt="Wait for button press. Repeat while true: if Left reflectance is greater than 0.5, Turn 180 degrees with effort 0.5; else Set effort left 0.5 right 0.5."
-  caption="Repeat forever. If the left sensor sees the line, turn around. Else, drive."
-/>
-
-<BlocklyView
-  program="line-random"
-  alt="The same program, but the Turn block's degrees is a random integer from 135 to 225."
-  caption="Random turns between 135° and 225°, so the robot explores the whole circle."
-/>
-
+Your two roaming programs from Lesson 3-1 work here too, with the same one change.
 Press **Turn around**, then **Random turns**, and compare the trails.
 
 <SensorRoamSim sensor="line" />
 
 ### Activity 3 · Turn around at the edge
 
+Copy your turn-around program from 3-1 and swap in the line sensor's condition.
+
+<TeacherNote title="Answer: turn around at the edge">
+
+<BlocklyView
+  program="line-turn-around"
+  alt="Wait for button press. Repeat while true: if Left reflectance is greater than 0.5, Turn 180 degrees with effort 0.5; else Set effort left 0.5 right 0.5."
+/>
+
+</TeacherNote>
+
 **You've succeeded when** your robot turns around at the edge five times in a
 row without leaving the circle.
 
 ### Activity 4 · Wander the circle
+
+Now make the turn random, 180° give or take 45°, as you did in 3-1.
+
+<TeacherNote title="Answer: random turns">
+
+<BlocklyView
+  program="line-random"
+  alt="The turn-around program, but the Turn block's degrees is a random integer from 135 to 225."
+/>
+
+</TeacherNote>
 
 **You've succeeded when:**
 
@@ -207,13 +205,12 @@ row without leaving the circle.
 - **Robot sumo.** Two robots in one circle, both running their wander program.
   A robot that leaves the circle, or gets pushed out, loses the round.
 
-<OptionalExtension title="Coming next · Follow the line" gate="This is Lesson 4-2.">
+<Callout kind="note" title="Coming next · Follow the line">
 
-Instead of turning away from the line, the robot can drive **along** it, using
-the same left and right readings to steer. That's line following, and it's how
-your robot will find its way around the field in the final game.
+Instead of turning away from the line, the robot can drive **along** it. That's
+Lesson 4-2.
 
-</OptionalExtension>
+</Callout>
 
 <TeacherNote title="Snags">
 
@@ -243,14 +240,23 @@ your robot will find its way around the field in the final game.
 
 ## Wrap-up
 
-- How does the line sensor tell light from dark? (It shines light down and
-  measures how much bounces back.)
-- Is white a big number or a small one? (Small. Black is big.)
-- What did you change from the rangefinder programs? (The sensor block, and
-  less than became greater than.)
-- Why do random turns keep the robot in the circle better than you might
-  expect? (Every crossing goes a new way, but every turn still points it back
-  inside.)
+- How does the line sensor tell light from dark?
+- Is white a big number or a small one?
+- What did you change from the rangefinder programs?
+- Why do random turns keep the robot in the circle better than you might expect?
+
+<TeacherNote title="Wrap-up answers">
+
+- **How does the line sensor tell light from dark?** It shines light down and
+  measures how much bounces back.
+- **Is white a big number or a small one?** Small. Black is big.
+- **What did you change from the rangefinder programs?** The sensor block, and
+  less than became greater than.
+- **Why do random turns keep the robot in the circle better than you might
+  expect?** Every crossing goes a new way, but every turn still points it back
+  inside.
+
+</TeacherNote>
 
 <TeacherNote title="Not yet checked on a Nano">
 

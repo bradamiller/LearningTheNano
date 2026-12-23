@@ -15,11 +15,9 @@ Teacher mode is on. Gray boxes and this banner are visible only to you. Flip the
 switch (bottom-right) to preview the student view.
 </TeacherBanner>
 
-In Lesson 1-3 you made the robot light its LED. Today it moves. Your job is to
-make the Nano drive a **square** and finish right back where it started, facing
-the way it began. You'll build the program one block at a time, and along the
-way you'll find a shortcut programmers use every day. Then you'll take on a
-triangle, which is trickier than it looks.
+Today your robot moves. Make it drive a **square** and finish right where it
+started, facing the way it began. Then try a triangle, which is trickier than it
+looks.
 
 <Objectives>
 
@@ -111,8 +109,8 @@ now the blocks are "drive this far" and "turn this much".
 
 ## Activity · Build up to a square
 
-Three steps, each a small change to the program you already have. **Run the
-robot after every step.** Watching what it really does is the point.
+Three steps, each a small change to your program. **Run the robot after every
+step.**
 
 ### Step 1 · Drive straight
 
@@ -178,19 +176,15 @@ After Step 2, ask: *What would you add to drive a second side?* Don't answer it.
 
 ### Step 3 · Make a square
 
-Now the real challenge: change your program so the robot drives a **whole
-square** and ends back on its start mark, facing the way it started.
-
-You already know everything you need. Try something, run it, look, fix it, run
-it again. A first try that comes out as an L or an open box is fine: it tells
-you what to change.
+Now make the robot drive a **whole square**. Try something, run it, look, fix it,
+run it again. An L or an open box on the first try is fine: it tells you what to
+change.
 
 **You've succeeded when** the robot stops on its start mark, **facing the same
 way it started**.
 
-Want to test an idea before you run the robot? Here are some programs other
-students tried. **Predict** where each one stops and which way it faces, then
-press it and watch.
+Here are some programs other students tried. **Predict** where each one stops and
+which way it faces, then press it and watch.
 
 <ShapeSim
   variant="free"
@@ -235,23 +229,11 @@ Once your square works, look at your program:
 
 </TeacherNote>
 
-<KnowledgeCheck
-  question="In the eight-block square, what repeats, and how many times?"
-  options={[
-    {text: 'The Straight block, eight times'},
-    {text: 'Straight then Turn, four times', correct: true},
-    {text: 'The Turn block, eight times'},
-    {text: 'Nothing repeats'},
-  ]}
-  explanation="Drive a side, turn a corner. That pair happens four times, once for each side."
-/>
-
 ## Activity · Find a block that repeats
 
-You wrote the same two blocks four times. A shape with 12 sides would take 24
-blocks. There's a better way: one block **repeats whatever you put inside it**.
-Go find it, and use it to make your square with as few blocks as you can. Run it.
-Does the robot still drive a square?
+A shape with 12 sides would take 24 blocks. There's a better way: one block
+**repeats whatever you put inside it**. Go find it, and make your square with as
+few blocks as you can. Does the robot still drive a square?
 
 <Reveal title="Hint 1: where is it?" hint="search the groups first">
 
@@ -262,9 +244,8 @@ over.
 
 <Reveal title="Hint 2: it drives one side and stops" hint="if that happens">
 
-Only the blocks **inside** the loop's mouth are repeated. Blocks stacked under
-it run once, after the loop is done. And check the number on the loop: how many
-times does your square need it to go?
+Only the blocks **inside** the loop's mouth are repeated. And check the number on
+the loop: how many times does your square need it to go?
 
 </Reveal>
 
@@ -282,8 +263,7 @@ one starts at 10, so students have to change it to 4.
 </TeacherNote>
 
 That's a **loop**: you write the steps once, and Repeat runs them as many times
-as you say. It's one of the biggest ideas in programming, and you found it by
-noticing your own program repeating itself.
+as you say.
 
 <KnowledgeCheck
   question="A Repeat 4 program drives one side and then stops. What is the most likely problem?"
@@ -307,13 +287,12 @@ away by driving one side and stopping.
 
 ## Activity · Now try a triangle
 
-Change your Repeat from 4 to **3**. What turn will make a triangle? Make your
-best guess, run it, and look where the robot stops.
+Change your Repeat from 4 to **3**. What turn will make a triangle? Guess, run it,
+and look where the robot stops.
 
-Didn't close? Before you read on, **walk the triangle yourself**. Pace out a
-side, turn at the corner the way the robot does, and keep going until you're
-back where you began, facing the way you started. How far did you turn, adding
-up all three corners?
+Didn't close? **Walk the triangle yourself**, turning at each corner the way the
+robot does, until you're back where you began, facing the way you started. How
+far did you turn in all?
 
 <Reveal title="Stuck? Try some turns here" hint="after your first try">
 
@@ -361,14 +340,14 @@ words before you name it.
 </TeacherNote>
 
 <KnowledgeCheck
-  question="A classmate's triangle doesn't close. They used Turn 60. What should it be?"
+  question="A classmate's triangle doesn't close. They used Turn 60 three times. What went wrong?"
   options={[
-    {text: '90'},
-    {text: '120', correct: true},
-    {text: '30'},
-    {text: '45'},
+    {text: 'The robot turned too far in all'},
+    {text: 'The robot turned only 180° in all, half of all the way around', correct: true},
+    {text: 'The sides were too short'},
+    {text: 'A triangle needs four turns'},
   ]}
-  explanation="Three turns have to add up to one full ring, 360°, so each turn is 120. The robot turns the outside of the corner, not the 60° inside."
+  explanation="60 + 60 + 60 = 180. To finish facing the way it began, the robot has to turn all the way around, 360°."
 />
 
 <TeacherNote title="The triangle: let the wrong angle happen">
@@ -395,9 +374,7 @@ Work out each turn on paper first, then fill in the table:
 | Hexagon | 6 | 6 | ____ |
 | Octagon | 8 | 8 | ____ |
 
-Now drive them. Only two numbers change: the **Repeat** count and the **Turn**.
-Predict each shape, then run it. You can test your table on the animation first:
-set the sliders to your numbers and press Run.
+Test your numbers here first. Set the sliders and press Run.
 
 <ShapeSim
   variant="free"
@@ -406,23 +383,18 @@ set the sliders to your numbers and press Run.
   label="Try your own shapes, seen from above. Sliders set the repeat count, the side length and the turn. Press Run to watch where the Nano stops, how far it turned in all, and whether the shape closes."
 />
 
-1. **Pentagon:** Repeat 5 and the turn from your table. Shorten the sides to
-   15 cm so it fits.
-2. **Hexagon:** Repeat 6 and its turn.
-3. **Your choice:** pick a number of sides, work out 360 ÷ sides, and run it.
-   What happens as the number of sides gets bigger?
-
-If a shape doesn't close, the Repeat count and the Turn don't agree.
+Now drive a pentagon, a hexagon, and one shape you choose. Shorten the sides to
+15 cm so they fit. What happens as the number of sides gets bigger?
 
 <KnowledgeCheck
-  question="What turn makes a hexagon (6 sides)?"
+  question="What turn makes a shape with 9 sides?"
   options={[
     {text: '90'},
-    {text: '60', correct: true},
-    {text: '120'},
-    {text: '45'},
+    {text: '40', correct: true},
+    {text: '9'},
+    {text: '60'},
   ]}
-  explanation="Six turns have to add up to one full ring, 360°, so each is 60."
+  explanation="Nine equal turns have to add up to all the way around, 360°, so each is 40."
 />
 
 <TeacherNote title="Completed table, space and support">
@@ -472,9 +444,8 @@ sides; whether the turns add up to 360.
 
 <Callout kind="note" title="Optional: about one more class period">
 
-This part is for classes with time for a second period, and for students who
-finish early. It isn't needed for the final game, but your own blocks make long
-game programs much easier to read and change.
+You don't need this for the final game, but your own blocks make long game
+programs much easier to read and change.
 
 </Callout>
 
@@ -490,17 +461,16 @@ game programs much easier to read and change.
 
 ### Why copying blocks is a problem
 
-Here are three squares without your own block: the same loop, copied three
-times.
+Here are three squares: the same loop, copied three times.
 
 <BlocklyView
   program="shape-three-squares-copied"
   alt="Wait for button press, then three identical Repeat 4 loops, each with Straight cm 20 and Turn Deg 90."
-  caption="Three copies of the same loop. Copying like this is a sign you want your own block."
+  caption="Copying like this is a sign you want your own block."
 />
 
-Now suppose you want bigger squares. You have to change 20 in **three** places
-and hope you don't miss one. Your own block fixes that.
+Want bigger squares? You have to change 20 in **three** places and hope you don't
+miss one. Your own block fixes that.
 
 ### Your own block: a function
 
@@ -556,25 +526,11 @@ all three triangles?
   explanation="The definition doesn't move the robot by itself. The robot moves when the program calls the function."
 />
 
-<KnowledgeCheck
-  question="Your program calls triangle twice. How many sides does the robot drive in all?"
-  options={[
-    {text: '2'},
-    {text: '3'},
-    {text: '6', correct: true},
-    {text: '9'},
-  ]}
-  explanation="Each call drives 3 sides, and you called it twice: 2 × 3 = 6."
-/>
-
 ### A parameter: triangles of any size
 
 Right now every triangle is the same size. A **parameter** is a blank you fill
 in each time you call the block, like "add ___ cups of flour" in a recipe. Ours
 is the side length, and we'll name it `side_length`.
-
-It takes two moves, in two different places. First **add** the parameter, then
-**use** it inside the definition.
 
 **1 · Add it with the gear.** Click the small **gear** at the top left of your
 `triangle` definition. A bubble opens. Drag **input name: x** into the
@@ -655,8 +611,8 @@ Python.
 
 ### One block for every shape: polygon
 
-Your square and triangle programs are almost the same. Only a few numbers
-differ between them. Can one block drive **any** shape?
+Your square and triangle programs are almost the same. Can one block drive **any**
+shape?
 
 Make a new function named `polygon` with **two** parameters: `sides`, then
 `side_length`. (Open the gear and stack a second input under the first. The
@@ -710,17 +666,6 @@ before you press RUN.** Then check it on the animation and on the robot.
     {text: '90'},
   ]}
   explanation="Twelve turns have to add up to 360°, so each is 30. Your block should work that out by itself."
-/>
-
-<KnowledgeCheck
-  question="Without polygon, you'd make one block each for a triangle, square, pentagon, hexagon and octagon. With polygon, how many do you need?"
-  options={[
-    {text: 'Five'},
-    {text: 'One', correct: true},
-    {text: 'One for every shape you drive'},
-    {text: 'Two'},
-  ]}
-  explanation="One general block with the right parameters replaces all the special ones."
 />
 
 **Climb further:**

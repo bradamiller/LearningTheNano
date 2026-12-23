@@ -1454,7 +1454,8 @@ html[data-todos='on'] .navbar__item--todos { display: inline-block; }
 }
 .sim__stage { background: #f4f6f8; }
 [data-theme='dark'] .sim__stage { background: #1f2226; }
-.sim__svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
+.sim__svg { display: block; width: 100%; height: auto; max-height: max(240px, 52vh); touch-action: none; user-select: none; }
+/* 52vh keeps a picture and its controls together on a laptop or projector. */
 .sim__bg { fill: #f4f6f8; }
 .sim__floor { fill: #e4ddd0; }
 .sim__room { fill: #fbfbf8; stroke: #3c4247; stroke-width: 6; stroke-linejoin: round; }
@@ -1589,3 +1590,26 @@ html[data-todos='on'] .navbar__item--todos { display: inline-block; }
 
 /* Lesson 3-2: proportional stopping */
 .stopSim__tag { font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* The question a roaming robot keeps asking itself (SensorRoamSim) */
+.simAsk { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; padding: 0.5rem 0.7rem; background: var(--ifm-color-emphasis-100); border-radius: 8px; font-weight: 700; }
+.simAsk__a { padding: 0.1rem 0.6rem; border-radius: 999px; border: 1px solid var(--ifm-color-emphasis-400); opacity: 0.55; }
+.simAsk__a.is-on { background: #10b981; border-color: #10b981; color: #06281d; opacity: 1; }
+.simAsk__a--yes.is-on { background: #fbbf24; border-color: #fbbf24; color: #3b2a00; }
+.simAsk__do { flex-basis: 100%; }
+
+/* Driving animations (DriveSims, Lessons 2-1 and 3-1) */
+.driveSim .sim__dash { flex-basis: 260px; }
+.driveSim__ends { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; color: var(--ifm-color-emphasis-700); }
+.driveSim__eq { line-height: 1.5; }
+.driveSim__small { font-size: 0.8rem; color: #fbbf24; margin-top: 0.2rem; }
+.driveSim__key { margin-top: 0.4rem; }
+.driveSim__goals { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; font-size: 0.92rem; }
+.driveSim__goal { padding: 0.15rem 0.7rem; border-radius: 999px; border: 1px solid var(--ifm-color-emphasis-300); color: var(--ifm-color-emphasis-800); }
+.driveSim__goal.is-found { background: #10b981; border-color: #10b981; color: #06281d; font-weight: 700; }
+
+/* Where your files live (FilesSim, Lesson 1-3) */
+.filesSim__list { list-style: none; margin: 0.4rem 0 0; padding: 0; min-height: 4.2rem; font-weight: 600; }
+.filesSim__list li { padding: 0.25rem 0.5rem; border-radius: 6px; background: #2b3745; margin-top: 0.3rem; }
+.filesSim__list .is-empty { background: transparent; color: #9fb0c2; }
+.filesSim .sim__btn--quiet.is-active { color: #fff; border-color: transparent; }

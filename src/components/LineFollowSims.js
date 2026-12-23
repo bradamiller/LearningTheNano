@@ -1,6 +1,6 @@
 import React from 'react';
 import {XrpNanoTop, NANO_FRONT} from './XrpNano';
-import {useVisible, useFrame, Sparkline} from './SensorSims';
+import {useVisible, useFrame, Sparkline, svgX} from './SensorSims';
 import {
   LS, EDGE, lineValue, clamp, TRACK, TRACK_LENGTH, newRobot, step, sensorPoints,
 } from './lineFollowCore';
@@ -113,8 +113,7 @@ export function LineErrorSim({sensors = 1}) {
   const col = Math.abs(error) < 0.02 ? '#10b981' : error > 0 ? LEFT_COL : RIGHT_COL;
 
   const toX = (clientX) => {
-    const r = svg.current.getBoundingClientRect();
-    return clamp(((clientX - r.left) / r.width) * 680, tapeX - 190, tapeX + 190);
+    return clamp(svgX(svg.current, clientX), tapeX - 190, tapeX + 190);
   };
 
   return (
@@ -339,6 +338,7 @@ export function LineFollowSim({sensors = 1, compare = false, gains, startGain, s
             <span />
             <span className="lfSim__num" style={{color: Math.abs(w.turn) < 0.02 ? '#10b981' : w.turn > 0 ? '#93b4ff' : RIGHT_COL}}>{fmt(w.turn)}</span>
           </div>
+          <div className="lfSim__eq">{fmt(w.error)} × {gainText(gain)} = {fmt(clamp(w.error * gain, -1, 1))} turn</div>
           <Sparkline series={[w.hist]} min={-maxErr} max={maxErr} threshold={0} colors={['#e8edf2']} />
           <div className="sim__stat">Error over time · laps: <strong>{laps.toFixed(1)}</strong></div>
           {verdict && <div className={'shapeSim__verdict' + (verdict.ok ? ' is-ok' : '')}>{verdict.text}</div>}
@@ -350,11 +350,14 @@ export function LineFollowSim({sensors = 1, compare = false, gains, startGain, s
               <button type="button" className={'sim__btn' + (mode === 'two' ? ' is-active' : '')} onClick={() => pickMode('two')}>Two sensors</button>
             </div>
           )}
-          <ul className="sim__steps sim__steps--loop shapeSim__code">
-            <li>Repeat forever:</li>
-            <li className="shapeSim__in1">error = {two ? 'Left − Right' : `Left − ${EDGE.toFixed(1)}`}</li>
-            <li className="shapeSim__in1">Arcade  Straight: {straight.toFixed(2)}  Turn: error × {gainText(gain)}</li>
-          </ul>
+          <div className="sim__buttons">
+            <button type="button" className={'sim__btn' + (running ? ' is-active' : '')} disabled={w.lost}
+                    onClick={() => setRunning((r) => !r)}>{running ? '❚❚ Pause' : '▶ Run'}</button>
+            <button type="button" className="sim__btn sim__btn--quiet" onClick={() => reset()}>Reset</button>
+            <button type="button" className="sim__btn sim__btn--quiet" onClick={() => setFast((f) => !f)}>
+              {fast ? 'Normal speed' : 'Fast forward ×4'}
+            </button>
+          </div>
           <label className="sim__slider">
             Gain: {gainText(gain)}
             <input type="range" min="0" max="100" value={toSlider(gain)} onChange={(e) => changeGain(toGain(Number(e.target.value)))} />
@@ -369,14 +372,6 @@ export function LineFollowSim({sensors = 1, compare = false, gains, startGain, s
             Straight: {straight.toFixed(2)}
             <input type="range" min="0.15" max="0.7" step="0.05" value={straight} onChange={(e) => changeStraight(Number(e.target.value))} />
           </label>
-          <div className="sim__buttons">
-            <button type="button" className={'sim__btn' + (running ? ' is-active' : '')} disabled={w.lost}
-                    onClick={() => setRunning((r) => !r)}>{running ? '❚❚ Pause' : '▶ Run'}</button>
-            <button type="button" className="sim__btn sim__btn--quiet" onClick={() => reset()}>Reset</button>
-            <button type="button" className="sim__btn sim__btn--quiet" onClick={() => setFast((f) => !f)}>
-              {fast ? 'Normal speed' : 'Fast forward ×4'}
-            </button>
-          </div>
         </div>
       </div>
     </figure>

@@ -105,8 +105,7 @@ arrow shrink as the robot gets close. Try all three.
 
 <Reveal title="What did each gain do?" hint="run all three first">
 
-- **Too low (0.01):** the effort shrinks too early. Below about 0.12 the motors
-  can't move the robot, so it **stops short** of the mark.
+- **Too low (0.01):** it **stops short** of the mark.
 - **About right (0.05):** fast when far, slower and slower, then it stops on the
   mark.
 - **Too high (0.5):** full effort until it's nearly there, so it **rushes past**
@@ -114,6 +113,16 @@ arrow shrink as the robot gets close. Try all three.
   back and forth**.
 
 </Reveal>
+
+### Why does a small gain stop short?
+
+Close to the mark, error × gain is a tiny push. Move the slider up slowly. When
+does the wheel start to roll?
+
+<DeadBandSim />
+
+The motors need a certain push before anything moves. Below that, the robot just
+sits there, even though it isn't at the mark yet.
 
 ## Activity 1 · Build the stopper
 
@@ -174,7 +183,7 @@ where it stops each time.
 
 **You've succeeded when:**
 
-- [ ] You saw a gain that's too low (stops short) and one that's too high (rocks)
+- [ ] You saw what each of the three gains does on the real robot
 - [ ] You found the gain that stops closest to the paper's edge, smoothly
 - [ ] You wrote it down
 
@@ -186,7 +195,7 @@ where it stops each time.
     {text: 'Change the setpoint to 50'},
     {text: 'Use a Sleep block'},
   ]}
-  explanation="Rocking means the robot is still going too fast when it reaches the mark. A smaller gain slows it down sooner."
+  explanation="It's still going too fast when it reaches the mark. A smaller gain slows it down sooner."
 />
 
 <KnowledgeCheck
@@ -228,8 +237,7 @@ where it stops each time.
   (28 − Distance).
 - **Doesn't move at all:** gain too small, or the robot started closer than
   28 cm. Check the dashboard reading.
-- **Rocks back and forth:** gain too high. Halve it.
-- **Stops short:** gain too low; the effort got too small to move the robot.
+- **Rocks back and forth:** halve the gain. **Stops short:** double it.
 - **Shoots off at full speed:** the rangefinder may be reading 65535, which
   means no echo (see 3-1). The error is then huge. Point it at a flat, hard
   wall or box.
@@ -251,13 +259,22 @@ where it stops each time.
 
 ## Wrap-up
 
-- What is the error? (How far the robot still has to go: Distance − 28.)
-- Why does the robot slow down near the wall? (The error gets smaller, so the
-  effort does too.)
-- Why does a big gain make it rock? (It reaches the mark too fast, goes past,
-  and the minus error sends it back, too fast again.)
-- Why does a small gain stop short? (The effort gets too small to move the robot
-  before it reaches the mark.)
+- What is the error?
+- Why does the robot slow down near the wall?
+- Why does a big gain make it rock?
+- Why does a small gain stop short?
+
+<TeacherNote title="Wrap-up answers">
+
+- **What is the error?** How far the robot still has to go: Distance − 28.
+- **Why does the robot slow down near the wall?** The error gets smaller, so the
+  effort does too.
+- **Why does a big gain make it rock?** It reaches the mark too fast, goes past,
+  and the minus error sends it back, too fast again.
+- **Why does a small gain stop short?** The effort gets too small to move the
+  robot before it reaches the mark.
+
+</TeacherNote>
 
 <TeacherNote title="Not yet checked on a Nano">
 

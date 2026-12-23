@@ -49,9 +49,11 @@ Remember the 4-1 animation: when a sensor is **half on the tape**, it reads
 somewhere in between. Right on the edge it reads about halfway, **0.5**.
 
 That's the target. Keep the **left sensor on the line's left edge** and the
-robot follows the line. The target reading is called the **setpoint**.
+robot follows the line. As in Lesson 3-2, the target is the **setpoint**, and the
+**error** is how far off it is.
 
-Slide the robot. Watch the error and the arrow.
+Slide the robot. Watch the error and the arrow. Which way does it steer on white?
+On the tape?
 
 <LineErrorSim sensors={1} />
 
@@ -59,21 +61,9 @@ Slide the robot. Watch the error and the arrow.
 
 **error = reading − setpoint**
 
-How far the robot is from where it wants to be, and which side.
+Its size says how far off the robot is. Its sign says which side.
 
 </Callout>
-
-<CardGrid>
-  <InfoCard tag="minus" title="On white">
-    Reading small. Error **minus**. Steer **right**, back to the line.
-  </InfoCard>
-  <InfoCard tag="zero" title="On the edge">
-    Reading 0.5. Error **zero**. Drive **straight**.
-  </InfoCard>
-  <InfoCard tag="plus" title="On the line">
-    Reading big. Error **plus**. Steer **left**, back off the line.
-  </InfoCard>
-</CardGrid>
 
 <KnowledgeCheck
   question="The left sensor reads 0.80. The setpoint is 0.5. What is the error, and which way should the robot steer?"
@@ -97,7 +87,8 @@ That's exactly what the error says to do. So the error can go straight into Turn
 
 **Turn = error × gain**
 
-The **gain** is how hard the robot steers for each bit of error.
+The **gain** is how hard the robot steers for each bit of error, just as it was how
+hard it drove in 3-2.
 
 </Callout>
 
@@ -127,7 +118,7 @@ Pick a gain and press **Run**. Try all three.
 
 Build a program that steers along the line forever, using these pieces:
 
-- **Repeat while true** <Block name="repeat_while" />, from Lesson 4-1
+- **Repeat while true** <Block name="repeat_while" />, from Lesson 3-1
 - **Arcade** <Block name="arcade" />, Straight **0.3**
 - The **error** block above, and a gain of **1**
 
@@ -180,7 +171,7 @@ tight curve each time.
 
 **You've succeeded when:**
 
-- [ ] You saw a gain that's too low (drifts off) and one that's too high (wiggles)
+- [ ] You saw what each of the three gains does on the real robot
 - [ ] You found the gain that follows your loop most smoothly
 - [ ] You wrote it down: you'll use it again in the game
 
@@ -225,13 +216,12 @@ tight curve each time.
 
 </TeacherNote>
 
-<OptionalExtension title="Coming next · Two sensors" gate="This is Lesson 4-3.">
+<Callout kind="note" title="Coming next · Two sensors">
 
-One sensor watches one edge, and its setpoint has to fit your tape and board.
-With a sensor on each side of the line, the robot just compares the two: no
-setpoint to measure, and it rides the middle of the line.
+With a sensor on each side of the line, the robot can ride the **middle** of it.
+That's Lesson 4-3, which is optional.
 
-</OptionalExtension>
+</Callout>
 
 <TeacherNote title="Snags">
 
@@ -264,13 +254,23 @@ setpoint to measure, and it rides the middle of the line.
 
 ## Wrap-up
 
-- What is the setpoint, and why the edge? (The reading we want, about 0.5. On
-  the edge the sensor can tell which way it slipped.)
-- What does a plus error mean? (The sensor is too far onto the tape: steer left.)
-- Why is there no if/else in the program? (The sign of the error picks the
-  direction for you.)
-- What does a gain that's too low look like? Too high? (Drifts off on curves;
-  wiggles.)
+- What is the setpoint, and why the edge?
+- What does a plus error mean?
+- Why is there no if/else in the program?
+- What does a gain that's too low look like? Too high?
+
+<TeacherNote title="Wrap-up answers">
+
+- **What is the setpoint, and why the edge?** The reading we want, about 0.5. On
+  the edge the sensor can tell which way it slipped.
+- **What does a plus error mean?** The sensor is too far onto the tape: steer
+  left.
+- **Why is there no if/else in the program?** The sign of the error picks the
+  direction for you.
+- **What does a gain that's too low look like? Too high?** Drifts off on curves;
+  wiggles.
+
+</TeacherNote>
 
 <TeacherNote title="Not yet checked on a Nano">
 
