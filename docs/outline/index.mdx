@@ -53,7 +53,7 @@ Which parts are required is a draft. [draft]
 | 1-4 Driving Shapes | square the long way; Repeat; triangle | triangle function with a side length; polygon function |
 | 2-1 Motors and Effort | effort and direction; curves | none |
 | 2-2 Encoders and Distance | drive a set distance; park in a zone | none |
-| 2-3 Turning with the IMU | turn by degrees; drive a square | the maze |
+| 2-3 Turning by Degrees | turn to face any direction; plan and drive a route around a box | the maze |
 | 2-4 Loops and Reusable Blocks | none | the whole lesson; route planning comes back in 7-1 |
 | 3-1 The Rangefinder | watch live distances on the dashboard; stop at 11 in; turn around at a wall; random turns | none |
 | 3-2 Proportional Stopping | stop at a setpoint with effort = error × gain; tune the gain | follow me; a new mark; a speed limit |
@@ -116,7 +116,7 @@ polygons are an optional fifth.
 - **Field:** grid side of the tiles, whose lines make the shape easy to see; or the floor. [draft]
 - **Teacher prep:** working square, triangle and polygon programs to show. [draft]
 - **Source:** Lessons 1-2 to 1-5 of the [Python course](https://learningpython.bradhouse.com/), Blockly only. [decided]
-- **Open:** the square comes back in 2-3 with the IMU; keep both or drop one?
+- **Open:** none; 2-3 no longer repeats the square.
 
 ## Module 2: Driving
 
@@ -142,13 +142,13 @@ About 4 class periods [draft], one per lesson. The maze may need a fifth.
 - **Teacher prep:** know the tile and zone sizes so students can plan distances. [draft]
 - **Open:** inches or centimeters in the blocks.
 
-### 2-3 Turning with the IMU
+### 2-3 Turning by Degrees
 
-- **Teaches:** the IMU knows which way the robot faces; turn by degrees. [decided]
-- **Activities:** quarter and half turns; any angle; drive a square; the maze (plan 4 legs and 3 turns on paper, then drive zone 1 to zone 2 without crossing a line). Stretch: one reusable block per leg. [decided]
-- **Supplies:** masking tape and the maze map (13 x 15 in) for each maze; a protractor is optional. [decided]
-- **Field:** the maze on a table or two tiles. [decided]
-- **Teacher prep:** tape out the mazes before class. [draft]
+- **Teaches:** plus turns left and minus turns right; a small miss grows with distance; plan a route of legs and turns. The sensor behind the turn is in the teacher notes only. [decided]
+- **Activities:** quarter and half turns; point at a target and touch it; plan and drive a route around a box into a zone. Extra: the maze (plan 4 legs and 3 turns on paper, then drive zone 1 to zone 2 without crossing a line). Stretch: one reusable block per leg. [draft]
+- **Supplies:** a box, masking tape and a ruler per group; for the maze, the map in the lesson (13 x 15 in, or double size). [draft]
+- **Field:** a clear floor; the maze on a table or two tiles. [draft]
+- **Teacher prep:** tape a zone behind each box; tape out the mazes if you use them. [draft]
 - **Open:** could the maze use the field's walls and pedestals instead of tape?
 
 ### 2-4 Loops and Reusable Blocks
@@ -250,12 +250,11 @@ buttons right after Module 5, as add-ons. [decided]
 ### 6-1 Gamepad or Keyboard
 
 - **Teaches:** a driver's controls reach the robot and become motor efforts. [decided]
-- **Activities:** connect a gamepad and print stick and button values; or, with no gamepad, read the W, A, S and D keys (keys are only on or off). [decided]
-- **Supplies:** one Bluetooth gamepad per robot, or the computer's keyboard. [open]
-- **Field:** none. [draft]
-- **Teacher prep:** pair gamepads before class; test that the robot holds both the gamepad and XRPCode at once. [draft]
-- **Open:** whether gamepads come in the kit or are sold separately.
-- **Open:** connecting a gamepad and XRPCode at the same time, and whether Blockly gets one set of gamepad blocks for wired and wireless.
+- **Activities:** drive an on-screen Nano with keys and with a stick; print the numbers the controls send; build a driving program; slow it down and drive around a box into a zone. Drafted. [draft]
+- **Supplies:** the computer's keyboard, or one gamepad per robot; a box; tape. [draft]
+- **Field:** a clear floor with a box and a taped zone. [draft]
+- **Teacher prep:** connect the robots by Bluetooth; pair any gamepads before class. [draft]
+- **Open:** whether gamepads come in the kit or are sold separately; trying keys and gamepads on a real Nano.
 
 ### 6-2 Driving with a Game Controller
 

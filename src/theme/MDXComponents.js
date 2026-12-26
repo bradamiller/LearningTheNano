@@ -16,6 +16,8 @@ import GyroHeadingSim from '@site/src/components/GyroSims';
 import {LineErrorSim, LineFollowSim} from '@site/src/components/LineFollowSims';
 import ProportionalStopSim, {DeadBandSim} from '@site/src/components/StopSims';
 import {DriveSim, CircleSim, StopAtWallSim} from '@site/src/components/DriveSims';
+import {TurnToSim, TurnMissSim, RouteSim, MazeMap} from '@site/src/components/TurnSims';
+import KeysSim from '@site/src/components/KeysSim';
 import FilesSim from '@site/src/components/FilesSim';
 import Callout from '@site/src/components/Callout';
 import OptionalExtension, {SideBySide} from '@site/src/components/OptionalExtension';
@@ -61,6 +63,11 @@ export default {
   DriveSim,
   CircleSim,
   StopAtWallSim,
+  TurnToSim,
+  TurnMissSim,
+  RouteSim,
+  MazeMap,
+  KeysSim,
   FilesSim,
   Reveal,
   Callout,

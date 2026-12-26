@@ -30,7 +30,7 @@ const sidebars = {
         'module-02-driving/lesson-00-overview',
         'module-02-driving/lesson-01-motors-and-effort',
         'module-02-driving/lesson-02-encoders-and-distance',
-        'module-02-driving/lesson-03-turning-with-the-imu',
+        'module-02-driving/lesson-03-turning-by-degrees',
         'module-02-driving/lesson-04-loops-and-reusable-blocks',
       ],
     },

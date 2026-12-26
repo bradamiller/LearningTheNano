@@ -1637,3 +1637,49 @@ html[data-todos='on'] .navbar__item--todos { display: inline-block; }
 .filesSim__list li { padding: 0.25rem 0.5rem; border-radius: 6px; background: #2b3745; margin-top: 0.3rem; }
 .filesSim__list .is-empty { background: transparent; color: #9fb0c2; }
 .filesSim .sim__btn--quiet.is-active { color: #fff; border-color: transparent; }
+
+/* Turning by degrees (TurnSims, Lesson 2-3) */
+.turnSim__num { font: 700 14px var(--ifm-font-family-base); paint-order: stroke; stroke: #fbfbf8; stroke-width: 5px; }
+.turnSim__side { font: 700 16px var(--ifm-font-family-base); }
+.turnSim__miss { font: 800 34px var(--ifm-font-family-base); fill: #1f5f99; }
+.routeSim__tick { font: 600 13px var(--ifm-font-family-base); fill: #5b6168; }
+.routeSim__zone { fill: #fde3dc; stroke: #d1182c; stroke-width: 3; }
+.routeSim__zone.is-in { fill: #c7f5d9; stroke: #0b8f63; }
+.routeSim__trail { fill: none; stroke: #d1182c; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.routeSim__steps { flex: 1 1 320px; display: flex; flex-direction: column; gap: 0.15rem; }
+.routeSim__step { display: grid; grid-template-columns: 4rem 1fr 4.2rem; align-items: center; gap: 0.6rem; padding: 0.3rem 0.5rem; border-radius: 6px; font-weight: 600; }
+.routeSim__step.is-on { background: #fde68a; color: #3b2a00; }
+.routeSim__step input { width: 100%; accent-color: var(--xrp-red, #d1182c); }
+.routeSim__step strong { text-align: right; white-space: nowrap; }
+[data-theme='dark'] .routeSim__step strong { filter: brightness(1.5); }
+.routeSim__go { flex: 1 1 220px; }
+.routeSim__go .shapeSim__verdict { margin-top: 0; }
+.mazeMap { margin: 1.2rem auto; max-width: 420px; border: 1px solid var(--ifm-color-emphasis-200); border-radius: 12px; overflow: hidden; }
+.mazeMap svg { display: block; width: 100%; height: auto; }
+.mazeMap__walls polyline { fill: none; stroke: #111820; stroke-width: 6; stroke-linecap: square; stroke-linejoin: miter; }
+.mazeMap__route { fill: none; stroke: #0b8f63; stroke-width: 4; stroke-dasharray: 9 7; }
+.mazeMap__zone { font: 800 17px var(--ifm-font-family-base); fill: #142d50; }
+.mazeMap__dim line { stroke: #5b6168; stroke-width: 1.5; }
+.mazeMap__dim text { font: 700 14px var(--ifm-font-family-base); fill: #3c4247; paint-order: stroke; stroke: #fff; stroke-width: 6px; }
+
+/* Driving with keys or a stick (KeysSim, Lesson 6-1) */
+.keysSim__stage { cursor: pointer; }
+.keysSim__stage:focus-visible, .keysSim__stage:focus { outline: 3px solid #2563eb; outline-offset: -3px; }
+.keysSim__controls { align-items: center; }
+.keysSim__keys { display: grid; grid-template-columns: repeat(3, 58px); grid-template-areas: '. W .' 'A S D'; gap: 8px; }
+.keysSim__key { height: 58px; border-radius: 10px; border: 1px solid #9aa3ab; border-bottom-width: 5px; background: #fff; color: #142d50; font: 800 1.3rem var(--ifm-font-family-base); cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
+.keysSim__key--W { grid-area: W; }
+.keysSim__key--A { grid-area: A; }
+.keysSim__key--S { grid-area: S; }
+.keysSim__key--D { grid-area: D; }
+.keysSim__key.is-down { background: var(--xrp-red, #d1182c); border-color: #8f0f1e; border-bottom-width: 1px; padding-top: 4px; color: #fff; }
+.keysSim__key:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.keysSim__stick { width: 170px; height: 170px; touch-action: none; cursor: grab; }
+.keysSim__well { fill: #dde3e9; stroke: #9aa3ab; stroke-width: 2; }
+.keysSim__cross { stroke: #aab3bc; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.keysSim__knob { fill: #1d2630; stroke: #fff; stroke-width: 3; }
+.keysSim__reads { display: flex; flex-direction: column; gap: 0.1rem; margin: 0.3rem 0 0.7rem; font-weight: 600; }
+.keysSim__reads > span { display: flex; justify-content: space-between; align-items: baseline; }
+.keysSim__num { font: 700 1.35rem/1.25 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.keysSim__num.is-on { color: #fbbf24; }
+.keysSim .sim__btn--quiet[aria-pressed] { color: var(--ifm-font-color-base); }

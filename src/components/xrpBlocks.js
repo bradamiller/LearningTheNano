@@ -31,6 +31,9 @@ const MSG = {
   XRP_DASHBOARD_STOP_ALL: 'Dashboard stop all',
   XRP_LED_ON: 'LED on',
   XRP_LED_OFF: 'LED off',
+  XRP_JOYSTICK: 'Joystick:',
+  XRP_BUTTON: 'Button:',
+  XRP_PRESSED: 'Pressed',
 };
 
 // XRPCode's light "modern" theme (XRPWeb src/components/blockly.tsx).
@@ -137,6 +140,31 @@ export function registerXrpBlocks(B) {
   reporter(B, 'xrp_r_refl', MSG.XRP_RIGHT_REFLECTANCE, 90);
   reporter(B, 'xrp_m_refl', MSG.XRP_MIDDLE_REFLECTANCE, 90);
   reporter(B, 'xrp_button_pressed', MSG.XRP_USER_BUTTON, 150);
+
+  // Gamepad. The keyboard's W, A, S and D fill in for the left stick (Y1 and X1).
+  B.Blocks.xrp_gp_get_value = {
+    init() {
+      this.appendDummyInput().appendField(MSG.XRP_JOYSTICK).appendField(
+        new B.FieldDropdown(['X1', 'X2', 'Y1', 'Y2'].map((v) => [v, v])), 'GPVALUE');
+      this.setOutput(true, null);
+      this.setColour('#ff9248');
+    },
+  };
+  B.Blocks.xrp_gp_button_pressed = {
+    init() {
+      this.appendDummyInput().appendField(MSG.XRP_BUTTON).appendField(
+        new B.FieldDropdown([
+          ['A', 'BUTTON_A'], ['B', 'BUTTON_B'], ['X', 'BUTTON_X'], ['Y', 'BUTTON_Y'],
+          ['Bumper Left', 'BUMPER_L'], ['Bumper Right', 'BUMPER_R'],
+          ['Trigger Left', 'TRIGGER_L'], ['Trigger Right', 'TRIGGER_R'],
+          ['Back', 'BACK'], ['Start', 'START'],
+          ['D-PAD Up', 'DPAD_UP'], ['D-PAD Down', 'DPAD_DN'],
+          ['D-PAD Left', 'DPAD_L'], ['D-PAD Right', 'DPAD_R'],
+        ]), 'GPBUTTON').appendField(MSG.XRP_PRESSED);
+      this.setOutput(true, null);
+      this.setColour('#ff9248');
+    },
+  };
 
   B.__xrpTheme = B.Theme.defineTheme('xrpModern', {
     base: B.Themes.Classic,

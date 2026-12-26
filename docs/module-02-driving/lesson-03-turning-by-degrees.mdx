@@ -1,0 +1,277 @@
+---
+title: "Lesson 2-3 · Turning by Degrees"
+sidebar_label: "2-3 · Turning by Degrees"
+sidebar_position: 3
+---
+
+<LessonHeader
+  eyebrow="Module 2 · Driving"
+  title="Lesson 2-3 · Turning by Degrees"
+  meta={['About 50 min', 'Blockly first, Python optional', 'Field: a clear floor, a box to drive around, a taped zone']}
+/>
+
+<TeacherBanner>
+Teacher mode is on. Gray boxes and this banner are visible only to you. Flip the
+switch (bottom-right) to preview the student view.
+</TeacherBanner>
+
+In Lesson 2-2 the robot learned to stop exactly where you wanted. But only
+straight ahead. With exact **turns** too, it can reach any spot on the field.
+
+<Objectives>
+
+By the end of this lesson you will be able to:
+
+- Turn the robot to face any direction, left or right
+- Say why a turn that is a little off matters more on a long drive
+- Measure and plan a route of legs and turns, then drive it
+
+</Objectives>
+
+<TeacherNote title="Pacing (about 50 min)">
+
+- **Teach (7 min):** the turning ring; plus and minus.
+- **Hands-on (10 min):** Activity 1, point at it.
+- **Teach (8 min):** a small miss grows; the route animation.
+- **Hands-on (20 min):** Activity 2, around the box.
+- **Wrap-up (5 min):** questions; put robots away.
+
+The maze is extra. Use it for groups who finish early, or give it a class of its
+own. This plan has not yet been timed with a class.
+
+</TeacherNote>
+
+## Any direction, left or right
+
+The **Turn** block turns the robot in place. **Deg** is how far. It measures the
+turn for you, the way Straight measures distance.
+
+<Block name="turn" />
+
+A **plus** number turns left. A **minus** number turns right. Find all four:
+
+<TurnToSim />
+
+<Reveal title="Hint: the star, turning right" hint="if the last one has you stuck">
+
+All the way around is 360. How much of that is left over after the short way to
+the star?
+
+</Reveal>
+
+<KnowledgeCheck
+  question="Your robot faces the door. You run Turn 90, then Turn −90. Which way does it face?"
+  options={[
+    {text: 'Left of the door'},
+    {text: 'Right of the door'},
+    {text: 'The door', correct: true},
+    {text: 'Away from the door'},
+  ]}
+  explanation="90 to the left, then 90 back to the right. It ends where it started."
+/>
+
+### Activity 1 · Point at it
+
+Hold the robot still for a few seconds after you press **RUN**. It is getting ready to
+measure turns.
+
+1. **Quarter and half.** Turn left a quarter, wait 1 second, then turn right a
+   half. Before you run it, point to where the robot will face.
+2. **Pick a target.** Put something small on the floor, about 50 cm away and off
+   to one side. Guess the Deg number, then change it until the robot points
+   straight at it.
+3. **Prove it.** Add a **Straight** block. Does the robot touch your target?
+
+**You've succeeded when** the robot turns and touches a target on its left, and
+another on its right.
+
+<TeacherNote title="Running Activity 1">
+
+- **Quarter and half:** Turn 90, Sleep 1, Turn −180. The robot ends facing a
+  quarter turn to the right of where it began.
+- **It turns the wrong way:** the sign is flipped. Have students stand behind the
+  robot, facing the way it faces, so its left is their left.
+- **Every turn misses by a lot:** the robot may have been moved while it started.
+  Set it down, press RUN, and count to three before touching it.
+- **Target on the right:** a minus number, or the long way around with a big
+  plus number. Both are right answers.
+
+</TeacherNote>
+
+## A small miss grows
+
+A real turn can be a degree or two off. Does it matter? Move both sliders and
+see.
+
+<TurnMissSim />
+
+<KnowledgeCheck
+  question="Your robot turns, drives 20 cm and is 1 cm off to the side. With the same turn, you make it drive 100 cm. About how far off is it now?"
+  options={[
+    {text: 'Still 1 cm'},
+    {text: 'About 2 cm'},
+    {text: 'About 5 cm', correct: true},
+    {text: 'It lands on the target'},
+  ]}
+  explanation="Five times as far, five times the miss. The direction didn't get any worse, but the robot kept following it."
+/>
+
+If your robot always misses to the **same side**, change the Deg number a little. If it
+stops short of a direction at 90, try 92.
+
+## Plan a route
+
+A route is made of **legs** (drive straight) and **turns**. The robot turns
+around the spot between its two wheels, so measure every leg from that spot. It
+is the red dot here.
+
+Get around the box. Each square is 10 cm.
+
+<RouteSim />
+
+<Reveal title="Hint: where to start" hint="if you keep bumping the box">
+
+Work out one leg at a time. How far up must the red dot go for the whole robot to
+clear the box? Then point the robot at the zone.
+
+</Reveal>
+
+### Activity 2 · Around the box
+
+Now on the real floor. In the game, there will be things in your way.
+
+**Set up:** put a box on the floor. Tape a zone right behind it, bigger than
+your robot. Start in front of the box, facing it.
+
+1. Put a small piece of tape on the robot, in the middle, between its wheels.
+2. Measure the floor. Sketch your route, and write a number on every leg and
+   every turn.
+3. Build it from **Straight** and **Turn** blocks. Run it.
+4. Fix one number at a time, starting with the first one that is wrong.
+
+**You've succeeded when:**
+
+- [ ] The robot goes around the box and parks with its whole body in the zone
+- [ ] It does it twice in a row
+
+<Reveal title="Hint: it goes wrong near the end" hint="if you can't tell which number to fix">
+
+Put a 1 second **Sleep** after every block. Now you can see where each step ends,
+and which one went wrong first.
+
+</Reveal>
+
+### Climb further
+
+- **Fewer turns.** Can you get there with one turn fewer?
+- **The other side.** Go around the other side of the box. Which numbers change?
+- **Out and home.** Come back to the start and face the way you began.
+
+<TeacherNote title="Running Activity 2">
+
+- **Setup:** a box about 20 to 30 cm wide works, with a zone about 25 cm on a
+  side (the robot is about 11 cm). Start about 30 cm from the box.
+- **One route:** with square corners, going around the left: turn 90, a leg out,
+  turn −90, a long leg past the box, turn −90, a leg back, and into the zone.
+  That is three legs and three turns, or four legs if they turn to face forward
+  again.
+- **Fewer turns:** slanted legs. Turn out at about 40 degrees, drive well past
+  the corner, turn back by a bit more than twice as much, and drive into the zone.
+- **The other side:** every turn keeps its number and flips its sign.
+- **Common mistakes:** measuring to the robot's front instead of the tape; fixing
+  a later number when an earlier one is wrong.
+- **More support:** put the zone to one side of the box, so the route needs just
+  two turns, as in the animation.
+
+</TeacherNote>
+
+## Extra: the maze
+
+Drive from **zone 1** to **zone 2**. Tape this map on the floor, or have your
+teacher do it.
+
+<MazeMap />
+
+Your robot is wider than some of the lanes, so the rule is about the **tape dot
+between its wheels**: the dot must never cross a line. Plan every leg and turn on
+paper first.
+
+**You've succeeded when** the dot goes from zone 1 to zone 2 without crossing a
+line.
+
+**Climb further:** make one block of your own that does a leg and then a turn,
+and use it all the way through.
+
+<TeacherNote title="The maze: size, route and numbers">
+
+**Size matters here.** The Nano is about 11 cm (4.4 in) square. At this size the
+middle lane is 4 in and the left lane 3.5 in, so the body will hang over the tape
+even on a perfect run. That is why the rule is about the dot. To let the
+whole robot fit, tape it at **double size** (26 × 30 in) and double the numbers
+below.
+
+<MazeMap route />
+
+One route, starting in the middle of zone 1 and facing up the map:
+
+| Step | Number |
+|---|---|
+| Leg 1, up | 16 cm (6.25 in) |
+| Turn | 90, left |
+| Leg 2, along the middle lane | 22 cm (8.75 in) |
+| Turn | −90, right |
+| Leg 3, up the left lane | 11 cm (4.25 in) |
+| Turn | −90, right |
+| Leg 4, into zone 2 | 10 cm (4 in) |
+
+The robot's corners swing about 10 cm from the dot as it turns, so keep anything
+standing up, like walls or pedestals, farther away than that.
+
+</TeacherNote>
+
+## Wrap-up
+
+- What does a minus number do in a Turn block?
+- How can Turn 270 and Turn −90 end the same way?
+- Your robot misses by a little on a short drive. What happens on a long one?
+- Which spot on the robot do you measure from, and why?
+
+<TeacherNote title="Wrap-up answers">
+
+- **What does a minus number do?** It turns right instead of left.
+- **How can Turn 270 and Turn −90 end the same way?** Three quarters around to the
+  left is the same direction as one quarter to the right.
+- **What happens on a long one?** The miss grows with the distance: twice as far,
+  twice the miss.
+- **Which spot, and why?** The middle, between the wheels. The robot turns around
+  that spot, so it stays put while everything else swings.
+
+</TeacherNote>
+
+<TeacherNote title="How the Turn block measures">
+
+This course leaves the sensor out of the student page, because the block does the
+work. If someone asks: a part called the IMU feels how fast the robot is
+turning, and the program adds that up into an angle. The robot spends about a
+second learning what "not turning" feels like when a program starts, which is why it
+has to be still then.
+
+The Turn block stops when it is within about 1 degree on the Nano, so runs
+can differ a little.
+
+</TeacherNote>
+
+<TeacherNote title="Not yet checked on a Nano">
+
+- That a plus number turns left on a production Nano.
+- How close a 90 degree turn comes, and how much five turns in a row differ.
+- That a robot moved during startup turns badly, and how long it must stay still.
+- Whether the drive around the box repeats well enough to pass twice in a row.
+- The maze numbers, at either size.
+
+</TeacherNote>
+
+## Resources
+
+- [XRPCode](https://xrpcode.wpi.edu)
+- [XRP User Guide](https://xrpusersguide.readthedocs.io/)

@@ -29,10 +29,10 @@ const SIZE = LS.robotCm * K;
 const W = 680;
 const H = 280;
 
-const sign = (v) => (Math.abs(v) < 0.005 ? '0' : (v < 0 ? '−' : '') + Math.abs(v).toFixed(2).replace(/\.?0+$/, ''));
+export const sign = (v) => (Math.abs(v) < 0.005 ? '0' : (v < 0 ? '−' : '') + Math.abs(v).toFixed(2).replace(/\.?0+$/, ''));
 
 // The wheel's push: an arrow along the robot's x, from the axle.
-function WheelArrow({y, effort}) {
+export function WheelArrow({y, effort}) {
   const col = effort > 0 ? FWD : BACK;
   const dir = Math.sign(effort);
   const len = 14 + Math.abs(effort) * 62;
@@ -46,7 +46,7 @@ function WheelArrow({y, effort}) {
 }
 
 // A bar from -1 to 1, filled from the middle.
-function EffortBar({value}) {
+export function EffortBar({value}) {
   const px = Math.abs(value) * 60;
   return (
     <svg viewBox="0 0 120 14" className="lfSim__bar" aria-hidden="true">

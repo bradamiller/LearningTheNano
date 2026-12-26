@@ -94,11 +94,16 @@ Use `<Callout>` for boxes: Docusaurus `:::` admonitions do not render on these s
   Nano is measured.
 - `src/components/FilesSim.js`: `<FilesSim />`, Lesson 1-3's switches for signed
   in or out and which robot, showing which files XRPCode lists.
-- `src/components/GyroSims.js`: `<GyroHeadingSim />`, the Lesson 2-3 animation of
-  the gyro giving relative heading: the gyro's turn rate, the "+n°" amounts it
-  adds at each check, and the running heading, with a dashed 0° line where the
-  robot started. Left (counterclockwise) counts up; flip if a Nano differs. The
-  drift switch is exaggerated (`DRIFT_DEG_S`).
+- `src/components/TurnSims.js`: Lesson 2-3's four drawings. `<TurnToSim />` turns
+  the Nano on a ring of degrees, `<TurnMissSim />` shows a small miss growing with
+  distance, `<RouteSim />` runs a route of three legs and two turns around a box,
+  and `<MazeMap />` is the maze (`route` adds the teacher's route). The geometry is
+  in `turnCore.js`. The course teaches turning without the gyro.
+- `src/components/KeysSim.js`: `<KeysSim />`, Lesson 6-1's driving with W, A, S and
+  D or a stick, showing the numbers the program reads and each wheel's effort.
+  `keysCore.js` has the keyboard rule from XRPCode and the arcade rule from XRPLib.
+- `src/components/GyroSims.js`: `<GyroHeadingSim />`, a robot turning by a gyro's
+  heading. No lesson uses it now that 2-3 teaches turning by degrees.
 - `src/components/LineFollowSims.js`: `<LineErrorSim sensors={1|2} />`, a
   zoomed slide-the-robot view of the line sensor readings, the error (reading −
   0.5, or Left − Right) and a steering arrow; and `<LineFollowSim sensors={1|2}

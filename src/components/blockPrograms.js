@@ -67,8 +67,13 @@ const randomInt = (from, to) =>
 const arith = (op, a, b) =>
   `<block type="math_arithmetic"><field name="OP">${op}</field>${val('A', typeof a === 'number' ? num(a) : a)}${
     val('B', typeof b === 'number' ? num(b) : b)}</block>`;
-const arcade = (straightEffort, turnBlock) =>
-  `<block type="xrp_arcade">${val('STRAIGHT', num(straightEffort))}${val('TURN', typeof turnBlock === 'number' ? num(turnBlock) : turnBlock)}</block>`;
+const arcade = (straightBlock, turnBlock) =>
+  `<block type="xrp_arcade">${val('STRAIGHT', typeof straightBlock === 'number' ? num(straightBlock) : straightBlock)}${val('TURN', typeof turnBlock === 'number' ? num(turnBlock) : turnBlock)}</block>`;
+
+// Gamepad: a stick value (X1, Y1, X2, Y2) and a button. Print is Blockly's own block.
+const joystick = (axis) => `<block type="xrp_gp_get_value"><field name="GPVALUE">${axis}</field></block>`;
+const gpButton = (name) => `<block type="xrp_gp_button_pressed"><field name="GPBUTTON">${name}</field></block>`;
+const print = (block) => `<block type="text_print">${val('TEXT', block)}</block>`;
 
 const DIST = sensor('xrp_getsonardist');
 // Set effort with the same block in both wheels (the second is a copy).
@@ -185,6 +190,19 @@ const PROGRAMS = {
   'line-follow-two': program(
     waitButton(),
     forever([arcade(0.3, arith('MULTIPLY', arith('MINUS', LEFT, RIGHT), 2))]),
+  ),
+
+  // Lesson 6-1: a driver's controls. Back is the 9 key when there is no gamepad.
+  'gp-print': program(repeatUntil(gpButton('BACK'), [print(joystick('Y1')), sleep(0.2)])),
+  'gp-drive': program(
+    repeatUntil(gpButton('BACK'), [arcade(joystick('Y1'), joystick('X1'))]),
+    stopMotors(),
+  ),
+  'gp-drive-half': program(
+    repeatUntil(gpButton('BACK'), [
+      arcade(arith('MULTIPLY', joystick('Y1'), 0.5), arith('MULTIPLY', joystick('X1'), 0.5)),
+    ]),
+    stopMotors(),
   ),
 };
 

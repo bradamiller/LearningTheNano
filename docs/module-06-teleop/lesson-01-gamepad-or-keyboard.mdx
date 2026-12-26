@@ -7,7 +7,7 @@ sidebar_position: 1
 <LessonHeader
   eyebrow="Module 6 · Teleop"
   title="Lesson 6-1 · Gamepad or Keyboard"
-  meta={['Blockly first, Python optional', 'Placeholder']}
+  meta={['About 50 min', 'Blockly first, Python optional', 'Field: a clear floor, a box, a taped zone']}
 />
 
 <TeacherBanner>
@@ -15,41 +15,306 @@ Teacher mode is on. Gray boxes and this banner are visible only to you. Flip the
 switch (bottom-right) to preview the student view.
 </TeacherBanner>
 
-<Callout kind="note" title="Coming soon">
+Until now your program made every decision. Today **you** drive. The program
+still runs: it reads your controls, many times a second, and tells the wheels what
+to do. Drivers call this **teleop**.
 
-This lesson hasn't been written yet. It will explain how a driver's controls
-reach the robot, with one section for a gamepad and one for the keyboard.
+You can drive with a gamepad, or with the **W**, **A**, **S** and **D** keys.
+The program is the same for both.
+
+<Objectives>
+
+By the end of this lesson you will be able to:
+
+- Explain how a stick or a key becomes a number, and then wheel effort
+- See the numbers your own controls send
+- Build a program that lets you drive the robot
+- Say what a stick can do that a key can't
+
+</Objectives>
+
+<TeacherNote title="Pacing (about 50 min)">
+
+- **Teach (8 min):** the driving animation; stick and keys.
+- **Hands-on (10 min):** connect, then Activity 1, see your numbers.
+- **Hands-on (12 min):** Activity 2, build the driving program.
+- **Hands-on (15 min):** Activity 3, slow it down and drive a course.
+- **Wrap-up (5 min):** questions; put robots away.
+
+If pairing gamepads is new to your class, do it before the lesson. This plan has
+not yet been timed with a class.
+
+</TeacherNote>
+
+## From your hand to the wheels
+
+Two numbers do all the work. **Joystick Y1** is forward and back. **Joystick X1**
+is left and right. Each goes from −1 to 1, and 0 means let go.
+
+Drive with the keys first. Then switch to the stick.
+
+<KeysSim />
+
+<KnowledgeCheck
+  question="Which move could you make with the stick, but not with the keys?"
+  options={[
+    {text: 'Backward'},
+    {text: 'Spin in place'},
+    {text: 'Turn while driving'},
+    {text: 'Creep straight ahead', correct: true},
+  ]}
+  explanation="A key is all or nothing: 1, −1 or 0. A stick can stop anywhere in between, like 0.3."
+/>
+
+| Control | Gamepad | Keyboard |
+|---|---|---|
+| Joystick Y1 | left stick, forward and back | W is 1, S is −1 |
+| Joystick X1 | left stick, left and right | A is 1, D is −1 |
+| Button Back | the Back button | 9 |
+
+<TeacherNote title="Every key, and the second stick">
+
+XRPCode sends the keyboard as if it were a gamepad:
+
+| Keys | Gamepad |
+|---|---|
+| I and K | right stick, forward and back (Joystick Y2) |
+| J and L | right stick, left and right (Joystick X2) |
+| 1, 2, 3, 4 | buttons A, B, X, Y |
+| 5, 6 | left and right bumpers |
+| 7, 8 | left and right triggers |
+| 9, 0 | Back, Start |
+
+The D-pad has no keys. Keys go by their place on the keyboard, so on a French
+keyboard the W, A, S and D spots are marked Z, Q, S and D.
+
+Left is plus on Joystick X1, which matches Arcade: a plus Turn goes left. That
+is why the stick can go straight into Arcade with no minus sign.
+
+</TeacherNote>
+
+## Connect your controls
+
+Use **Bluetooth** to connect the robot, so there is no cable to drag. (See
+[Lesson 1-3](../module-01-getting-started/lesson-03-using-xrpcode#connect-your-robot).)
+The controls connect to the **computer**, not to the robot.
+
+**With a gamepad:**
+
+1. Connect the gamepad to the computer.
+2. Press any button on it. A gamepad picture appears at the top of XRPCode.
+
+**With the keyboard:** there is nothing to connect. While you drive, keep the
+XRPCode window in front, and click an empty part of the blocks area first so your
+keys don't type into a box.
+
+<Callout kind="note" title="Got both?">
+
+If a gamepad is connected, XRPCode uses it and ignores the keys.
 
 </Callout>
 
-## Big idea
+### Activity 1 · See your numbers
 
-A driver can steer the Nano with a gamepad or, if there is no gamepad, with the
-W, A, S and D keys on the keyboard. Either way, the program reads the controls
-and turns them into motor efforts.
+This program prints **Joystick Y1** until you press **Back** (**9** on the keyboard).
+The orange blocks are in the **Gamepad** group.
 
-## With a gamepad
+<BlocklyView
+  program="gp-print"
+  alt="Repeat until Button Back Pressed: print Joystick Y1, then Sleep 0.2 seconds."
+  caption="Print the forward and back number, five times a second."
+/>
 
-*To be written.* How to connect the gamepad, how the program reads its sticks
-and buttons, and the blocks (and Python) for each.
+Build it, run it, and watch the Shell.
 
-## Without a gamepad: the W, A, S and D keys
+1. Hold **W** or push the left stick. Then **S**, or pull it back. What do you
+   see? What do you see when you let go?
+2. Change **Y1** to **X1**. Which way is plus?
+3. With a stick, try to hold it at 0.5.
 
-*To be written.* How the program reads the keys, which key does what (W
-forward, S back, A left, D right), and how keyboard driving differs from a
-stick, since a key is only on or off.
+**You've succeeded when** you can make the Shell show 1, −1 and 0 whenever you
+want.
+
+<Reveal title="Only zeros?" hint="if the numbers never change">
+
+- Is the program still running? Pressing Back ends it.
+- Is the XRPCode window in front?
+- On the keyboard: is a gamepad connected too? Turn it off.
+- With a gamepad: press a button and look for its picture at the top.
+
+</Reveal>
+
+## Activity 2 · Build your driving program
+
+Now send your numbers to the wheels instead of the Shell. You have met every
+block you need:
+
+<Block name="joystick_value" /> <Block name="arcade" /> <Block name="repeat_while" /> <Block name="stop_motors" />
+
+Your program should:
+
+- let you drive forward, back, left and right
+- stop the motors and end when you press **Back**
+
+<Reveal title="Hint: where to start" hint="if you're looking at an empty screen">
+
+Start from Activity 1's program. The Repeat is already right. What should be inside
+it now?
+
+</Reveal>
+
+<Reveal title="Hint: which number goes where" hint="if it drives the wrong way">
+
+Arcade has two slots, Straight and Turn. Go back to the animation and press one
+key at a time. Which number changes for forward? Which one for left?
+
+</Reveal>
+
+Put the robot on the floor before you run it. A key is full effort, so it starts
+**fast**.
+
+**You've succeeded when** W, A, S and D, or the left stick, each do what you expect,
+and Back stops the robot.
+
+<KnowledgeCheck
+  question="Why does Arcade need to be inside the Repeat?"
+  options={[
+    {text: 'So the robot goes faster'},
+    {text: 'So the program keeps reading your controls', correct: true},
+    {text: 'So the motors stop at the end'},
+    {text: 'It doesn\'t; it works outside too'},
+  ]}
+  explanation="Outside the Repeat, the program reads the stick once and never looks again. The robot wouldn't notice when you let go."
+/>
+
+<TeacherNote title="The driving program">
+
+<BlocklyView
+  program="gp-drive"
+  alt="Repeat until Button Back Pressed: Arcade with Straight set to Joystick Y1 and Turn set to Joystick X1. After the Repeat: Stop motors."
+  caption="Forward and back go to Straight, left and right go to Turn."
+/>
+
+No Sleep is needed inside the Repeat. A Sleep there makes the robot slow to
+respond, which is worth letting a group find out.
+
+- **Forward makes it turn:** Y1 and X1 are swapped.
+- **It keeps driving after Back:** Stop motors is missing, or it is inside the
+  Repeat.
+- **It keeps driving after they let go of a key:** they clicked away from XRPCode
+  while holding it, so XRPCode never saw the key come up. Go back, then press and
+  release the same key.
+
+</TeacherNote>
+
+## Activity 3 · Drive a course
+
+Set a box in the middle of the floor and tape a zone behind it.
+
+1. **Slow down.** Full effort is hard to control. Change your program so that W
+   sends only half. Then find the speed that works best for you.
+2. **Drive it.** From the start, all the way around the box, then park in the
+   zone.
+3. **Swap drivers.** Whoever isn't driving keeps time. A touch on the box adds 5
+   seconds.
+
+**You've succeeded when** each of you has parked in the zone without touching the
+box.
+
+<Reveal title="Hint: half of a number" hint="if you're stuck on slowing down">
+
+The **Math** group has a block with ×. What is 1 × 0.5? What is −1 × 0.5?
+
+</Reveal>
+
+### Climb further
+
+- **Turn gently.** Give turning its own number, different from driving.
+- **You or the program?** Drive the course with today's program, then with a
+  program of legs and turns. Which is faster? Which is the same every time?
+- **A slow button.** Drive at half speed only while you hold a button (or its
+  number key).
+
+<TeacherNote title="Running Activity 3">
+
+<BlocklyView
+  program="gp-drive-half"
+  alt="Repeat until Button Back Pressed: Arcade with Straight set to Joystick Y1 times 0.5 and Turn set to Joystick X1 times 0.5. After the Repeat: Stop motors."
+  caption="Half effort for driving and for turning. The best numbers will differ from group to group."
+/>
+
+- **Very small numbers:** below some effort the motors hum and don't turn, the
+  same as in Lesson 3-2.
+- **You or the program?** The driver can react to surprises; the program does the
+  same thing every time. A match uses both.
+- **More support:** leave out the box and park in a zone straight ahead.
+- **Crowded room:** give each group its own area. Keys and gamepads only reach
+  the robot connected to that computer, so drivers won't mix up robots once names
+  are checked.
+
+</TeacherNote>
+
+<Reveal title="The same thing in Python" hint="if your class uses Python">
+
+These read a stick and a button. Arcade is `drivetrain.arcade(straight, turn)`.
+
+```python
+from XRPLib.gamepad import *
+gp = Gamepad.get_default_gamepad()
+
+gp.get_value(gp.Y1)            # -1 to 1
+gp.is_button_pressed(gp.BACK)  # True while Back is down
+```
+
+</Reveal>
+
+## Wrap-up
+
+- You press W. What happens between your finger and the wheels?
+- Why can a stick creep when a key can't?
+- What does multiplying by 0.5 change?
+- When would you want a driver, and when a program?
+
+<TeacherNote title="Wrap-up answers">
+
+- **Between finger and wheels?** XRPCode sends a 1 to the robot. The program reads it
+  as Joystick Y1 and gives it to Arcade, which sets both wheels.
+- **Why can a stick creep?** It can send any number from −1 to 1. A key sends only
+  1, −1 or 0.
+- **What does × 0.5 change?** Every number is cut in half, so a key gives half
+  effort.
+- **Driver or program?** A driver for surprises and for things that move; a
+  program for anything that must be the same each time.
+
+</TeacherNote>
+
+<TeacherNote title="Not yet checked on a Nano">
+
+- Keyboard driving over Bluetooth, and how quickly the robot responds.
+- Gamepad and keyboard control over a USB cable. XRPCode's newer code has it; the
+  XRP User Guide says Bluetooth only.
+- Which gamepads work, and whether each lists its sticks the same way.
+- That the numbers print in the Shell over Bluetooth while the keys are in use.
+- How fast full effort is, and whether half is a good first try.
+- That a gamepad's Back button is easy to find; some call it Select or View.
+
+</TeacherNote>
 
 ## What comes next
 
-The rest of the module works the same way with either kind of control:
-[6-2](./lesson-02-driving-with-a-game-controller) turns the controls into tank
-and arcade drive, and [6-3](./lesson-03-controller-buttons-and-a-practice-match)
-uses buttons or keys for the mechanism and a practice match.
+[6-2](./lesson-02-driving-with-a-game-controller) compares two ways to steer,
+tank and arcade. [6-3](./lesson-03-controller-buttons-and-a-practice-match) puts
+buttons to work and plays a practice match.
 
-<TeacherNote title="Planning note">
+<TeacherNote title="Gamepads and the kit">
 
 Whether gamepads come in the classroom kit is still open (see
-[Course design and dependencies](/teacher-guide/course-design)). Until it is
-settled, this lesson keeps both sections, so it works for either kind of class.
+[Course design and dependencies](/teacher-guide/course-design)). This lesson works
+the same either way, and a class can mix the two.
 
 </TeacherNote>
+
+## Resources
+
+- [XRPCode](https://xrpcode.wpi.edu)
+- [XRP User Guide: using a gamepad](https://xrpusersguide.readthedocs.io/en/latest/course/gamepad.html)
