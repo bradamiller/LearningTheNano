@@ -1647,7 +1647,7 @@ html[data-todos='on'] .navbar__item--todos { display: inline-block; }
 .routeSim__zone.is-in { fill: #c7f5d9; stroke: #0b8f63; }
 .routeSim__trail { fill: none; stroke: #d1182c; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
 .routeSim__steps { flex: 1 1 320px; display: flex; flex-direction: column; gap: 0.15rem; }
-.routeSim__step { display: grid; grid-template-columns: 4rem 1fr 4.2rem; align-items: center; gap: 0.6rem; padding: 0.3rem 0.5rem; border-radius: 6px; font-weight: 600; }
+.routeSim__step { display: grid; grid-template-columns: 4rem minmax(0, 1fr) 4.2rem; align-items: center; gap: 0.6rem; padding: 0.3rem 0.5rem; border-radius: 6px; font-weight: 600; }
 .routeSim__step.is-on { background: #fde68a; color: #3b2a00; }
 .routeSim__step input { width: 100%; accent-color: var(--xrp-red, #d1182c); }
 .routeSim__step strong { text-align: right; white-space: nowrap; }
@@ -1667,7 +1667,7 @@ html[data-todos='on'] .navbar__item--todos { display: inline-block; }
 .keysSim__stage:focus-visible, .keysSim__stage:focus { outline: 3px solid #2563eb; outline-offset: -3px; }
 .keysSim__controls { align-items: center; }
 .keysSim__keys { display: grid; grid-template-columns: repeat(3, 58px); grid-template-areas: '. W .' 'A S D'; gap: 8px; }
-.keysSim__key { height: 58px; border-radius: 10px; border: 1px solid #9aa3ab; border-bottom-width: 5px; background: #fff; color: #142d50; font: 800 1.3rem var(--ifm-font-family-base); cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
+.keysSim__key { height: 58px; border-radius: 10px; border: 1px solid #9aa3ab; border-bottom-width: 5px; background: #fff; color: #142d50; font: 800 1.3rem var(--ifm-font-family-base); cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .keysSim__key--W { grid-area: W; }
 .keysSim__key--A { grid-area: A; }
 .keysSim__key--S { grid-area: S; }

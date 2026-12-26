@@ -82,7 +82,7 @@ export default function KeysSim() {
 
   const {x1, y1} = mode === 'keys' ? keysToStick(held) : stick;
   const [left, right] = arcadeNow(y1, x1);
-  const moving = left || right || Math.abs(w.r.vl) + Math.abs(w.r.vr) > 0.2;
+  const moving = left !== 0 || right !== 0 || Math.abs(w.r.vl) + Math.abs(w.r.vr) > 0.2;
 
   const press = (code, on) => setHeld((h) => (!!h[code] === on ? h : {...h, [code]: on}));
   const letGo = () => { setHeld({}); setStick({x1: 0, y1: 0}); };
@@ -121,7 +121,8 @@ export default function KeysSim() {
   const reads = (v) => <span className={'keysSim__num' + (v ? ' is-on' : '')}>{sign(v)}</span>;
 
   return (
-    <figure className="sim driveSim keysSim" ref={wrap} onKeyDown={onKey(true)} onKeyUp={onKey(false)} onBlur={() => setHeld({})}>
+    <figure className="sim driveSim keysSim" ref={wrap} onKeyDown={onKey(true)} onKeyUp={onKey(false)} 
+            onBlur={(e) => { if (!e.relatedTarget || !e.currentTarget.contains(e.relatedTarget)) setHeld({}); }}>
       {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
       <div className="sim__stage keysSim__stage" tabIndex={mode === 'keys' ? 0 : undefined} role="group"
            aria-label={mode === 'keys' ? 'The robot. Click here, then hold W, A, S or D to drive.' : 'The robot'}
@@ -160,6 +161,7 @@ export default function KeysSim() {
                         aria-pressed={!!held[k.code]} aria-label={`Hold ${k.letter}: ${k.does}`}
                         onPointerDown={(e) => { if (e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); press(k.code, true); }}
                         onPointerUp={() => press(k.code, false)} onPointerCancel={() => press(k.code, false)} onLostPointerCapture={() => press(k.code, false)}
+                        onMouseDown={(e) => e.preventDefault() /* keep the focus where it is, or its blur lets go of the key */}
                         onContextMenu={(e) => e.preventDefault()}>{k.letter}</button>
               ))}
             </div>
