@@ -1674,7 +1674,7 @@ html[data-todos='on'] .navbar__item--todos { display: inline-block; }
 .keysSim__key--D { grid-area: D; }
 .keysSim__key.is-down { background: var(--xrp-red, #d1182c); border-color: #8f0f1e; border-bottom-width: 1px; padding-top: 4px; color: #fff; }
 .keysSim__key:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
-.keysSim__stick { width: 170px; height: 170px; touch-action: none; cursor: grab; }
+.keysSim__stick { width: 170px; height: 170px; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: grab; }
 .keysSim__well { fill: #dde3e9; stroke: #9aa3ab; stroke-width: 2; }
 .keysSim__cross { stroke: #aab3bc; stroke-width: 1.5; stroke-dasharray: 4 4; }
 .keysSim__knob { fill: #1d2630; stroke: #fff; stroke-width: 3; }

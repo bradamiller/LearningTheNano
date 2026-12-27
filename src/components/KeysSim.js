@@ -56,6 +56,7 @@ function Stick({x1, y1, onMove, onRelease}) {
   return (
     <svg ref={ref} viewBox="0 0 170 170" className="keysSim__stick" role="img" aria-label="A joystick to drag. Let go and it springs back to the middle."
          onPointerDown={(e) => { drag.current = true; if (e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); move(e); }}
+         onMouseDown={(e) => e.preventDefault() /* or the drag selects the page, and the next one moves that selection instead of the stick */}
          onPointerMove={(e) => { if (drag.current) move(e); }}
          onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up}>
       <circle cx="85" cy="85" r="82" className="keysSim__well" />
